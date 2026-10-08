@@ -124,7 +124,6 @@ async function main() {
           // Google place "AHR Corporation" (link Maps resmi dari Komisaris, 8 Okt 2026).
           geo: { '@type': 'GeoCoordinates', latitude: -6.9952828, longitude: 107.5746296 },
           hasMap: 'https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A',
-          priceRange: 'Rp88000+',
         },
       ],
     }
