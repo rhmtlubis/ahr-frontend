@@ -7170,6 +7170,84 @@ main {
   }
 }
 
+/* Tautan silang Syarat & Ketentuan <-> Kebijakan Privasi. */
+.terms-document-related {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(2, 37, 84, 0.08);
+  color: var(--text-700);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.terms-document-related a,
+.privacy-page .terms-document-intro a,
+.privacy-page .terms-document-section a {
+  color: var(--navy-900);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Kebijakan Privasi (/kebijakan-privasi): melengkapi gaya .terms-document untuk subjudul, daftar, dan kontak. */
+.privacy-page .terms-document-section h3 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--navy-900);
+}
+
+.privacy-page .terms-document-section ul {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+  color: var(--text-700);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.privacy-page .terms-document-section li + li {
+  margin-top: 6px;
+}
+
+.privacy-contact {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.privacy-contact div {
+  display: grid;
+  grid-template-columns: minmax(96px, 140px) 1fr;
+  gap: 12px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.privacy-contact dt {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.privacy-contact dd {
+  margin: 0;
+  color: var(--text-700);
+}
+
+.privacy-contact a {
+  color: var(--navy-900);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* DRAFT: sorotan placeholder untuk review Owner. */
+.privacy-placeholder {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: #fff1b8;
+  color: #6b4e00;
+  font-weight: 600;
+}
+
 .customer-order-payment-info {
   display: grid;
   gap: 14px;

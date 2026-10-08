@@ -1,6 +1,7 @@
 import { MapPin, Phone, Store } from 'lucide-react'
 import { FaInstagram } from 'react-icons/fa6'
 import { useLanguage } from '../../lib/i18n.jsx'
+import { PRIVACY_POLICY_PATH } from '../../lib/legalLinks'
 import { getRetailFooterContent, getStoreBrandName, isCssStore } from '../../lib/storeConfig'
 import CssBrandMark from '../css/CssBrandMark.jsx'
 
@@ -110,6 +111,9 @@ export default function SiteFooter({
         <div className="footer-bottom-links">
           {!isCssStore() ? <a href="/profil">{t('common.aboutUs')}</a> : null}
           <a href="/artikel">Blog</a>
+          {!isCssStore() ? (
+            <a href={PRIVACY_POLICY_PATH}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>
+          ) : null}
           <a href="#hero">{t('common.backToTop')}</a>
         </div>
       </div>

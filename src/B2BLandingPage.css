@@ -82,6 +82,20 @@
   font-size: 0.86rem;
 }
 
+.privacy-form-notice {
+  margin: 0;
+  color: var(--text-600, #5b6475);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.privacy-form-notice a {
+  color: var(--navy-900, #022554);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .b2b-hero-form-status {
   margin: 0;
   font-size: 0.86rem;

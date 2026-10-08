@@ -9,6 +9,7 @@ import { fetchCheckoutTerms } from './lib/checkoutTerms'
 import { useCart } from './lib/cart.jsx'
 import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
+import { PRIVACY_POLICY_PATH } from './lib/legalLinks'
 import useDocumentTitle from './lib/useDocumentTitle'
 
 function buildWhatsAppUrl(phoneNumber, message) {
@@ -111,6 +112,10 @@ export default function TermsAndConditionsPage() {
                 ))}
               </section>
             ))}
+            <p className="terms-document-related">
+              {language === 'en' ? 'How we process personal data is explained in our ' : 'Cara kami memproses data pribadi dijelaskan di '}
+              <a href={PRIVACY_POLICY_PATH}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>.
+            </p>
           </article>
         </section>
       </main>

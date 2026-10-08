@@ -8,11 +8,13 @@ import {
   buildLlmsTxt,
   buildRobotsTxt,
 } from './build-llms-files.mjs'
+import { getPrivacyPolicyPlainParagraphs, privacyPolicy } from '../src/content/privacyPolicy.js'
 import { fallbackSiteData, legacyProductRedirects } from './prerender-fallback-data.mjs'
 import { getCategoryRoute, getCategorySeoContent } from '../src/lib/categorySeo.js'
 import { articles as fallbackArticles } from '../src/content/articles.js'
 import { b2bLandingVariants } from '../src/lib/b2bLandingVariants.js'
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
+import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
@@ -74,6 +76,10 @@ async function main() {
   }
 
   const articles = remoteArticles.length > 0 ? remoteArticles : isCssStore ? [] : fallbackArticles
+  // Layout "lean" (LP iklan): header + hero statis di luar #root + CSS kritis inline + preload foto hero.
+  const leanCriticalCss = minifyCss(
+    await readFile(path.join(projectRoot, 'src/components/b2b/B2BLeanLanding.css'), 'utf8'),
+  )
 
   const makeB2bAdsPage = (routePath, breadcrumbName) => {
     const variant = b2bLandingVariants[routePath] || {}
@@ -88,6 +94,12 @@ async function main() {
       imageAlt: breadcrumbName,
       type: 'website',
       bodyContent: buildB2bLandingBodyContent(payload),
+      ...(variant.layout === 'lean' && variant.lean
+        ? {
+            headContent: `${buildLeanHeadHtml(variant)}\n    <style data-b2b-lean-critical>${leanCriticalCss}</style>`,
+            beforeRootContent: `<div class="lv2 lv2-top" id="lv2-top">${buildLeanTopHtml(variant)}</div>`,
+          }
+        : {}),
       jsonLd: [
         buildBreadcrumbSchema([
           { name: 'Home', url: toPublicUrl('/') },
@@ -103,12 +115,15 @@ async function main() {
           telephone: formatTelephoneForSchema(siteData.whatsappNumber),
           address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Jl. Bojong Tanjung No.19, Katapang',
+            streetAddress: 'Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang',
             addressLocality: 'Kabupaten Bandung',
             addressRegion: 'Jawa Barat',
             postalCode: '40921',
             addressCountry: 'ID',
           },
+          // Google place "AHR Corporation" (link Maps resmi dari Komisaris, 8 Okt 2026).
+          geo: { '@type': 'GeoCoordinates', latitude: -6.9952828, longitude: 107.5746296 },
+          hasMap: 'https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A',
           priceRange: 'Rp88000+',
         },
       ],
@@ -458,6 +473,31 @@ async function main() {
         ]),
       ],
     },
+    // Kebijakan Privasi hanya untuk ahrcorporation.id (CS Studio tidak termasuk).
+    ...(isCssStore
+      ? []
+      : [
+          {
+            routePath: '/kebijakan-privasi',
+            filePath: path.join(distRoot, 'kebijakan-privasi', 'index.html'),
+            title: privacyPolicy.title,
+            description: privacyPolicy.metaDescription,
+            image: resolveAbsoluteUrl(siteData.defaultImage),
+            imageAlt: 'Kebijakan privasi AHR',
+            type: 'website',
+            bodyContent: buildSimplePageBodyContent(
+              privacyPolicy.title,
+              privacyPolicy.intro,
+              getPrivacyPolicyPlainParagraphs(),
+            ),
+            jsonLd: [
+              buildBreadcrumbSchema([
+                { name: 'Home', url: toPublicUrl('/') },
+                { name: 'Kebijakan Privasi', url: toPublicUrl('/kebijakan-privasi') },
+              ]),
+            ],
+          },
+        ]),
   ]
 
   const redirectPages = legacyProductRedirects.map((redirect) => ({
@@ -731,8 +771,16 @@ function injectMetadata(template, page) {
     )
   }
 
+  if (page.headContent) {
+    html = html.replace('</head>', `    ${page.headContent}\n  </head>`)
+  }
+
   if (page.bodyContent) {
     html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${page.bodyContent}`)
+  }
+
+  if (page.beforeRootContent) {
+    html = html.replace('<div id="root"></div>', `${page.beforeRootContent}\n    <div id="root"></div>`)
   }
 
   return html
@@ -1127,6 +1175,15 @@ function formatTelephoneForSchema(value) {
   }
 
   return digits.startsWith('62') ? `+${digits}` : `+${digits}`
+}
+
+function minifyCss(css) {
+  return String(css)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim()
 }
 
 function escapeHtml(value) {

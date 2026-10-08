@@ -11,6 +11,7 @@ import {
 import './App.css'
 import './B2BLandingPage.css'
 import CookieConsentBanner from './components/layout/CookieConsentBanner'
+import PrivacyFormNotice from './components/legal/PrivacyFormNotice'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import { getApiUrl, saveB2BLead } from './lib/api'
@@ -30,6 +31,8 @@ import { FaInstagram, FaTiktok } from 'react-icons/fa6'
 import { clearPersonalizationData } from './lib/personalization'
 import { formatB2bQuantity, validateB2bQuantity } from './lib/b2bLeadForm'
 import useDocumentTitle from './lib/useDocumentTitle'
+import B2BLeanLanding from './components/b2b/B2BLeanLanding.jsx'
+import { buildLeanWhatsAppUrl } from './lib/b2bLeanLanding.js'
 
 const defaultForm = {
   name: '',
@@ -42,87 +45,51 @@ const defaultForm = {
   market_type: 'b2b',
 }
 
+// Data kontak B2B terkonfirmasi Komisaris (8 Okt 2026). Dipakai untuk semua CTA WhatsApp B2B,
+// termasuk saat CMS mengembalikan nomor / teks waktu respons yang berbeda.
+const B2B_WHATSAPP_NUMBER = '6287711868290'
+const B2B_CS_HOURS = 'CS WhatsApp 0877-1186-8290, jam kerja 08.00–20.00 WIB'
+
 const b2bFallbackContent = {
   brand: {
     name: 'AHR Jersey',
     lockup: 'CV AHR Printing',
     tagline: 'Spesialis jersey full printing untuk tim, komunitas, sekolah, dan corporate.',
-    whatsapp_number: '6287711868290',
-    response_time: 'Balas dalam 5-15 menit pada jam kerja',
+    whatsapp_number: B2B_WHATSAPP_NUMBER,
+    response_time: B2B_CS_HOURS,
   },
   hero: {
     eyebrow: 'Solusi Jersey B2B',
     title: 'Kontak & kerja sama untuk kebutuhan vendor, procurement, dan bulk order.',
     body:
-      'Cocok untuk partnership reseller, kerja sama vendor, kebutuhan corporate, sekolah, EO, dan tim yang butuh respons cepat langsung ke WhatsApp.',
+      'Cocok untuk partnership reseller, kerja sama vendor, kebutuhan corporate, sekolah, EO, dan tim. Konsultasi langsung via WhatsApp.',
     primaryCta: 'Kirim Brief Order',
     secondaryCta: 'Chat WhatsApp Sekarang',
   },
   formTitle: 'Brief order B2B',
   formSubtitle: 'Isi singkat — kami balas estimasi via WhatsApp.',
   stats: [
-    { value: '500+', label: 'proyek bulk order' },
-    { value: '200+', label: 'tim & komunitas' },
-    { value: '5 pcs', label: 'MOQ mulai' },
-    { value: '2-3 Hari', label: 'estimasi produksi' },
+    { value: '5 pcs', label: 'minimal order' },
+    { value: '2–3 hari kerja', label: 'estimasi produksi' },
+    { value: 'Katapang', label: 'workshop Kab. Bandung' },
+    { value: '08.00–20.00', label: 'jam CS WhatsApp (WIB)' },
   ],
   trust_bar: [
-    'Free desain & 2x revisi',
     'Full print sublimasi',
-    'Produksi 2-3 hari kerja',
+    'Produksi 2–3 hari kerja',
     'Pengiriman nasional',
-    'MOQ mulai 5 pcs',
+    'MOQ 5 pcs',
   ],
-  testimonials: [
-    {
-      quote: 'Proses order tim futsal kami jadi lebih cepat. Desain direvisi sampai cocok dan hasil printing-nya tajam.',
-      author: 'Koordinator Tim Futsal',
-      org: 'Komunitas Jabodetabek',
-    },
-    {
-      quote: 'MOQ fleksibel dan respon WhatsApp cepat. Cocok untuk kebutuhan jersey komunitas yang butuh deadline ketat.',
-      author: 'PIC Event Organizer',
-      org: 'EO Olahraga',
-    },
-    {
-      quote: 'Sebagai vendor apparel, AHR membantu kami handle order bulk dengan alur yang jelas dari brief sampai kirim.',
-      author: 'Owner Reseller Apparel',
-      org: 'Partner B2B',
-    },
-    {
-      quote: 'Jersey seragam sekolah kami selesai dalam 3 hari setelah desain fix. Kualitas bahan dan jahitannya rapi.',
-      author: 'Guru Olahraga',
-      org: 'SMA di Bandung Raya',
-    },
-    {
-      quote: 'Repeat order ke-4 untuk jersey klub. File desain tersimpan, jadi reorder tim baru tinggal ganti nama dan nomor.',
-      author: 'Manager Klub Bola',
-      org: 'Liga Amatir Lokal',
-    },
-    {
-      quote: 'Butuh jersey corporate run event cepat — tim AHR bantu desain dan produksi dalam 2 hari kerja. On time.',
-      author: 'HR Corporate',
-      org: 'Perusahaan Manufaktur',
-    },
-    {
-      quote: 'Hasil sublimnya awet, warna tidak mudah pudar setelah beberapa kali cuci. Tim komunitas lari kami puas.',
-      author: 'Ketua Komunitas',
-      org: 'Running Community',
-    },
-    {
-      quote: 'Cek dulu portofolionya di Instagram, langsung yakin. Hasil real-nya sesuai yang ditampilkan di feed.',
-      author: 'Admin Komunitas Voli',
-      org: 'Tim Putri Regional',
-    },
-  ],
+  // Testimoni anonim dihapus (belum dikonfirmasi); section testimoni tidak tampil bila kosong.
+  testimonials: [],
   social_links: b2bSocialLinks,
   portfolio_items: b2bPortfolioItems,
   embed_links: b2bEmbedLinks,
   highlights: [
-    { title: 'Free desain', detail: 'Tim desain AHR bantu dari nol atau dari file referensi Anda.' },
+    { title: 'Produksi satu atap', detail: 'Printing, jahit, dan QC di workshop Katapang, Kabupaten Bandung.' },
     { title: 'Full print sublim', detail: 'Hasil warna tajam, nyaman dipakai, cocok untuk tim & komunitas.' },
-    { title: 'MOQ mulai 5 pcs', detail: 'Cocok untuk tim kecil, komunitas, hingga order bulk corporate.' },
-    { title: 'Produksi cepat', detail: 'Estimasi 2-3 hari kerja setelah desain disetujui.' },
+    { title: 'MOQ 5 pcs', detail: 'Cocok untuk tim kecil, komunitas, hingga order bulk corporate.' },
+    { title: 'Produksi cepat', detail: 'Estimasi 2–3 hari kerja setelah desain disetujui.' },
   ],
   process_steps: b2bProcessSteps,
   faqs: getB2bFaqsForPath('/kontak-kerja-sama'),
@@ -133,12 +100,12 @@ const b2bFallbackContent = {
   intent_blocks: [],
   section_content: {
     client_brands_eyebrow: 'Kenapa AHR',
-    client_brands_title: 'Siap untuk kerja sama yang butuh respon cepat dan alur jelas.',
+    client_brands_title: 'Siap untuk kerja sama dengan alur yang jelas.',
     client_brands_body: 'Fokus kami adalah mempermudah buyer B2B dari awal briefing sampai barang diterima.',
     process_eyebrow: 'Alur kerja',
     process_title: 'Dari brief sampai kirim — 4 langkah yang jelas.',
-    pricing_eyebrow: 'Harga transparan',
-    pricing_title: 'Acuan harga jersey custom full print sublim.',
+    pricing_eyebrow: 'Estimasi harga',
+    pricing_title: 'Estimasi harga jersey custom full print sublim.',
     services_eyebrow: 'Layanan',
     services_title: 'Yang bisa kami kerjakan untuk tim Anda.',
     workshop_eyebrow: 'Lokasi workshop',
@@ -148,7 +115,7 @@ const b2bFallbackContent = {
     faq_eyebrow: 'FAQ',
     faq_title: 'Pertanyaan sebelum order jersey custom.',
     contact_eyebrow: 'Kontak',
-    contact_title: 'Respon cepat langsung ke WhatsApp.',
+    contact_title: 'Hubungi CS langsung via WhatsApp.',
   },
   footerGroups: [
     {
@@ -165,14 +132,66 @@ const b2bFallbackContent = {
     about: 'CV AHR Printing melayani produksi apparel custom dan kerja sama B2B.',
     address: {
       label: 'Workshop & Kantor AHR Printing',
-      line: 'Jl. Bojong Tanjung No.19, Katapang, Kabupaten Bandung, Jawa Barat 40921',
-      mapUrl: 'https://maps.app.goo.gl/V6fxMXch8Q5bcwrGA',
+      line: 'Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921',
+      mapUrl: 'https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A',
     },
   },
   utilityLinks: [],
   ticker: 'Kontak & Kerja Sama Vendor',
   utilityMessage: 'Layanan B2B & kerja sama vendor.',
   navGroups: [],
+}
+
+// Kode SRC internal AHR di pesan prefill WA, contoh: "SRC=google; UTM=ahr_search_b2b/lp_konveksi".
+function buildWhatsAppSourceCode(tracking) {
+  const attribution = getAttributionParams()
+  const hasClickId = Boolean(attribution.gclid || attribution.gbraid || attribution.wbraid)
+  const source = attribution.utm_source || (hasClickId ? 'google' : 'direct')
+  const campaign = attribution.utm_campaign || (source === tracking.utmSource ? tracking.utmCampaign : '-')
+  const content = attribution.utm_content || tracking.utmContent
+  return `SRC=${source}; UTM=${campaign}/${content}`
+}
+
+// Lokasi tombol WA untuk event GA4 wa_click.
+function getWhatsAppClickLocation(ctaContext = '') {
+  const known = ['hero', 'header', 'sticky', 'cta', 'final-cta', 'contact-card', 'footer']
+  return known.find((item) => ctaContext.startsWith(item)) || ctaContext || 'unknown'
+}
+
+// Konten varian dipakai langsung sebagai initial state: tanpa flash konten fallback, dan foto
+// portfolio default (CMS, besar) tidak ikut diunduh untuk varian yang punya konten sendiri.
+function applyB2bVariantContent(current, variant) {
+  if (!variant) {
+    return current
+  }
+
+  return {
+    ...current,
+    hero: {
+      ...current.hero,
+      eyebrow: variant.hero?.eyebrow || current.hero.eyebrow,
+      title: variant.hero?.title || current.hero.title,
+      body: variant.hero?.body || current.hero.body,
+      primaryCta: variant.hero?.primaryCta || current.hero.primaryCta,
+      secondaryCta: variant.hero?.secondaryCta || current.hero.secondaryCta,
+    },
+    formTitle: variant.formTitle || current.formTitle,
+    formSubtitle: variant.formSubtitle || current.formSubtitle,
+    stats: variant.stats || current.stats,
+    trust_bar: variant.trustBar || current.trust_bar,
+    testimonials: variant.testimonials || current.testimonials,
+    highlights: variant.highlights || current.highlights,
+    social_links: variant.socialLinks || current.social_links,
+    portfolio_items: variant.portfolioItems || current.portfolio_items,
+    embed_links: variant.embedLinks || current.embed_links,
+    faqs: variant.faqs || current.faqs,
+    process_steps: variant.processSteps || current.process_steps,
+    pricing_tiers: variant.pricingTiers || current.pricing_tiers,
+    pricing_disclaimer: variant.pricingDisclaimer || current.pricing_disclaimer,
+    workshop: variant.workshop || current.workshop,
+    services: variant.services || current.services,
+    intent_blocks: variant.intentBlocks || current.intent_blocks || [],
+  }
 }
 
 function buildWhatsAppUrl(phoneNumber, message, ctaContext) {
@@ -192,7 +211,8 @@ export default function B2BLandingPage() {
   // HOTFIX: getB2bLandingVariant() mengembalikan objek baru setiap render; tanpa useMemo effect fetch
   // /api/b2b/landing-page (deps [language, landingVariant]) berulang tanpa henti (~200 request/detik).
   const landingVariant = useMemo(() => getB2bLandingVariant(pathname), [pathname])
-  const [pageContent, setPageContent] = useState(b2bFallbackContent)
+  const [pageContent, setPageContent] = useState(() => applyB2bVariantContent(b2bFallbackContent, landingVariant))
+  const isLeanLayout = landingVariant?.layout === 'lean' && Boolean(landingVariant?.lean)
   const [form, setForm] = useState(defaultForm)
   const [status, setStatus] = useState({ state: 'idle', message: '' })
   const [consentPreferences, setConsentPreferencesState] = useState({
@@ -209,7 +229,7 @@ export default function B2BLandingPage() {
   useDocumentTitle(
     landingVariant?.title || 'AHR Corporation Kontak & Kerja Sama',
     landingVariant?.description ||
-      'Landing B2B AHR Corporation untuk kerja sama vendor, procurement, reseller, sekolah, EO, dan corporate yang butuh respon cepat via WhatsApp.',
+      'Landing B2B AHR Corporation untuk kerja sama vendor, procurement, reseller, sekolah, EO, dan corporate dengan konsultasi via WhatsApp.',
     {
       canonicalPath: landingVariant?.canonicalPath || '/kontak-kerja-sama',
       image: '/og-preview.png',
@@ -232,33 +252,7 @@ export default function B2BLandingPage() {
       return
     }
 
-    setPageContent((current) => ({
-      ...current,
-      hero: {
-        ...current.hero,
-        eyebrow: variant.hero?.eyebrow || current.hero.eyebrow,
-        title: variant.hero?.title || current.hero.title,
-        body: variant.hero?.body || current.hero.body,
-        primaryCta: variant.hero?.primaryCta || current.hero.primaryCta,
-        secondaryCta: variant.hero?.secondaryCta || current.hero.secondaryCta,
-      },
-      formTitle: variant.formTitle || current.formTitle,
-      formSubtitle: variant.formSubtitle || current.formSubtitle,
-      stats: variant.stats || current.stats,
-      trust_bar: variant.trustBar || current.trust_bar,
-      testimonials: variant.testimonials || current.testimonials,
-      highlights: variant.highlights || current.highlights,
-      social_links: variant.socialLinks || current.social_links,
-      portfolio_items: variant.portfolioItems || current.portfolio_items,
-      embed_links: variant.embedLinks || current.embed_links,
-      faqs: variant.faqs || current.faqs,
-      process_steps: variant.processSteps || current.process_steps,
-      pricing_tiers: variant.pricingTiers || current.pricing_tiers,
-      pricing_disclaimer: variant.pricingDisclaimer || current.pricing_disclaimer,
-      workshop: variant.workshop || current.workshop,
-      services: variant.services || current.services,
-      intent_blocks: variant.intentBlocks || current.intent_blocks || [],
-    }))
+    setPageContent((current) => applyB2bVariantContent(current, variant))
   }, [pathname])
 
   useEffect(() => {
@@ -336,6 +330,10 @@ export default function B2BLandingPage() {
   }, [showInstagramEmbed])
 
   useEffect(() => {
+    // Layout lean tidak memakai konten CMS (header/footer/kontak sendiri, data terkonfirmasi di varian).
+    if (landingVariant?.layout === 'lean') {
+      return
+    }
 
     fetch(getApiUrl(`/api/b2b/landing-page?locale=${language}`), {
       headers: {
@@ -356,6 +354,8 @@ export default function B2BLandingPage() {
           brand: {
             ...b2bFallbackContent.brand,
             ...normalizedContent.brand,
+            whatsapp_number: B2B_WHATSAPP_NUMBER,
+            response_time: B2B_CS_HOURS,
           },
           hero: {
             ...b2bFallbackContent.hero,
@@ -449,6 +449,20 @@ export default function B2BLandingPage() {
     [form],
   )
 
+  const waTracking = landingVariant?.tracking || null
+  const waUtmContent =
+    waTracking?.utmContent || `lp_${(pathname.replace(/\/$/, '').split('/').pop() || 'b2b').replace(/-/g, '_')}`
+
+  // Keputusan Komisaris: klik WA hanya mengirim event GA4 `wa_click` (location, utm_content).
+  // Konversi Ads "Lead form B2B" (b2b_landing_lead_submitted) HANYA dari form yang berhasil tersimpan.
+  const trackWhatsAppClick = (ctaContext) => {
+    trackEvent('wa_click', {
+      location: getWhatsAppClickLocation(ctaContext),
+      utm_content: waUtmContent,
+    })
+  }
+
+  // Konversi "Lead form B2B": dipanggil hanya setelah POST /api/b2b/leads berhasil.
   const trackB2bLeadConversion = async (buttonLocation) => {
     // Enhanced Conversions: hash phone before Ads conversion fires.
     if (form.phone?.trim()) {
@@ -462,8 +476,31 @@ export default function B2BLandingPage() {
     })
   }
 
-  const openB2bWhatsApp = async (ctaContext, message = formMessage) => {
-    await trackB2bLeadConversion(ctaContext)
+  // Layout lean: link wa.me + UTM (utm_content=lp_konveksi) + kode SRC; isi form ikut ke prefill bila ada.
+  const buildLeanWhatsAppHref = () => {
+    const hasFormInput = form.name || form.organization || form.quantity_estimate || form.notes
+    const lines = hasFormInput
+      ? [
+          waTracking.waIntro,
+          `Nama / instansi: ${[form.name, form.organization].filter(Boolean).join(' / ')}`,
+          `Jumlah (pcs): ${form.quantity_estimate || ''}`,
+          `Catatan: ${form.notes || ''}`,
+        ]
+      : null
+    return buildLeanWhatsAppUrl(
+      landingVariant.lean.contact.whatsappNumber,
+      waTracking,
+      buildWhatsAppSourceCode(waTracking),
+      lines,
+    )
+  }
+
+  const openB2bWhatsApp = (ctaContext, message = formMessage) => {
+    if (isLeanLayout) {
+      window.open(buildLeanWhatsAppHref(), '_blank', 'noopener,noreferrer')
+      return
+    }
+
     window.open(
       buildWhatsAppUrl(contactProfile.whatsapp_number, message, ctaContext),
       '_blank',
@@ -473,7 +510,8 @@ export default function B2BLandingPage() {
 
   const handleWhatsAppCtaClick = (event, ctaContext) => {
     event.preventDefault()
-    void openB2bWhatsApp(ctaContext)
+    trackWhatsAppClick(ctaContext)
+    openB2bWhatsApp(ctaContext)
   }
 
   const handleSubmit = async (event, ctaContext = 'b2b-landing-form') => {
@@ -499,16 +537,48 @@ export default function B2BLandingPage() {
 
     try {
       await saveB2BLead(payload)
-      await openB2bWhatsApp(ctaContext)
-      setStatus({ state: 'success', message: 'Lead tersimpan. WhatsApp sudah dibuka.' })
-      setForm(defaultForm)
     } catch (error) {
       setStatus({
         state: 'error',
         message: error.message || 'Lead gagal tersimpan. Anda tetap bisa lanjut ke WhatsApp.',
       })
-      await openB2bWhatsApp(`${ctaContext}-fallback`)
+      // Gagal simpan: tetap buka WA sebagai jalur cadangan, TANPA konversi.
+      openB2bWhatsApp(`${ctaContext}-fallback`)
+      return
     }
+
+    await trackB2bLeadConversion(ctaContext)
+    openB2bWhatsApp(ctaContext)
+    setStatus({ state: 'success', message: 'Terima kasih, form terkirim. WhatsApp kami sudah dibuka.' })
+    setForm(defaultForm)
+  }
+
+  const consentBanner =
+    consentPreferences.analytics === 'unknown' && consentPreferences.personalization === 'unknown' ? (
+      <CookieConsentBanner
+        onAcceptAll={() => applyConsentPreferences({ analytics: 'accepted', personalization: 'accepted' })}
+        onAcceptAnalyticsOnly={() => applyConsentPreferences({ analytics: 'accepted', personalization: 'rejected' })}
+        onAcceptPersonalizationOnly={() => applyConsentPreferences({ analytics: 'rejected', personalization: 'accepted' })}
+        onRejectAll={() => applyConsentPreferences({ analytics: 'rejected', personalization: 'rejected' })}
+      />
+    ) : null
+
+  if (isLeanLayout) {
+    const leanWhatsAppHref = buildLeanWhatsAppHref()
+
+    return (
+      <B2BLeanLanding
+        variant={landingVariant}
+        whatsappHref={leanWhatsAppHref}
+        onWhatsAppClick={trackWhatsAppClick}
+        form={form}
+        setForm={setForm}
+        status={status}
+        onSubmit={handleSubmit}
+      >
+        {consentBanner}
+      </B2BLeanLanding>
+    )
   }
 
   return (
@@ -588,6 +658,7 @@ export default function B2BLandingPage() {
               <button className="cta-button cta-button-dark" type="submit" disabled={status.state === 'loading'}>
                 {status.state === 'loading' ? 'Mengirim...' : pageContent.hero.primaryCta}
               </button>
+              <PrivacyFormNotice />
             </form>
             <div className="b2b-trust-list b2b-hero-trust-compact">
               {pageContent.trust_bar.slice(0, 4).map((item) => (
@@ -603,14 +674,16 @@ export default function B2BLandingPage() {
           </div>
         </section>
 
-        <section className="content-block section-soft b2b-stats" data-reveal>
-          {pageContent.stats.map((stat) => (
-            <article className="b2b-stat-card" key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </article>
-          ))}
-        </section>
+        {pageContent.stats?.length ? (
+          <section className="content-block section-soft b2b-stats" data-reveal>
+            {pageContent.stats.map((stat) => (
+              <article className="b2b-stat-card" key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </article>
+            ))}
+          </section>
+        ) : null}
 
         <section className="content-block section-plain b2b-highlights" data-reveal>
           <div className="section-heading">
@@ -644,22 +717,24 @@ export default function B2BLandingPage() {
           </section>
         ) : null}
 
-        <section className="content-block section-soft b2b-pricing" id="pricing" data-reveal>
-          <div className="section-heading">
-            <span>{pageContent.section_content.pricing_eyebrow}</span>
-            <h2>{pageContent.section_content.pricing_title}</h2>
-          </div>
-          <div className="b2b-pricing-grid">
-            {pageContent.pricing_tiers.map((tier) => (
-              <article className="b2b-pricing-card" key={tier.qty}>
-                <span className="b2b-pricing-qty">{tier.qty}</span>
-                <strong>{tier.price}</strong>
-                <p>{tier.note}</p>
-              </article>
-            ))}
-          </div>
-          <p className="b2b-pricing-note">{pageContent.pricing_disclaimer}</p>
-        </section>
+        {pageContent.pricing_tiers?.length ? (
+          <section className="content-block section-soft b2b-pricing" id="pricing" data-reveal>
+            <div className="section-heading">
+              <span>{pageContent.section_content.pricing_eyebrow}</span>
+              <h2>{pageContent.section_content.pricing_title}</h2>
+            </div>
+            <div className="b2b-pricing-grid">
+              {pageContent.pricing_tiers.map((tier) => (
+                <article className="b2b-pricing-card" key={tier.qty}>
+                  <span className="b2b-pricing-qty">{tier.qty}</span>
+                  <strong>{tier.price}</strong>
+                  <p>{tier.note}</p>
+                </article>
+              ))}
+            </div>
+            <p className="b2b-pricing-note">{pageContent.pricing_disclaimer}</p>
+          </section>
+        ) : null}
 
         <section className="content-block section-plain b2b-services" data-reveal>
           <div className="section-heading">
@@ -676,23 +751,25 @@ export default function B2BLandingPage() {
           </ul>
         </section>
 
-        <section className="content-block section-soft b2b-testimonials" id="testimonials" data-reveal>
-          <div className="section-heading">
-            <span>Dipercaya tim & komunitas</span>
-            <h2>Testimoni dari partner yang sudah produksi jersey bersama AHR.</h2>
-          </div>
-          <div className="b2b-testimonial-grid">
-            {pageContent.testimonials.map((item) => (
-              <article className="b2b-testimonial-card" key={`${item.author}-${item.org}`}>
-                <p>"{item.quote}"</p>
-                <div>
-                  <strong>{item.author}</strong>
-                  <span>{item.org}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        {pageContent.testimonials?.length ? (
+          <section className="content-block section-soft b2b-testimonials" id="testimonials" data-reveal>
+            <div className="section-heading">
+              <span>Dipercaya tim & komunitas</span>
+              <h2>Testimoni dari partner yang sudah produksi jersey bersama AHR.</h2>
+            </div>
+            <div className="b2b-testimonial-grid">
+              {pageContent.testimonials.map((item) => (
+                <article className="b2b-testimonial-card" key={`${item.author}-${item.org}`}>
+                  <p>"{item.quote}"</p>
+                  <div>
+                    <strong>{item.author}</strong>
+                    <span>{item.org}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="content-block section-soft b2b-portfolio" data-reveal>
           <div className="section-heading">
@@ -860,7 +937,7 @@ export default function B2BLandingPage() {
               href={buildWhatsAppUrl(contactProfile.whatsapp_number, formMessage, 'final-cta')}
               onClick={(event) => handleWhatsAppCtaClick(event, 'final-cta')}
             >
-              Respon cepat ke WhatsApp <ArrowRight size={16} />
+              Chat WhatsApp <ArrowRight size={16} />
             </a>
           </div>
 
@@ -919,6 +996,7 @@ export default function B2BLandingPage() {
               <button className="submit-button" type="submit" disabled={status.state === 'loading'}>
                 {status.state === 'loading' ? 'Mengirim...' : 'Hubungi Kami'}
               </button>
+              <PrivacyFormNotice />
               {status.message ? <small className={`lead-status ${status.state}`}>{status.message}</small> : null}
             </form>
 
@@ -935,7 +1013,7 @@ export default function B2BLandingPage() {
                 </div>
                 <div>
                   <ShieldCheck size={18} />
-                  <span>Respon cepat langsung ke WhatsApp.</span>
+                  <span>CS WhatsApp 08.00–20.00 WIB.</span>
                 </div>
                 <div>
                   <Users size={18} />
@@ -982,7 +1060,8 @@ export default function B2BLandingPage() {
           className="b2b-sticky-contact-wa"
           type="button"
           onClick={() => {
-            void openB2bWhatsApp('sticky-mobile-dock')
+            trackWhatsAppClick('sticky-mobile-dock')
+            openB2bWhatsApp('sticky-mobile-dock')
           }}
         >
           <MessageCircleMore size={18} aria-hidden="true" />
@@ -998,38 +1077,12 @@ export default function B2BLandingPage() {
         footerMessage={formMessage}
         bottomText={pageContent.footerBottomText}
         onWhatsAppClick={(message) => {
+          trackWhatsAppClick('footer')
           openB2bWhatsApp('footer', message)
         }}
       />
 
-      {consentPreferences.analytics === 'unknown' && consentPreferences.personalization === 'unknown' ? (
-        <CookieConsentBanner
-          onAcceptAll={() =>
-            applyConsentPreferences({
-              analytics: 'accepted',
-              personalization: 'accepted',
-            })
-          }
-          onAcceptAnalyticsOnly={() =>
-            applyConsentPreferences({
-              analytics: 'accepted',
-              personalization: 'rejected',
-            })
-          }
-          onAcceptPersonalizationOnly={() =>
-            applyConsentPreferences({
-              analytics: 'rejected',
-              personalization: 'accepted',
-            })
-          }
-          onRejectAll={() =>
-            applyConsentPreferences({
-              analytics: 'rejected',
-              personalization: 'rejected',
-            })
-          }
-        />
-      ) : null}
+      {consentBanner}
     </div>
   )
 }

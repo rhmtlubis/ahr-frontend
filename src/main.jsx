@@ -52,6 +52,7 @@ const PaymentResultPage = lazy(() => import('./PaymentResultPage.jsx'))
 const TermsAndConditionsPage = lazy(() => import('./TermsAndConditionsPage.jsx'))
 const InternationalShippingPage = lazy(() => import('./InternationalShippingPage.jsx'))
 const ReturnPolicyPage = lazy(() => import('./ReturnPolicyPage.jsx'))
+const PrivacyPolicyPage = lazy(() => import('./PrivacyPolicyPage.jsx'))
 
 function LegacyAdminRedirect() {
   useEffect(() => {
@@ -145,6 +146,7 @@ createRoot(document.getElementById('root')).render(
               <Route path="/international-shipping" element={<InternationalShippingPage />} />
               <Route path="/kebijakan-pengembalian" element={<ReturnPolicyPage />} />
               <Route path="/return-policy" element={<ReturnPolicyPage />} />
+              <Route path="/kebijakan-privasi" element={<PrivacyPolicyPage />} />
               <Route path="/produk/:productSlug" element={<ProductDetailPage />} />
               <Route path="/payment/success" element={<PaymentResultPage status="success" />} />
               <Route path="/payment/pending" element={<PaymentResultPage status="pending" />} />

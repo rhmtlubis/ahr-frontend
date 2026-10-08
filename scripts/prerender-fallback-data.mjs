@@ -2,7 +2,7 @@ export const fallbackSiteData = {
   siteName: 'AHR',
   siteUrl: 'https://ahrcorporation.id',
   defaultImage: '/og-preview.png',
-  whatsappNumber: '6281234567890',
+  whatsappNumber: '6287711868290',
   brandDescription:
     'AHR melayani jersey custom sublimasi, seragam printing, apparel olahraga, dan kebutuhan konveksi custom untuk tim, komunitas, sekolah, dan perusahaan.',
   companyProfileDescription:
@@ -14,15 +14,11 @@ export const fallbackSiteData = {
   faqItems: [
     {
       question: 'Berapa minimal order untuk jersey custom?',
-      answer: 'Minimal order reguler dimulai dari 5 pcs per desain, dengan opsi harga tier untuk volume yang lebih besar.',
-    },
-    {
-      question: 'Apakah bisa minta sample fisik sebelum produksi massal?',
-      answer: 'Bisa. Kami sediakan opsi sample fisik untuk order tertentu agar approval lebih aman sebelum produksi utama.',
+      answer: 'Minimal order 5 pcs.',
     },
     {
       question: 'Berapa lama estimasi produksi?',
-      answer: 'Estimasi standar adalah 7 hari kerja setelah desain final disetujui dan DP diterima.',
+      answer: 'Estimasi standar adalah 2–3 hari kerja setelah desain final disetujui dan DP diterima.',
     },
   ],
   categories: [],

@@ -1,35 +1,15 @@
 /** Shared trust/SEO content for B2B Google Ads landing pages. */
 
-export const b2bPricingTiers = [
-  {
-    qty: '5–11 pcs',
-    price: 'Mulai Rp 88.000/pcs',
-    note: 'MOQ fleksibel — cocok trial desain & tim kecil.',
-  },
-  {
-    qty: '12–59 pcs',
-    price: 'Harga lebih hemat',
-    note: 'Pilihan favorit klub & komunitas.',
-  },
-  {
-    qty: '60–120 pcs',
-    price: 'Harga komunitas',
-    note: 'Cocok turnamen, sekolah, dan event.',
-  },
-  {
-    qty: '121 pcs+',
-    price: 'Harga corporate / event',
-    note: 'Volume besar — estimasi khusus via WhatsApp.',
-  },
-]
+// Tabel harga (mulai Rp 88.000/pcs, tier hemat/komunitas/corporate) belum dikonfirmasi: dikosongkan.
+// Section harga di halaman B2B dan blok harga di HTML prerender otomatis tidak tampil bila daftar ini kosong.
+export const b2bPricingTiers = []
 
-export const b2bPricingDisclaimer =
-  'Harga acuan atasan dewasa full print sublim; final menyesuaikan bahan, finishing, dan jumlah. Konfirmasi estimasi via form atau WhatsApp.'
+export const b2bPricingDisclaimer = ''
 
 export const b2bWorkshop = {
   title: 'Workshop Katapang, Bandung',
-  line: 'Jl. Bojong Tanjung No.19, Katapang, Kabupaten Bandung, Jawa Barat 40921',
-  mapUrl: 'https://maps.app.goo.gl/V6fxMXch8Q5bcwrGA',
+  line: 'Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921',
+  mapUrl: 'https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A',
   points: [
     'Produksi 1 atap: desain, printing sublimasi, jahit, QC.',
     'Bisa kirim nasional — termasuk Jabodetabek.',
@@ -43,11 +23,11 @@ export const b2bProcessSteps = [
     detail: 'Isi form atau chat WA: jumlah, deadline, referensi desain, dan ukuran.',
   },
   {
-    title: 'Desain gratis',
-    detail: 'Tim AHR bantu mockup gratis + revisi hingga Anda approve.',
+    title: 'Desain & approval',
+    detail: 'Cek mockup desain dan setujui sebelum produksi.',
   },
   {
-    title: 'Produksi 2–3 hari',
+    title: 'Produksi 2–3 hari kerja',
     detail: 'Setelah desain & DP OK, masuk line printing sublimasi dan jahit.',
   },
   {
@@ -60,12 +40,12 @@ export const b2bBaseFaqs = [
   {
     question: 'Minimal order berapa pcs?',
     answer:
-      'MOQ mulai 5 pcs per desain. Lebih fleksibel dibanding banyak konveksi yang minta 12–24 pcs. Volume lebih besar mendapat harga lebih hemat.',
+      'Minimal order 5 pcs.',
   },
   {
     question: 'Berapa harga jersey custom / printing?',
     answer:
-      'Acuan mulai Rp 88.000/pcs untuk atasan dewasa full print sublim (qty kecil). Harga turun seiring jumlah. Estimasi final kami kirim via WhatsApp setelah brief.',
+      'Harga tergantung bahan, jumlah, dan detail desain. Kirim brief, penawaran kami kirim via WhatsApp.',
   },
   {
     question: 'Berapa lama estimasi produksi?',
@@ -73,14 +53,9 @@ export const b2bBaseFaqs = [
       'Umumnya 2–3 hari kerja setelah desain final disetujui dan DP diterima. Deadline ketat bisa dikonfirmasi saat brief.',
   },
   {
-    question: 'Apakah desain gratis?',
-    answer:
-      'Ya. Free desain dari nol atau dari file referensi Anda, plus revisi hingga approve sebelum produksi.',
-  },
-  {
     question: 'Bahan dan teknik cetak apa yang dipakai?',
     answer:
-      'Full print sublimasi pada bahan dry-fit sport. Warna menyatu ke serat kain sehingga lebih tahan luntur dibanding sablon biasa.',
+      'Full print sublimasi pada bahan dry-fit sport. Warna menyatu ke serat kain.',
   },
   {
     question: 'Bisa kirim ke luar Bandung / Jakarta?',
@@ -103,7 +78,7 @@ export const b2bServicesByPath = {
   '/konveksi-jersey-bandung': [
     'Konveksi jersey Bandung full print sublim',
     'Printing jersey Bandung untuk tim & komunitas',
-    'Vendor jersey Bandung (MOQ mulai 5 pcs)',
+    'Vendor jersey Bandung (MOQ 5 pcs)',
     'Custom nama, nomor, dan logo klub',
   ],
   '/konveksi-jersey-printing': [
@@ -116,13 +91,13 @@ export const b2bServicesByPath = {
     'Pembuatan jersey custom full print',
     'Jasa buat jersey tim & komunitas',
     'Custom nama, nomor, dan logo',
-    'MOQ mulai 5 pcs — produksi 2–3 hari',
+    'MOQ 5 pcs — produksi 2–3 hari kerja',
   ],
   '/printing-jersey': [
     'Printing jersey full print sublimasi',
     'Jersey custom printing warna tajam',
     'Desain full body & gradient',
-    'Reorder file tersimpan untuk tim berulang',
+    'Custom nama & nomor per pemain',
   ],
   '/tempat-bikin-jersey': [
     'Tempat bikin jersey di workshop Bandung',
@@ -132,7 +107,7 @@ export const b2bServicesByPath = {
   ],
   '/jersey-printing-jakarta': [
     'Jersey custom Jakarta & Jabodetabek',
-    'Jersey printing Jakarta — kirim cepat',
+    'Jersey printing Jakarta — kirim via ekspedisi',
     'Tempat bikin jersey untuk tim Jakarta',
     'Vendor jersey Jakarta (produksi Bandung)',
   ],
@@ -140,19 +115,19 @@ export const b2bServicesByPath = {
     'Vendor jersey B2B & supplier custom',
     'Partner produksi untuk reseller / brand',
     'Order corporate, sekolah, dan EO',
-    'Repeat order dengan file desain tersimpan',
+    'Repeat order untuk tim & brand',
   ],
   '/jersey-tim-komunitas': [
     'Jersey tim futsal, bola, dan komunitas',
-    'Promo beli 20 gratis 1',
+    'Jersey seragam untuk satu tim',
     'Custom nama & nomor per pemain',
-    'MOQ mulai 5 pcs untuk trial desain',
+    'MOQ 5 pcs untuk trial desain',
   ],
   '/kontak-kerja-sama': [
     'Kerja sama vendor & procurement',
     'Bulk order corporate & sekolah',
     'Reseller / kolaborasi brand',
-    'Konsultasi cepat via WhatsApp',
+    'Konsultasi via WhatsApp 08.00–20.00 WIB',
   ],
 }
 
@@ -163,42 +138,42 @@ export function getB2bFaqsForPath(pathname = '') {
       {
         question: 'Workshop AHR di mana di Bandung?',
         answer:
-          'Workshop di Jl. Bojong Tanjung No.19, Katapang, Kabupaten Bandung. Bisa kunjungi dengan janji temu via WhatsApp.',
+          'Workshop di Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung. Bisa kunjungi dengan janji temu via WhatsApp.',
       },
     ],
     '/jersey-printing-jakarta': [
       {
         question: 'Produksi di Jakarta atau Bandung?',
         answer:
-          'Produksi di workshop Bandung (Katapang), lalu dikirim cepat ke Jakarta/Jabodetabek. Cocok untuk tim yang butuh vendor terpercaya tanpa harus ke Bandung dulu.',
+          'Produksi di workshop Bandung (Katapang), lalu dikirim ke Jakarta/Jabodetabek via ekspedisi. Order bisa lewat WhatsApp tanpa harus ke Bandung.',
       },
     ],
     '/vendor-jersey-b2b': [
       {
         question: 'Apa bedanya jalur vendor B2B?',
         answer:
-          'Fokus partnership berulang: brief jelas, file tersimpan untuk reorder, dan opsi white label/reseller sesuai kesepakatan.',
+          'Fokus partnership berulang: brief jelas dan opsi white label/reseller sesuai kesepakatan.',
       },
     ],
     '/pembuatan-jersey': [
       {
         question: 'Apa saja tahapan pembuatan jersey di AHR?',
         answer:
-          'Brief kebutuhan → mockup gratis → revisi hingga approve → produksi full print → QC → kirim dengan update resi.',
+          'Brief kebutuhan → mockup desain → approve → produksi full print → QC → kirim dengan update resi.',
       },
     ],
     '/printing-jersey': [
       {
         question: 'Printing jersey AHR pakai teknik apa?',
         answer:
-          'Full print sublimasi pada bahan dry-fit sport. Warna menyatu ke serat kain sehingga lebih detail dan tahan luntur dibanding sablon biasa.',
+          'Full print sublimasi pada bahan dry-fit sport. Warna menyatu ke serat kain, cocok untuk desain full body dan gradient.',
       },
     ],
     '/tempat-bikin-jersey': [
       {
         question: 'Di mana alamat tempat bikin jersey AHR?',
         answer:
-          'Workshop di Jl. Bojong Tanjung No.19, Katapang, Kabupaten Bandung. Bisa kunjungi dengan janji temu via WhatsApp, atau order penuh online.',
+          'Workshop di Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung. Bisa kunjungi dengan janji temu via WhatsApp, atau order penuh online.',
       },
     ],
   }
@@ -208,22 +183,40 @@ export function getB2bFaqsForPath(pathname = '') {
 
 export function buildB2bPrerenderPayload(pathname, variant) {
   const path = pathname.replace(/\/$/, '') || '/kontak-kerja-sama'
-  const faqs = getB2bFaqsForPath(path)
+  const faqs = variant?.faqs || getB2bFaqsForPath(path)
   const services = b2bServicesByPath[path] || b2bServicesByPath['/kontak-kerja-sama']
+  const prerender = variant?.prerender || {}
 
-  return {
+  return stripPrerenderDraftMarkers({
     title: variant?.hero?.title || variant?.title || 'Kontak & Kerja Sama AHR',
     intro: variant?.hero?.body || '',
-    priceLead: 'Harga mulai Rp 88.000/pcs · MOQ 5 pcs · Produksi 2–3 hari kerja',
+    priceLead: prerender.priceLead ?? 'MOQ 5 pcs · Produksi 2–3 hari kerja',
     trustBar: variant?.trustBar || [],
     highlights: variant?.highlights || [],
     intentBlocks: variant?.intentBlocks || [],
     services,
-    pricingTiers: b2bPricingTiers,
-    pricingDisclaimer: b2bPricingDisclaimer,
-    processSteps: b2bProcessSteps,
-    faqs,
+    pricingTiers: prerender.hidePricing ? [] : b2bPricingTiers,
+    pricingDisclaimer: prerender.hidePricing ? '' : b2bPricingDisclaimer,
+    processSteps: variant?.processSteps || b2bProcessSteps,
+    // FAQ yang masih memuat penanda draft tidak ikut ke HTML prerender / FAQ JSON-LD.
+    faqs: faqs.filter((faq) => !DRAFT_MARKER_TEST.test(`${faq.question} ${faq.answer}`)),
     workshop: b2bWorkshop,
     testimonials: (variant?.testimonials || []).slice(0, 4),
+  })
+}
+
+const DRAFT_MARKER_TEST = /\[(?:KONFIRMASI OWNER|PERLU DATA OWNER)[^\]]*\]/
+
+// Penanda draft ([KONFIRMASI OWNER] / [PERLU DATA OWNER]) tidak boleh ikut ke HTML prerender/SEO.
+function stripPrerenderDraftMarkers(value) {
+  if (typeof value === 'string') {
+    return value.replace(/\s*\[(?:KONFIRMASI OWNER|PERLU DATA OWNER)[^\]]*\]/g, '').trim()
   }
+  if (Array.isArray(value)) {
+    return value.map(stripPrerenderDraftMarkers)
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripPrerenderDraftMarkers(item)]))
+  }
+  return value
 }

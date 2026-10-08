@@ -123,6 +123,53 @@ function applyEnhancedConversionUserData() {
   window.gtag('set', 'user_data', enhancedConversionData)
 }
 
+// Landing B2B (iklan Search): file gtag.js (~360 KB untuk GA4 + Ads) tidak lagi berebut bandwidth/CPU
+// dengan render pertama. Semua perintah gtag tetap masuk antrean window.dataLayer sejak awal
+// (consent default, config, page_view, conversion), lalu diproses begitu script dimuat:
+// pada interaksi pertama (pointerdown/keydown/scroll/touchstart) atau paling lambat 3,5 detik
+// setelah event load. Halaman non-B2B tetap memuat gtag seketika seperti sebelumnya.
+const B2B_GTAG_DEFER_PATTERN = /^\/(b2b|kontak-kerja-sama|vendor-jersey-b2b|konveksi-jersey-printing|pembuatan-jersey|printing-jersey|tempat-bikin-jersey|jersey-tim-komunitas|konveksi-jersey-bandung|jersey-printing-jakarta)(\/|$)/i
+const B2B_GTAG_DEFER_MS = 3500
+
+function appendGtagScript(script) {
+  const shouldDefer =
+    typeof window !== 'undefined' && B2B_GTAG_DEFER_PATTERN.test(window.location?.pathname || '')
+
+  if (!shouldDefer) {
+    document.head.appendChild(script)
+    return
+  }
+
+  const interactionEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart']
+  let appended = false
+  let timerId = null
+
+  const append = () => {
+    if (appended) {
+      return
+    }
+
+    appended = true
+    window.clearTimeout(timerId)
+    interactionEvents.forEach((eventName) => window.removeEventListener(eventName, append, true))
+    document.head.appendChild(script)
+  }
+
+  interactionEvents.forEach((eventName) =>
+    window.addEventListener(eventName, append, { capture: true, once: true, passive: true }),
+  )
+
+  const startTimer = () => {
+    timerId = window.setTimeout(append, B2B_GTAG_DEFER_MS)
+  }
+
+  if (document.readyState === 'complete') {
+    startTimer()
+  } else {
+    window.addEventListener('load', startTimer, { once: true })
+  }
+}
+
 export function initializeAnalytics() {
   if ((!measurementId && !googleAdsId) || typeof window === 'undefined') {
     return false
@@ -153,7 +200,7 @@ export function initializeAnalytics() {
     script.async = true
     script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId || googleAdsId}`
     script.dataset.googleAnalytics = scriptDatasetKey
-    document.head.appendChild(script)
+    appendGtagScript(script)
   }
 
   if (analyticsInitialized) {
