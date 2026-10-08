@@ -189,7 +189,9 @@ function buildWhatsAppUrl(phoneNumber, message, ctaContext) {
 export default function B2BLandingPage() {
   const { language } = useLanguage()
   const { pathname } = useLocation()
-  const landingVariant = getB2bLandingVariant(pathname)
+  // HOTFIX: getB2bLandingVariant() mengembalikan objek baru setiap render; tanpa useMemo effect fetch
+  // /api/b2b/landing-page (deps [language, landingVariant]) berulang tanpa henti (~200 request/detik).
+  const landingVariant = useMemo(() => getB2bLandingVariant(pathname), [pathname])
   const [pageContent, setPageContent] = useState(b2bFallbackContent)
   const [form, setForm] = useState(defaultForm)
   const [status, setStatus] = useState({ state: 'idle', message: '' })
