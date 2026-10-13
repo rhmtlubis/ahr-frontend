@@ -12,6 +12,14 @@ const googleAdsConversions = {
   product_detail_whatsapp_click: import.meta.env.VITE_GOOGLE_ADS_CONVERSION_PRODUCT_DETAIL_WHATSAPP_CLICK,
   b2b_landing_lead_submitted: import.meta.env.VITE_GOOGLE_ADS_CONVERSION_B2B_LANDING_LEAD_SUBMITTED,
 }
+// Konversi Google Ads "Klik WhatsApp - produk" (conversion action 7643944705, ONE_PER_CLICK).
+// Label dari tag snippet action tersebut (AW-18137970539/5_pMCIGu9bwcEOvu7chD). Approve Komisaris 13 Okt 10.11.
+const WHATSAPP_ADS_CONVERSION_SEND_TO = 'AW-18137970539/5_pMCIGu9bwcEOvu7chD'
+const WHATSAPP_ADS_CONVERSION_DEDUPE_MS = 1000
+const WHATSAPP_URL_PATTERN = /^https?:\/\/(?:wa\.me|api\.whatsapp\.com|(?:web\.)?whatsapp\.com\/send)/i
+const WHATSAPP_EVENT_NAMES = new Set(['wa_click', 'product_detail_whatsapp_click', 'nav_wa_click', 'final_cta_wa_click'])
+let lastWhatsAppAdsConversionAt = -Infinity
+let whatsAppConversionListenersInstalled = false
 let analyticsInitialized = false
 const pendingGoogleAdsConversions = []
 let enhancedConversionData = null
@@ -43,6 +51,75 @@ function trackGoogleAdsConversion(conversionLabel, params = {}) {
   }
 
   window.gtag('event', 'conversion', buildGoogleAdsConversionParams(conversionLabel, params))
+}
+
+function isWhatsAppEventName(name) {
+  return WHATSAPP_EVENT_NAMES.has(name) || /(?:^|_)wa_click$|whatsapp_click$/.test(String(name || ''))
+}
+
+function isWhatsAppUrl(url) {
+  return WHATSAPP_URL_PATTERN.test(String(url || ''))
+}
+
+// Satu-satunya titik kirim konversi "Klik WhatsApp - produk". Beberapa jalur (wa_click, listener link,
+// window.open) bisa terpicu oleh klik yang sama; dedupe memastikan tepat 1 konversi per klik.
+// Memakai gtag + consent mode yang sudah ada; tanpa gtag = no-op. Tidak menahan pembukaan link WA.
+export function reportWhatsAppAdsConversion() {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
+    return false
+  }
+
+  const now = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()
+  if (now - lastWhatsAppAdsConversionAt < WHATSAPP_ADS_CONVERSION_DEDUPE_MS) {
+    return false
+  }
+  lastWhatsAppAdsConversionAt = now
+
+  window.gtag('event', 'conversion', {
+    send_to: WHATSAPP_ADS_CONVERSION_SEND_TO,
+    value: 1.0,
+    currency: 'IDR',
+  })
+
+  return true
+}
+
+function installWhatsAppConversionListeners() {
+  if (whatsAppConversionListenersInstalled || typeof window === 'undefined' || typeof document === 'undefined') {
+    return
+  }
+  whatsAppConversionListenersInstalled = true
+
+  // Link <a href="wa.me/..."> di seluruh situs (termasuk hero statis di luar #root, footer, floating).
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target?.closest?.('a[href]')
+      if (link && isWhatsAppUrl(link.href)) {
+        reportWhatsAppAdsConversion()
+      }
+    },
+    true,
+  )
+
+  // Tombol yang membuka WA lewat window.open(...) langsung di handler klik. Pembukaan WA otomatis
+  // setelah submit form (async, bukan di dalam event klik) TIDAK dihitung, supaya form tidak memicu konversi WA.
+  const originalOpen = window.open
+  if (typeof originalOpen === 'function') {
+    window.open = function patchedOpen(url, ...rest) {
+      try {
+        const currentEvent = window.event
+        const isDirectClick =
+          currentEvent?.type === 'click' && !currentEvent.target?.closest?.('button[type="submit"], input[type="submit"]')
+        if (isDirectClick && isWhatsAppUrl(url)) {
+          reportWhatsAppAdsConversion()
+        }
+      } catch {
+        // abaikan: jangan pernah menghalangi pembukaan WA
+      }
+      return originalOpen.call(window, url, ...rest)
+    }
+  }
 }
 
 function normalizeEnhancedEmail(email) {
@@ -219,6 +296,7 @@ export function initializeAnalytics() {
   }
 
   analyticsInitialized = true
+  installWhatsAppConversionListeners()
   updateConsent(getConsentPreferences())
   applyEnhancedConversionUserData()
 
@@ -350,7 +428,10 @@ export function trackEvent(name, params = {}) {
   if (window.gtag) {
     const conversionLabel = googleAdsConversions[name]
 
-    if (googleAdsId && conversionLabel) {
+    if (isWhatsAppEventName(name)) {
+      // Klik WA: hanya konversi "Klik WhatsApp - produk" (1x per klik), tidak pernah "Lead form B2B".
+      reportWhatsAppAdsConversion()
+    } else if (googleAdsId && conversionLabel) {
       trackGoogleAdsConversion(conversionLabel, params)
     }
 
