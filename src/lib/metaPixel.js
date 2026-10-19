@@ -1,7 +1,48 @@
 import { getConsentPreferences } from './consent'
 import { isCssStore } from './storeConfig'
 
+// Meta Pixel HANYA dimuat setelah consent kategori "analytics" (kategori yang sama yang membuka ad_storage /
+// ad_user_data / ad_personalization di Google Consent Mode, lihat updateConsent di analytics.js).
+// Sebelum consent: tidak ada request ke connect.facebook.net / facebook.com/tr dan tidak ada cookie _fbp.
 const loadedPixelIds = new Set()
+// Pixel yang diminta halaman (mis. Oriana) sebelum ada consent: dimuat begitu consent diberikan.
+const pendingPixelIds = new Set()
+let pixelRevoked = false
+let lastPageViewKey = null
+
+export function hasMetaPixelConsent(preferences = getConsentPreferences()) {
+  return preferences?.analytics === 'accepted'
+}
+
+function currentPageKey() {
+  return `${window.location.pathname}${window.location.search}`
+}
+
+function clearMetaPixelCookies() {
+  if (typeof document === 'undefined' || !/(?:^|;\s*)_fb[pc]=/.test(document.cookie)) {
+    return
+  }
+  const host = window.location.hostname
+  const domains = ['', host, `.${host.replace(/^www\./, '')}`]
+  ;['_fbp', '_fbc'].forEach((name) => {
+    domains.forEach((domain) => {
+      document.cookie = `${name}=; path=/; max-age=0${domain ? `; domain=${domain}` : ''}`
+    })
+  })
+}
+
+/** Consent ditolak/ditarik: hentikan Pixel di sesi ini (fbq consent revoke) dan hapus cookie _fbp/_fbc. */
+export function revokeMetaPixel() {
+  if (typeof window === 'undefined') {
+    return
+  }
+  if (typeof window.fbq === 'function' && loadedPixelIds.size > 0 && !pixelRevoked) {
+    window.fbq('consent', 'revoke')
+    pixelRevoked = true
+    lastPageViewKey = null
+  }
+  clearMetaPixelCookies()
+}
 
 export function getCssMetaPixelId() {
   return String(import.meta.env.VITE_META_PIXEL_CSS_ID || '').trim()
@@ -16,11 +57,7 @@ export function getActiveStoreMetaPixelId() {
 }
 
 function canTrackStoreMetaPixel() {
-  return (
-    Boolean(getActiveStoreMetaPixelId()) &&
-    getConsentPreferences().analytics === 'accepted' &&
-    typeof window !== 'undefined'
-  )
+  return Boolean(getActiveStoreMetaPixelId()) && typeof window !== 'undefined' && hasMetaPixelConsent()
 }
 
 function ensureStoreMetaPixelReady() {
@@ -103,42 +140,65 @@ function buildMetaCommerceParams(params = {}) {
   return meta
 }
 
+function loadMetaPixelScript() {
+  if (window.fbq) {
+    return
+  }
+  /* eslint-disable */
+  ;(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+    }
+    if (!f._fbq) f._fbq = n
+    n.push = n
+    n.loaded = !0
+    n.version = '2.0'
+    n.queue = []
+    t = b.createElement(e)
+    t.async = !0
+    t.src = v
+    s = b.getElementsByTagName(e)[0]
+    s.parentNode.insertBefore(t, s)
+  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
+  /* eslint-enable */
+}
+
+/** Muat + init Pixel (sekali per ID) dan kirim 1 PageView untuk ID tsb. Tanpa consent: hanya dicatat sebagai pending. */
 export function initializeMetaPixel(pixelId) {
-  if (!pixelId || typeof window === 'undefined' || loadedPixelIds.has(pixelId)) {
+  if (!pixelId || typeof window === 'undefined') {
     return false
   }
 
-  if (!window.fbq) {
-    /* eslint-disable */
-    ;(function (f, b, e, v, n, t, s) {
-      if (f.fbq) return
-      n = f.fbq = function () {
-        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-      }
-      if (!f._fbq) f._fbq = n
-      n.push = n
-      n.loaded = !0
-      n.version = '2.0'
-      n.queue = []
-      t = b.createElement(e)
-      t.async = !0
-      t.src = v
-      s = b.getElementsByTagName(e)[0]
-      s.parentNode.insertBefore(t, s)
-    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
-    /* eslint-enable */
+  if (!hasMetaPixelConsent()) {
+    pendingPixelIds.add(pixelId)
+    return false
+  }
+
+  if (loadedPixelIds.has(pixelId)) {
+    return false
+  }
+
+  loadMetaPixelScript()
+
+  if (pixelRevoked) {
+    window.fbq('consent', 'grant')
+    pixelRevoked = false
   }
 
   window.fbq('init', pixelId)
-  window.fbq('track', 'PageView')
+  window.fbq('trackSingle', pixelId, 'PageView')
 
   loadedPixelIds.add(pixelId)
+  pendingPixelIds.delete(pixelId)
+  lastPageViewKey = currentPageKey()
 
   return true
 }
 
 export function trackMetaPixelEvent(eventName, params = {}, options = {}) {
-  if (!eventName || typeof window === 'undefined') {
+  // Tanpa consent: event tidak dikirim (juga tidak diantrikan/dikirim belakangan).
+  if (!eventName || typeof window === 'undefined' || !hasMetaPixelConsent()) {
     return
   }
 
@@ -219,20 +279,37 @@ export function syncMetaPixelStandardEvent(eventName, params = {}) {
   }
 }
 
+/**
+ * Dipanggil saat consent berubah dan setiap pindah route. Consent ada → muat Pixel toko (+ pending, mis. Oriana)
+ * dan kirim PageView maksimal 1x per URL. Consent tidak ada/ditarik → revoke di sesi ini.
+ */
 export function syncStoreMetaPixelTracking(consentPreferences = {}) {
-  const pixelId = getActiveStoreMetaPixelId()
-
-  if (!pixelId || consentPreferences.analytics !== 'accepted') {
+  if (typeof window === 'undefined') {
     return false
   }
 
-  const isNew = initializeMetaPixel(pixelId)
-
-  if (!isNew && window.fbq) {
-    window.fbq('track', 'PageView')
+  if (!hasMetaPixelConsent(consentPreferences)) {
+    revokeMetaPixel()
+    return false
   }
 
-  return true
+  if (pixelRevoked && typeof window.fbq === 'function') {
+    window.fbq('consent', 'grant')
+    pixelRevoked = false
+  }
+
+  const pixelId = getActiveStoreMetaPixelId()
+  if (pixelId) {
+    initializeMetaPixel(pixelId)
+  }
+  pendingPixelIds.forEach((id) => initializeMetaPixel(id))
+
+  if (loadedPixelIds.size > 0 && typeof window.fbq === 'function' && lastPageViewKey !== currentPageKey()) {
+    window.fbq('track', 'PageView')
+    lastPageViewKey = currentPageKey()
+  }
+
+  return loadedPixelIds.size > 0
 }
 
 /** @deprecated Prefer syncStoreMetaPixelTracking */

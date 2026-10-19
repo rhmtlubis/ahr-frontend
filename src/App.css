@@ -5989,9 +5989,23 @@ main {
 
 .cookie-consent-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: 4px 12px;
   text-align: center;
+}
+
+/* Link footer "Pengaturan cookie" (button bergaya link). */
+.cookie-settings-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .cookie-consent-link {

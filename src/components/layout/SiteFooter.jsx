@@ -4,6 +4,7 @@ import { useLanguage } from '../../lib/i18n.jsx'
 import { PRIVACY_POLICY_PATH } from '../../lib/legalLinks'
 import { getRetailFooterContent, getStoreBrandName, isCssStore } from '../../lib/storeConfig'
 import CssBrandMark from '../css/CssBrandMark.jsx'
+import CookieSettingsLink from './CookieSettingsLink.jsx'
 
 export default function SiteFooter({
   footerGroups,
@@ -114,6 +115,7 @@ export default function SiteFooter({
           {!isCssStore() ? (
             <a href={PRIVACY_POLICY_PATH}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>
           ) : null}
+          <CookieSettingsLink label={language === 'en' ? 'Cookie settings' : 'Pengaturan cookie'} />
           <a href="#hero">{t('common.backToTop')}</a>
         </div>
       </div>

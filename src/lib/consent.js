@@ -102,3 +102,12 @@ export function isConsentPending() {
 
   return preferences.analytics === 'unknown' && preferences.personalization === 'unknown'
 }
+
+// Link "Pengaturan cookie" (footer) → membuka ulang bar consent lewat ConsentSettingsHost (main.jsx).
+export const CONSENT_SETTINGS_EVENT = 'ahr:open-consent-settings'
+
+export function openConsentSettings() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(CONSENT_SETTINGS_EVENT))
+  }
+}

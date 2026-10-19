@@ -169,6 +169,7 @@
 .lv2-footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--lv-text); }
 .lv2-footer-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .lv2-footer-links a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-underline-offset: 3px; }
+.lv2-footer-links .lv2-cookie-link { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 3px; color: inherit; }
 .lv2-footer-links span { display: inline-flex; align-items: center; min-height: 48px; }
 
 /* Bukti produksi: poster + klik untuk putar (video tidak dimuat sebelum diklik) */

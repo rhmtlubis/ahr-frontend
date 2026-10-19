@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLanguage } from '../../lib/i18n.jsx'
 
@@ -7,9 +7,17 @@ export default function CookieConsentBanner({
   onAcceptAnalyticsOnly,
   onAcceptPersonalizationOnly,
   onRejectAll,
+  onClose,
+  autoFocus = false,
 }) {
   const { t } = useLanguage()
   const [showPreferences, setShowPreferences] = useState(false)
+  const bannerRef = useRef(null)
+
+  // Dibuka ulang dari footer: pindahkan fokus ke bar supaya pengguna keyboard langsung sampai.
+  useEffect(() => {
+    if (autoFocus) bannerRef.current?.querySelector('button')?.focus()
+  }, [autoFocus])
 
   // Layout bar bawah (non-modal): tandai <html> selama bar tampil supaya sticky CTA halaman tidak bertumpuk.
   useEffect(() => {
@@ -26,6 +34,7 @@ export default function CookieConsentBanner({
     <div className="cookie-consent-overlay">
       <div
         className="cookie-consent-banner"
+        ref={bannerRef}
         role="dialog"
         aria-modal="false"
         aria-live="polite"
@@ -54,6 +63,11 @@ export default function CookieConsentBanner({
           >
             {showPreferences ? t('cookie.hidePreferences') : t('cookie.showPreferences')}
           </button>
+          {onClose ? (
+            <button className="cookie-consent-link cookie-consent-close" type="button" onClick={onClose}>
+              Tutup
+            </button>
+          ) : null}
         </div>
 
         {showPreferences ? (

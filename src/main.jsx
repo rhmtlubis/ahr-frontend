@@ -9,6 +9,7 @@ import { CustomerProvider } from './lib/customer.jsx'
 import { LanguageProvider } from './lib/i18n.jsx'
 import { initializeAnalytics, sanitizeAnalyticsPath, trackPageView, updateConsent } from './lib/analytics'
 import { syncStoreMetaPixelTracking } from './lib/metaPixel'
+import ConsentSettingsHost from './components/layout/ConsentSettingsHost.jsx'
 import { getBackendUrl } from './lib/api'
 import { captureMarketingAttribution } from './lib/attribution'
 import { getConsentPreferences } from './lib/consent'
@@ -106,6 +107,7 @@ createRoot(document.getElementById('root')).render(
         <CartProvider>
           <RouteScrollManager />
           <AnalyticsRouteTracker />
+          <ConsentSettingsHost />
           <CartRecoveryBanner />
           <Suspense fallback={<RouteFallback />}>
             <Routes>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { LEAN_DRAFT_MARKER, buildLeanTopHtml, leanIcon } from '../../lib/b2bLeanLanding.js'
 import './B2BLeanLanding.css'
+import CookieSettingsLink from '../layout/CookieSettingsLink.jsx'
 
 const BENEFIT_ICONS = {
   moq: 'M4 7h16M4 12h16M4 17h10',
@@ -511,6 +512,7 @@ export default function B2BLeanLanding({
               </span>
             ) : null}
             <a href="/profil">Profil perusahaan</a>
+            <CookieSettingsLink className="cookie-settings-link lv2-cookie-link" />
           </nav>
         </div>
       </footer>
