@@ -191,6 +191,21 @@ export const b2bLandingVariants = {
         subtitle: 'Pembuatan jersey untuk tim, sekolah, dan perusahaan: MOQ 5 pcs, produksi 2–3 hari kerja.',
         primaryCta: 'Chat WhatsApp',
         secondaryCta: 'Isi Form Penawaran',
+        // Form singkat di hero (draft-hero-form). Field dipetakan ke payload form bawah:
+        // name → name, phone → phone, qty → quantity_estimate. Hapus objek ini = hero kembali ke 2 tombol.
+        form: {
+          title: 'Minta penawaran — dibalas via WhatsApp',
+          nameLabel: 'Nama *',
+          phoneLabel: 'No. WhatsApp *',
+          qtyLabel: 'Estimasi qty (pcs) *',
+          segmentLabel: 'Kebutuhan *',
+          segments: [
+            { value: 'team-order', label: 'Tim / komunitas' },
+            { value: 'school-corporate', label: 'Sekolah / perusahaan' },
+          ],
+          submitLabel: 'Kirim & Minta Penawaran',
+          waLabel: 'atau Chat WhatsApp langsung',
+        },
         badgeStrong: 'Full print',
         badgeLight: 'sublimasi',
         // Foto asli dari Komisaris (8 Okt 2026): mesin printing sublim mencetak panel jersey di workshop.

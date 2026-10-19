@@ -29,7 +29,7 @@ import { getB2bLandingVariant, b2bSocialLinks, b2bPortfolioItems, b2bEmbedLinks 
 import { useLocation } from 'react-router-dom'
 import { FaInstagram, FaTiktok } from 'react-icons/fa6'
 import { clearPersonalizationData } from './lib/personalization'
-import { formatB2bQuantity, validateB2bQuantity } from './lib/b2bLeadForm'
+import { formatB2bQuantity, validateB2bPhone, validateB2bQuantity } from './lib/b2bLeadForm'
 import useDocumentTitle from './lib/useDocumentTitle'
 import B2BLeanLanding from './components/b2b/B2BLeanLanding.jsx'
 import { buildLeanWhatsAppUrl } from './lib/b2bLeanLanding.js'
@@ -214,6 +214,7 @@ export default function B2BLandingPage() {
   const [pageContent, setPageContent] = useState(() => applyB2bVariantContent(b2bFallbackContent, landingVariant))
   const isLeanLayout = landingVariant?.layout === 'lean' && Boolean(landingVariant?.lean)
   const [form, setForm] = useState(defaultForm)
+  const formState = form
   const [status, setStatus] = useState({ state: 'idle', message: '' })
   const [consentPreferences, setConsentPreferencesState] = useState({
     analytics: 'unknown',
@@ -463,21 +464,21 @@ export default function B2BLandingPage() {
   }
 
   // Konversi "Lead form B2B": dipanggil hanya setelah POST /api/b2b/leads berhasil.
-  const trackB2bLeadConversion = async (buttonLocation) => {
+  const trackB2bLeadConversion = async (buttonLocation, data = form) => {
     // Enhanced Conversions: hash phone before Ads conversion fires.
-    if (form.phone?.trim()) {
-      await setEnhancedConversionUserData({ phone: form.phone })
+    if (data.phone?.trim()) {
+      await setEnhancedConversionUserData({ phone: data.phone })
     }
 
     trackEvent('b2b_landing_lead_submitted', {
       button_location: buttonLocation,
-      buyer_type: form.buyer_type,
-      market_type: form.market_type,
+      buyer_type: data.buyer_type,
+      market_type: data.market_type,
     })
   }
 
   // Layout lean: link wa.me + UTM (utm_content=lp_konveksi) + kode SRC; isi form ikut ke prefill bila ada.
-  const buildLeanWhatsAppHref = () => {
+  const buildLeanWhatsAppHref = (form = formState) => {
     const hasFormInput = form.name || form.organization || form.quantity_estimate || form.notes
     const lines = hasFormInput
       ? [
@@ -495,9 +496,9 @@ export default function B2BLandingPage() {
     )
   }
 
-  const openB2bWhatsApp = (ctaContext, message = formMessage) => {
+  const openB2bWhatsApp = (ctaContext, message = formMessage, data = form) => {
     if (isLeanLayout) {
-      window.open(buildLeanWhatsAppHref(), '_blank', 'noopener,noreferrer')
+      window.open(buildLeanWhatsAppHref(data), '_blank', 'noopener,noreferrer')
       return
     }
 
@@ -514,21 +515,48 @@ export default function B2BLandingPage() {
     openB2bWhatsApp(ctaContext)
   }
 
-  const handleSubmit = async (event, ctaContext = 'b2b-landing-form') => {
+  // `heroFields` (opsional): form singkat hero LP v2 (nama, WA, qty, segmen wajib dipilih). Payload, endpoint,
+  // validasi qty/WA, dan tracking SAMA dengan form bawah; field lain memakai default form (organization '',
+  // notes '', buyer_type/market_type 'b2b'). `onStatus` = status khusus form hero.
+  const handleSubmit = async (event, ctaContext = 'b2b-landing-form', heroFields = null, onStatus = setStatus) => {
     event.preventDefault()
 
-    const quantityError = validateB2bQuantity(form.quantity_estimate)
-    if (quantityError) {
-      setStatus({ state: 'error', message: quantityError })
+    const data = heroFields ? { ...defaultForm, ...heroFields } : form
+
+    if (heroFields) {
+      if (!String(data.name || '').trim()) {
+        onStatus({ state: 'error', message: 'Isi nama Anda.', field: 'name' })
+        return
+      }
+    }
+
+    // Validasi format WA: form hero dan form bawah LP v2 (layout lean). Halaman B2B lain tidak berubah.
+    if (heroFields || isLeanLayout) {
+      const phoneError = validateB2bPhone(data.phone)
+      if (phoneError) {
+        onStatus({ state: 'error', message: phoneError, field: 'phone' })
+        return
+      }
+    }
+
+    if (heroFields && !['team-order', 'school-corporate'].includes(data.segment)) {
+      onStatus({ state: 'error', message: 'Pilih kebutuhan: Tim / komunitas atau Sekolah / perusahaan.', field: 'segment' })
       return
     }
 
-    setStatus({ state: 'loading', message: 'Mengirim data prospek...' })
+    const quantityError = validateB2bQuantity(data.quantity_estimate)
+    if (quantityError) {
+      onStatus({ state: 'error', message: quantityError, field: 'qty' })
+      return
+    }
+
+    onStatus({ state: 'loading', message: 'Mengirim data prospek...' })
 
     const attribution = getAttributionParams()
     const payload = {
-      ...form,
-      quantity_estimate: `${formatB2bQuantity(form.quantity_estimate)} pcs`,
+      ...data,
+      ...(heroFields ? { name: data.name.trim(), phone: data.phone.trim() } : {}),
+      quantity_estimate: `${formatB2bQuantity(data.quantity_estimate)} pcs`,
       source_page: window.location.pathname,
       cta_context: ctaContext,
       referrer_url: document.referrer || window.location.href,
@@ -538,19 +566,21 @@ export default function B2BLandingPage() {
     try {
       await saveB2BLead(payload)
     } catch (error) {
-      setStatus({
+      onStatus({
         state: 'error',
         message: error.message || 'Lead gagal tersimpan. Anda tetap bisa lanjut ke WhatsApp.',
       })
       // Gagal simpan: tetap buka WA sebagai jalur cadangan, TANPA konversi.
-      openB2bWhatsApp(`${ctaContext}-fallback`)
+      openB2bWhatsApp(`${ctaContext}-fallback`, formMessage, data)
       return
     }
 
-    await trackB2bLeadConversion(ctaContext)
-    openB2bWhatsApp(ctaContext)
-    setStatus({ state: 'success', message: 'Terima kasih, form terkirim. WhatsApp kami sudah dibuka.' })
-    setForm(defaultForm)
+    await trackB2bLeadConversion(ctaContext, data)
+    openB2bWhatsApp(ctaContext, formMessage, data)
+    onStatus({ state: 'success', message: 'Terima kasih, form terkirim. WhatsApp kami sudah dibuka.' })
+    if (!heroFields) {
+      setForm(defaultForm)
+    }
   }
 
   const consentBanner =

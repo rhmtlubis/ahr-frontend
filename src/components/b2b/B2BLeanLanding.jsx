@@ -152,6 +152,63 @@ export default function B2BLeanLanding({
     return () => document.removeEventListener('click', handleClick, true)
   }, [onWhatsAppClick])
 
+  // Form singkat di hero: HTML-nya statis (prerender, di luar #root), jadi submit ditangani lewat listener.
+  // Memakai onSubmit (handleSubmit) yang sama dengan form bawah → 1 POST + 1 konversi "Lead form B2B" per
+  // submit yang berhasil; tidak ada data-wa di form, jadi konversi WA tidak ikut terpicu.
+  const onSubmitRef = useRef(onSubmit)
+  useEffect(() => {
+    onSubmitRef.current = onSubmit
+  })
+  useEffect(() => {
+    const heroForm = document.getElementById('lv2-hero-form')
+    if (!heroForm) {
+      return undefined
+    }
+    const statusEl = heroForm.querySelector('.lv2-hero-form-status')
+    const button = heroForm.querySelector('button[type="submit"]')
+    const label = button?.querySelector('.lv2-hf-label')
+    const idleLabel = label?.textContent || ''
+    const input = (key) => heroForm.querySelector(`[data-hf="${key}"]`)
+    let busy = false
+
+    const setHeroStatus = ({ state, message, field }) => {
+      busy = state === 'loading'
+      if (button) button.disabled = busy
+      if (label) label.textContent = busy ? 'Mengirim...' : idleLabel
+      if (statusEl) {
+        statusEl.hidden = !message
+        statusEl.textContent = message || ''
+        statusEl.className = `lv2-form-status lv2-hero-form-status lv2-form-status--${state}`
+      }
+      ;['name', 'phone', 'qty', 'segment'].forEach((key) => {
+        const el = input(key)
+        if (el) el.setAttribute('aria-invalid', String(state === 'error' && field === key))
+      })
+      if (state === 'error' && field) {
+        ;(field === 'segment' ? input('segment')?.querySelector('input') : input(field))?.focus()
+      }
+      if (state === 'success') heroForm.reset()
+    }
+
+    const handleHeroSubmit = (event) => {
+      event.preventDefault()
+      if (busy) return
+      onSubmitRef.current(
+        event,
+        'b2b-lean-hero-form',
+        {
+          name: input('name')?.value || '',
+          phone: input('phone')?.value || '',
+          quantity_estimate: input('qty')?.value || '',
+          segment: heroForm.querySelector('input[name="hf_segment"]:checked')?.value || '',
+        },
+        setHeroStatus,
+      )
+    }
+    heroForm.addEventListener('submit', handleHeroSubmit)
+    return () => heroForm.removeEventListener('submit', handleHeroSubmit)
+  }, [])
+
   useEffect(() => {
     const target = formRef.current
     if (!target || typeof IntersectionObserver === 'undefined') {

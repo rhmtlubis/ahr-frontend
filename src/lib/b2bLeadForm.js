@@ -32,3 +32,23 @@ export function formatB2bQuantity(value) {
   const quantity = parseB2bQuantity(value)
   return quantity === null ? '' : String(quantity)
 }
+
+/**
+ * Validasi ringan nomor WhatsApp Indonesia (form hero). Menerima 08xx / 628xx / +62 8xx, spasi/strip boleh.
+ * Hanya cek format di browser; backend tetap sumber validasi akhir.
+ */
+export function validateB2bPhone(value) {
+  const raw = String(value || '').trim()
+  if (!raw) {
+    return 'Isi nomor WhatsApp.'
+  }
+  if (/[^\d\s+().-]/.test(raw)) {
+    return 'Nomor WhatsApp hanya boleh angka (contoh 0812xxxxxxx).'
+  }
+  const digits = raw.replace(/\D/g, '')
+  const local = digits.startsWith('62') ? `0${digits.slice(2)}` : digits
+  if (!/^08\d{7,12}$/.test(local)) {
+    return 'Nomor WhatsApp tidak valid (contoh 0812xxxxxxx).'
+  }
+  return null
+}

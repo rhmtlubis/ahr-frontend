@@ -7,6 +7,8 @@
  * - B2BLeanLanding.jsx: memakai HTML yang sama bila hero statis tidak ada (mis. `vite dev`).
  */
 
+import { PRIVACY_POLICY_PATH } from './legalLinks.js'
+
 export const LEAN_DRAFT_MARKER = /\[(?:KONFIRMASI OWNER|PERLU DATA OWNER)[^\]]*\]/
 
 const ICONS = {
@@ -59,8 +61,43 @@ function buildPictureHtml(image) {
   return [
     '<picture>',
     `<source media="(min-width: 900px)" srcset="${escapeHtml(image.desktopSrcSet)}" sizes="(min-width: 1240px) 480px, 40vw" width="${image.desktopWidth}" height="${image.desktopHeight}">`,
-    `<img class="lv2-hero-img" src="${escapeHtml(image.src)}" srcset="${escapeHtml(image.mobileSrcSet)}" sizes="(min-width: 900px) 40vw, calc(100vw - 32px)" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}" fetchpriority="high">`,
+    `<img class="lv2-hero-img" src="${escapeHtml(image.src)}" srcset="${escapeHtml(image.mobileSrcSet)}" sizes="(min-width: 900px) 40vw, calc(100vw - 32px)" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}" fetchpriority="high" decoding="sync">`,
     '</picture>',
+  ].join('')
+}
+
+/**
+ * Form singkat di hero (3 field). Dirender statis (di luar #root) supaya terlihat di first fold tanpa
+ * menunggu JS dan tanpa layout shift. Input sengaja TANPA atribut `name`: bila form disubmit sebelum JS
+ * siap, browser hanya melompat ke #form (form bawah) dan tidak menaruh data pribadi di URL.
+ * Submit ditangani B2BLeanLanding.jsx (event delegation) memakai handleSubmit yang sama dengan form bawah.
+ */
+function buildHeroFormHtml(form, lean, waAttrs, waLabel) {
+  const privacyHref = escapeHtml(lean.legal?.privacyHref || PRIVACY_POLICY_PATH)
+  const field = (key, label, attrs) =>
+    `<label class="lv2-field lv2-hf-${key}">${escapeHtml(label)}<input data-hf="${key}" required ${attrs}></label>`
+  return [
+    `<form class="lv2-form lv2-hero-form" id="lv2-hero-form" action="#form" novalidate aria-labelledby="lv2-hero-form-title">`,
+    `<p class="lv2-hero-form-title" id="lv2-hero-form-title">${escapeHtml(form.title)}</p>`,
+    '<div class="lv2-hero-form-grid">',
+    field('name', form.nameLabel, 'id="lv2-hf-name" autocomplete="name" enterkeyhint="next"'),
+    field('phone', form.phoneLabel, 'id="lv2-hf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx" enterkeyhint="next"'),
+    field('qty', form.qtyLabel, 'id="lv2-hf-qty" inputmode="numeric" placeholder="min. 5" enterkeyhint="send"'),
+    '</div>',
+    // Segmen wajib dipilih (tidak ada default tersembunyi). Nilai = opsi select form bawah.
+    `<fieldset class="lv2-hf-seg" data-hf="segment" aria-required="true"><legend class="lv2-sr">${escapeHtml(form.segmentLabel)}</legend>`,
+    (form.segments || [])
+      .map(
+        (seg) =>
+          `<label><input type="radio" name="hf_segment" value="${escapeHtml(seg.value)}"><span>${escapeHtml(seg.label)}</span></label>`,
+      )
+      .join(''),
+    '</fieldset>',
+    `<button class="lv2-btn lv2-btn--primary" type="submit">${ICONS.form}<span class="lv2-hf-label">${escapeHtml(form.submitLabel)}</span></button>`,
+    '<p class="lv2-form-status lv2-hero-form-status" role="status" aria-live="polite" hidden></p>',
+    `<p class="privacy-form-notice lv2-form-note">Dengan mengirim form, Anda setuju dihubungi via WhatsApp sesuai <a href="${privacyHref}">Kebijakan Privasi</a>.</p>`,
+    '</form>',
+    `<a class="lv2-hero-wa" data-wa="hero" ${waAttrs}>${ICONS.whatsapp}<span>${escapeHtml(form.waLabel || waLabel)}</span></a>`,
   ].join('')
 }
 
@@ -96,10 +133,14 @@ export function buildLeanTopHtml(variant, { phoneNumber, sourceCode } = {}) {
     `<p class="lv2-chip">${ICONS.pin}<span>${escapeHtml(hero.eyebrow)}</span></p>`,
     `<h1 id="lv2-hero-title" class="lv2-h1">${escapeHtml(hero.titleStrong)} <span>${escapeHtml(hero.titleLight)}</span></h1>`,
     `<p class="lv2-hero-sub">${escapeHtml(hero.subtitle)}</p>`,
-    '<div class="lv2-hero-ctas">',
-    `<a class="lv2-btn lv2-btn--primary" data-wa="hero" ${waAttrs}>${ICONS.whatsapp}<span>${escapeHtml(hero.primaryCta)}</span></a>`,
-    `<a class="lv2-btn lv2-btn--ghost" href="#form" data-form-cta="hero">${ICONS.form}<span>${escapeHtml(hero.secondaryCta)}</span></a>`,
-    '</div>',
+    hero.form
+      ? buildHeroFormHtml(hero.form, lean, waAttrs, hero.primaryCta)
+      : [
+          '<div class="lv2-hero-ctas">',
+          `<a class="lv2-btn lv2-btn--primary" data-wa="hero" ${waAttrs}>${ICONS.whatsapp}<span>${escapeHtml(hero.primaryCta)}</span></a>`,
+          `<a class="lv2-btn lv2-btn--ghost" href="#form" data-form-cta="hero">${ICONS.form}<span>${escapeHtml(hero.secondaryCta)}</span></a>`,
+          '</div>',
+        ].join(''),
     `<p class="lv2-hero-meta">${ICONS.clock}<span>CS ${escapeHtml(lean.contact.whatsappDisplay)} · ${escapeHtml(lean.contact.hours)}</span></p>`,
     '</div>',
     '<figure class="lv2-hero-media">',

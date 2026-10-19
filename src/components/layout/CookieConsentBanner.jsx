@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLanguage } from '../../lib/i18n.jsx'
 
@@ -11,6 +11,13 @@ export default function CookieConsentBanner({
   const { t } = useLanguage()
   const [showPreferences, setShowPreferences] = useState(false)
 
+  // Layout bar bawah (non-modal): tandai <html> selama bar tampil supaya sticky CTA halaman tidak bertumpuk.
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.add('has-cookie-bar')
+    return () => root.classList.remove('has-cookie-bar')
+  }, [])
+
   if (typeof document === 'undefined') {
     return null
   }
@@ -20,7 +27,7 @@ export default function CookieConsentBanner({
       <div
         className="cookie-consent-banner"
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-live="polite"
         aria-label={t('cookie.ariaLabel')}
       >

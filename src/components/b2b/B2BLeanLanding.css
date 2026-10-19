@@ -63,6 +63,37 @@
 .lv2-badge strong { font-size: 15px; font-weight: 800; color: var(--lv-gold); }
 .lv2-badge span { font-size: 12px; }
 
+/* Form singkat di hero (statis, ikut CSS kritis). Ukuran tetap sejak HTML awal → tanpa layout shift. */
+.lv2-hero-form { margin-top: 12px; gap: 8px; padding: 12px 14px; border: 1px solid var(--lv-line); box-shadow: 0 14px 34px rgba(2, 37, 84, 0.1); }
+.lv2-hero-form-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.lv2-hero-form-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; }
+.lv2-hero-form .lv2-hf-name { grid-column: 1 / -1; }
+.lv2-hero-form .lv2-field input { min-height: 44px; padding: 9px 12px; }
+.lv2-hero-form .lv2-field input[aria-invalid="true"] { border-color: #d14343; outline: 2px solid rgba(209, 67, 67, 0.35); }
+.lv2-hero-form .lv2-btn { width: 100%; }
+.lv2-hero-form .lv2-btn[disabled] { opacity: .7; cursor: progress; }
+.lv2-hero-form-status[hidden] { display: none; }
+.lv2-hf-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.lv2-hf-seg label { position: relative; display: block; }
+.lv2-hf-seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.lv2-hf-seg span { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 2px 4px; border-radius: 12px; border: 1px solid rgba(2, 37, 84, 0.2); background: #fff; font-size: 13px; white-space: nowrap; font-weight: 700; line-height: 1.2; text-align: center; color: var(--lv-navy-2); }
+.lv2-hf-seg input:checked + span { background: var(--lv-navy); border-color: var(--lv-navy); color: #fff; }
+.lv2-hf-seg input:focus-visible + span { outline: 3px solid var(--lv-gold); outline-offset: 2px; }
+.lv2-hf-seg[aria-invalid="true"] span { border-color: #d14343; }
+.lv2-hero-form .lv2-form-note { line-height: 1.4; }
+.lv2-hero-wa { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 8px; border-radius: 999px; border: 2px solid rgba(2, 37, 84, 0.18); background: #fff; font-weight: 700; font-size: 15px; color: var(--lv-navy); }
+.lv2-hero-wa .lv2-ico { color: #1a9e4b; }
+.lv2-hero-wa:focus-visible { outline: 3px solid var(--lv-gold); outline-offset: 2px; }
+.lv2-hero-form + .lv2-hero-wa + .lv2-hero-meta { margin-top: 10px; }
+@media (max-width: 899px) {
+  .lv2-hero:has(.lv2-hero-form) { padding-top: 0; }
+  .lv2-hero:has(.lv2-hero-form) .lv2-h1 { margin-top: 8px; }
+  .lv2-hero-form { padding-top: 10px; }
+  .lv2-hero:has(.lv2-hero-form) .lv2-hero-form { margin-top: 10px; }
+  .lv2-hero:has(.lv2-hero-form) .lv2-hero-sub { margin-top: 8px; }
+  .lv2-hero-form .lv2-btn { min-height: 48px; }
+}
+
 /* Sections */
 .lv2-section { padding: 48px 0; }
 .lv2-section--white { background: #fff; }
@@ -185,6 +216,10 @@
   .lv2-h1 { font-size: 48px; line-height: 1.04; }
   .lv2-hero-sub { font-size: 18px; margin-top: 18px; }
   .lv2-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .lv2-hero-form { margin-top: 24px; padding: 20px; gap: 12px; }
+  .lv2-hero-form-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.9fr); }
+  .lv2-hero-form .lv2-hf-name { grid-column: auto; }
+  .lv2-hero-wa { display: inline-flex; padding: 0 22px; }
   .lv2-btn { min-height: 56px; padding: 0 28px; font-size: 16px; }
   .lv2-hero-img { aspect-ratio: 4 / 5; max-height: 620px; }
   .lv2-badge { right: auto; left: -28px; bottom: 40px; width: 112px; height: 112px; }
