@@ -50,6 +50,7 @@ import { clearPersonalizationData, getPersonalizedProducts } from './lib/persona
 import { buildOrganizationStructuredData } from './lib/structuredData'
 import { getCategoryRoute } from './lib/categorySeo.js'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { OFFICIAL_HOME_DESCRIPTION } from './lib/officialFacts'
 
 const defaultLeadForm = {
   name: '',
@@ -243,10 +244,10 @@ function App() {
   useDocumentTitle(
     language === 'en'
       ? 'AHR Corporation Custom Sublimation Jerseys & Sportswear Manufacturer'
-      : 'AHR Corporation Jersey Custom Sublimasi, Seragam Printing & Konveksi',
+      : 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja | AHR Corporation',
     language === 'en'
       ? 'AHR Corporation produces custom sublimation jerseys, team uniforms, sportswear, and made-to-order apparel for clubs, schools, communities, and companies.'
-      : 'AHR Corporation melayani pembuatan jersey custom sublimasi, seragam printing, dan konveksi apparel custom untuk tim, sekolah, komunitas, dan perusahaan.',
+      : OFFICIAL_HOME_DESCRIPTION,
     {
       canonicalPath: '/',
       image: '/ahr-brand-logo.webp',

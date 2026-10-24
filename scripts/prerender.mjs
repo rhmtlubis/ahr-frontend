@@ -12,6 +12,7 @@ import { getPrivacyPolicyPlainParagraphs, privacyPolicy } from '../src/content/p
 import { fallbackSiteData, legacyProductRedirects } from './prerender-fallback-data.mjs'
 import { getCategoryRoute, getCategorySeoContent } from '../src/lib/categorySeo.js'
 import { articles as fallbackArticles } from '../src/content/articles.js'
+import { applyOfficialFacts } from '../src/lib/officialFacts.js'
 import { b2bLandingVariants } from '../src/lib/b2bLandingVariants.js'
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
 import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
@@ -310,7 +311,7 @@ async function main() {
       : {
           routePath: '/',
           filePath: indexPath,
-          title: 'Jersey Custom Sublimasi, Seragam Printing & Konveksi',
+          title: 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja',
           description: siteData.brandDescription,
           image: resolveAbsoluteUrl(siteData.defaultImage),
           imageAlt: 'AHR custom jersey and sublimation apparel',
@@ -345,9 +346,7 @@ async function main() {
         },
     {
       ...makeB2bAdsPage('/kontak-kerja-sama', 'Kontak & Kerja Sama'),
-      title: 'Kontak & Kerja Sama',
-      description:
-        'Landing B2B AHR untuk kerja sama vendor, procurement, reseller, sekolah, EO, dan corporate yang butuh respon cepat ke WhatsApp.',
+      title: 'Kontak Kerja Sama Produksi Jersey',
     },
     {
       ...makeB2bAdsPage('/b2b', 'Kontak & Kerja Sama'),
@@ -604,7 +603,7 @@ async function loadLandingPayload() {
       const payload = await response.json()
 
       if (payload?.data) {
-        return payload.data
+        return applyOfficialFacts(payload.data)
       }
     } catch {
       // Fallback handled below.

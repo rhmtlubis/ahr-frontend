@@ -33,6 +33,7 @@ import { formatB2bQuantity, validateB2bPhone, validateB2bQuantity } from './lib/
 import useDocumentTitle from './lib/useDocumentTitle'
 import B2BLeanLanding from './components/b2b/B2BLeanLanding.jsx'
 import { buildLeanWhatsAppUrl } from './lib/b2bLeanLanding.js'
+import { applyOfficialFacts } from './lib/officialFacts.js'
 
 const defaultForm = {
   name: '',
@@ -347,6 +348,7 @@ export default function B2BLandingPage() {
           return
         }
 
+        payload.data = applyOfficialFacts(payload.data)
         const normalizedContent = getLandingChromeContent(payload.data, { hashPrefix: '/', locale: language })
 
         setPageContent({
@@ -454,6 +456,24 @@ export default function B2BLandingPage() {
   const waUtmContent =
     waTracking?.utmContent || `lp_${(pathname.replace(/\/$/, '').split('/').pop() || 'b2b').replace(/-/g, '_')}`
 
+  // Varian non-lean dengan `tracking` (kampanye "AHR - Search Konveksi B2B"): link wa.me ber-UTM
+  // + kode SRC, teks prefill sesuai tema halaman. Varian tanpa `tracking` tetap memakai buildWhatsAppUrl lama.
+  const buildPageWhatsAppUrl = (message, ctaContext, data = form) => {
+    if (!waTracking || isLeanLayout) {
+      return buildWhatsAppUrl(contactProfile.whatsapp_number, message, ctaContext)
+    }
+    const hasFormInput = data.name || data.organization || data.quantity_estimate || data.notes
+    const lines = hasFormInput
+      ? [
+          waTracking.waIntro,
+          `Nama / instansi: ${[data.name, data.organization].filter(Boolean).join(' / ')}`,
+          `Jumlah (pcs): ${data.quantity_estimate || ''}`,
+          `Catatan: ${data.notes || ''}`,
+        ]
+      : null
+    return buildLeanWhatsAppUrl(contactProfile.whatsapp_number, waTracking, buildWhatsAppSourceCode(waTracking), lines)
+  }
+
   // Keputusan Komisaris: klik WA hanya mengirim event GA4 `wa_click` (location, utm_content).
   // Konversi Ads "Lead form B2B" (b2b_landing_lead_submitted) HANYA dari form yang berhasil tersimpan.
   const trackWhatsAppClick = (ctaContext) => {
@@ -503,7 +523,7 @@ export default function B2BLandingPage() {
     }
 
     window.open(
-      buildWhatsAppUrl(contactProfile.whatsapp_number, message, ctaContext),
+      buildPageWhatsAppUrl(message, ctaContext, data),
       '_blank',
       'noopener,noreferrer',
     )
@@ -631,6 +651,11 @@ export default function B2BLandingPage() {
           <div className="b2b-hero-copy">
             <span className="section-kicker">{pageContent.hero.eyebrow}</span>
             <h1>{pageContent.hero.title}</h1>
+            {landingVariant?.heroBadge ? (
+              <p className="b2b-hero-differentiator">
+                <strong>{landingVariant.heroBadge}</strong>
+              </p>
+            ) : null}
             <p>{pageContent.hero.body}</p>
             <div className="hero-cta-row b2b-hero-cta-row">
               <a className="cta-button cta-button-dark" href="#hero-lead">
@@ -638,7 +663,7 @@ export default function B2BLandingPage() {
               </a>
               <a
                 className="cta-button cta-button-light b2b-hero-wa-cta"
-                href={buildWhatsAppUrl(contactProfile.whatsapp_number, formMessage, 'hero-whatsapp')}
+                href={buildPageWhatsAppUrl(formMessage, 'hero-whatsapp')}
                 onClick={(event) => handleWhatsAppCtaClick(event, 'hero-whatsapp')}
               >
                 {pageContent.hero.secondaryCta}
@@ -821,7 +846,7 @@ export default function B2BLandingPage() {
                   })
                 }
               >
-                <img alt={item.alt} loading="lazy" src={item.src} />
+                <img alt={item.alt} loading="lazy" decoding="async" src={item.src} width={item.width} height={item.height} />
                 <span>{item.caption}</span>
               </a>
             ))}
@@ -964,7 +989,7 @@ export default function B2BLandingPage() {
               <h2>{pageContent.section_content.final_cta_title}</h2>
             </div>
             <a
-              href={buildWhatsAppUrl(contactProfile.whatsapp_number, formMessage, 'final-cta')}
+              href={buildPageWhatsAppUrl(formMessage, 'final-cta')}
               onClick={(event) => handleWhatsAppCtaClick(event, 'final-cta')}
             >
               Chat WhatsApp <ArrowRight size={16} />
@@ -1052,7 +1077,7 @@ export default function B2BLandingPage() {
               </div>
               <a
                 className="cta-button cta-button-dark"
-                href={buildWhatsAppUrl(contactProfile.whatsapp_number, formMessage, 'contact-card')}
+                href={buildPageWhatsAppUrl(formMessage, 'contact-card')}
                 target="_blank"
                 rel="noreferrer"
                 onClick={(event) => handleWhatsAppCtaClick(event, 'contact-card')}

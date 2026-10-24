@@ -261,10 +261,10 @@ const translations = {
         eyebrow: 'AHR Production Motion',
       },
       stats: [
-        { value: '500+', label: 'team, school, dan komunitas ditangani' },
-        { value: '10 pcs', label: 'MOQ custom jersey mulai' },
-        { value: '7-14 hari', label: 'estimasi produksi' },
-        { value: '34 kota', label: 'cakupan pengiriman aktif' },
+        { value: '5 pcs', label: 'minimal order jersey custom' },
+        { value: '2–3 hari kerja', label: 'estimasi produksi' },
+        { value: 'Katapang', label: 'workshop Kab. Bandung' },
+        { value: '08.00–20.00', label: 'jam CS WhatsApp (WIB)' },
       ],
       capabilities: [
         {
@@ -703,10 +703,10 @@ const translations = {
         eyebrow: 'AHR Production Motion',
       },
       stats: [
-        { value: '500+', label: 'teams, schools, and communities served' },
-        { value: '10 pcs', label: 'minimum custom jersey order' },
-        { value: '7-14 days', label: 'production estimate' },
-        { value: '34 cities', label: 'active delivery coverage' },
+        { value: '5 pcs', label: 'minimum custom jersey order' },
+        { value: '2–3 working days', label: 'production estimate' },
+        { value: 'Katapang', label: 'workshop, Bandung Regency' },
+        { value: '08.00–20.00', label: 'WhatsApp CS hours (WIB)' },
       ],
       capabilities: [
         {

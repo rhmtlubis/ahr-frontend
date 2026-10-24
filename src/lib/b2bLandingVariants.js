@@ -585,6 +585,121 @@ export const b2bLandingVariants = {
   },
 }
 
+// ---------------------------------------------------------------------------
+// DRAFT QS 22 Okt 2026 — kampanye "AHR - Search Konveksi B2B" (4 landing page).
+// H1 sesuai tema ad group, pembeda di atas fold, WA ber-UTM + prefill relevan, foto produksi asli,
+// FAQ singkat (MOQ, lama produksi, cara order, area kirim). Hanya data resmi: MOQ 5 pcs,
+// produksi 2–3 hari kerja, CS 0877-1186-8290 (08.00–20.00 WIB). Tanpa harga/angka proyek/testimoni.
+// ---------------------------------------------------------------------------
+const QS_CAMPAIGN = 'ahr-search-konveksi-b2b'
+const QS_DIFFERENTIATOR = 'Min. 5 pcs, jadi 2–3 hari kerja'
+
+function qsTracking(slug, waIntro) {
+  return { utmSource: 'google', utmMedium: 'cpc', utmCampaign: QS_CAMPAIGN, utmContent: slug, waIntro }
+}
+
+// Foto produksi asli yang sudah ada di situs (/lp/konveksi, dari Komisaris 8 Okt 2026), versi 400–800w webp.
+export const b2bProductionPhotos = [
+  {
+    src: '/lp/konveksi/galeri-panel-print-400.webp',
+    alt: 'Panel jersey hasil printing sublimasi di mesin workshop AHR, Katapang',
+    caption: 'Printing sublimasi di workshop Katapang',
+    width: 400,
+    height: 500,
+  },
+  {
+    src: '/lp/konveksi/galeri-obras-400.webp',
+    alt: 'Penjahit AHR mengobras kain jersey di workshop Katapang',
+    caption: 'Obras & jahit jersey',
+    width: 400,
+    height: 500,
+  },
+  {
+    src: '/lp/konveksi/produksi-jahit-400.webp',
+    alt: 'Proses jahit jersey custom di workshop AHR Katapang',
+    caption: 'Jahit & finishing',
+    width: 400,
+    height: 500,
+  },
+]
+
+const qsFaqMoq = { question: 'Minimal order berapa pcs?', answer: 'Minimal order 5 pcs per desain.' }
+const qsFaqTime = {
+  question: 'Berapa lama produksinya?',
+  answer: 'Estimasi 2–3 hari kerja setelah desain final disetujui dan DP diterima.',
+}
+const qsFaqHow = {
+  question: 'Bagaimana cara order?',
+  answer:
+    'Chat WhatsApp 0877-1186-8290 (08.00–20.00 WIB) atau isi form: kirim jumlah, ukuran, deadline, dan referensi desain. Setelah mockup disetujui dan DP masuk, jersey diproduksi.',
+}
+const qsFaqShip = (answer) => ({ question: 'Bisa kirim ke mana saja?', answer })
+
+const qsOverrides = {
+  '/konveksi-jersey-bandung': {
+    title: 'Konveksi Jersey Bandung | Min. 5 Pcs, 2–3 Hari Kerja | AHR',
+    heroTitle: 'Konveksi Jersey Bandung — Workshop Sendiri di Katapang',
+    heroBody: 'Printing jersey full print sublimasi, jahit, dan QC dalam satu workshop di Katapang, Kabupaten Bandung. Kirim ke seluruh Indonesia.',
+    secondaryCta: 'Chat WhatsApp Konveksi Bandung',
+    waIntro: 'Halo AHR, saya mau tanya konveksi jersey di Bandung (min. 5 pcs).',
+    ship: 'Ke seluruh Indonesia via ekspedisi. Untuk area Bandung, bisa ambil di workshop Katapang dengan janji temu.',
+  },
+  '/jersey-printing-jakarta': {
+    title: 'Jersey Printing Jakarta | Min. 5 Pcs, 2–3 Hari Kerja | AHR',
+    heroTitle: 'Jersey Printing Jakarta — Kirim ke Jabodetabek',
+    heroBody: 'Jersey printing full print sublimasi untuk tim, komunitas, dan kantor di Jakarta. Diproduksi di workshop Bandung, dikirim ke Jabodetabek via ekspedisi.',
+    secondaryCta: 'Chat WhatsApp Jersey Jakarta',
+    waIntro: 'Halo AHR, saya mau order jersey printing untuk dikirim ke Jakarta (min. 5 pcs).',
+    ship: 'Jakarta dan Jabodetabek via ekspedisi, juga ke kota lain di Indonesia. Produksi di workshop Katapang, Bandung.',
+  },
+  '/vendor-jersey-b2b': {
+    title: 'Vendor Jersey B2B | Min. 5 Pcs, 2–3 Hari Kerja | AHR',
+    heroTitle: 'Vendor Jersey B2B untuk Tim, Sekolah & Perusahaan',
+    heroBody: 'Supplier jersey custom full print sublimasi untuk perusahaan, sekolah, EO, dan reseller. Produksi di workshop sendiri di Katapang, Bandung.',
+    secondaryCta: 'Chat WhatsApp Vendor B2B',
+    waIntro: 'Halo AHR, saya mencari vendor jersey untuk kebutuhan perusahaan/instansi (min. 5 pcs).',
+    ship: 'Ke seluruh Indonesia via ekspedisi, termasuk Jabodetabek. Bisa kirim ke beberapa alamat sesuai kesepakatan.',
+  },
+  '/kontak-kerja-sama': {
+    title: 'Kontak Kerja Sama Produksi Jersey | AHR',
+    heroTitle: 'Kontak Kerja Sama Produksi Jersey AHR',
+    heroBody: 'Untuk vendor, reseller, sekolah, dan perusahaan yang ingin bekerja sama produksi jersey custom. Hubungi CS via WhatsApp 0877-1186-8290, jam 08.00–20.00 WIB.',
+    secondaryCta: 'Chat WhatsApp Kerja Sama',
+    waIntro: 'Halo AHR, saya ingin diskusi kerja sama produksi jersey (min. 5 pcs).',
+    ship: 'Ke seluruh Indonesia via ekspedisi, termasuk Jabodetabek. Produksi di workshop Katapang, Bandung.',
+  },
+}
+
+// /kontak-kerja-sama sebelumnya tanpa varian → hero, stats, dan trust bar diambil dari CMS
+// ("mulai 10 pcs, produksi 7 hari kerja", "2Jt+", "34+", "Garansi Akurasi"). Sekarang varian sendiri.
+b2bLandingVariants['/kontak-kerja-sama'] = {
+  canonicalPath: '/kontak-kerja-sama',
+  description:
+    'Kontak kerja sama produksi jersey custom AHR untuk vendor, reseller, sekolah, dan perusahaan. Min. 5 pcs, produksi 2–3 hari kerja. CS WhatsApp 0877-1186-8290 (08.00–20.00 WIB).',
+  keywords: `${sharedKeywords}, kontak ahr, kerja sama produksi jersey, vendor jersey, reseller jersey`,
+  hero: { eyebrow: 'Kontak & Kerja Sama', primaryCta: 'Kirim Brief Kerja Sama' },
+  formTitle: 'Brief kerja sama',
+  formSubtitle: 'Isi singkat — kami balas via WhatsApp pada jam 08.00–20.00 WIB.',
+  waContext: 'kontak kerja sama',
+  stats: sharedStats,
+  trustBar: sharedTrustBar,
+  testimonials: [],
+  highlights: sharedHighlights,
+  socialLinks: b2bSocialLinks,
+}
+
+Object.entries(qsOverrides).forEach(([path, o]) => {
+  const variant = b2bLandingVariants[path]
+  const slug = path.replace(/^\//, '')
+  variant.title = o.title
+  variant.heroBadge = QS_DIFFERENTIATOR
+  variant.hero = { ...variant.hero, title: o.heroTitle, body: o.heroBody, secondaryCta: o.secondaryCta }
+  variant.tracking = qsTracking(slug, o.waIntro)
+  variant.portfolioItems = b2bProductionPhotos
+  variant.faqs = [qsFaqMoq, qsFaqTime, qsFaqHow, qsFaqShip(o.ship)]
+  variant.prerender = { ...(variant.prerender || {}), priceLead: `${QS_DIFFERENTIATOR} · CS WhatsApp 0877-1186-8290 (08.00–20.00 WIB)` }
+})
+
 export function getB2bLandingVariant(pathname) {
   const normalized = pathname.replace(/\/$/, '') || '/kontak-kerja-sama'
   const variant = b2bLandingVariants[normalized]
@@ -595,7 +710,7 @@ export function getB2bLandingVariant(pathname) {
   return {
     ...variant,
     socialLinks: b2bSocialLinks,
-    portfolioItems: b2bPortfolioItems,
+    portfolioItems: variant.portfolioItems || b2bPortfolioItems,
     embedLinks: b2bEmbedLinks,
     pricingTiers: b2bPricingTiers,
     pricingDisclaimer: b2bPricingDisclaimer,

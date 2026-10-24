@@ -125,14 +125,9 @@ export function getStoreSocialProof(locale = 'id') {
     title: isEnglish ? 'Trusted by teams & buyers' : 'Dipercaya tim & pembeli',
     stats: [
       {
-        id: 'teams',
-        value: '500+',
-        label: isEnglish ? 'Custom projects' : 'Proyek custom',
-      },
-      {
         id: 'production',
-        value: '±7 HK',
-        label: isEnglish ? 'Standard production' : 'Produksi standar',
+        value: '2–3 HK',
+        label: isEnglish ? 'Custom production (working days)' : 'Produksi custom (hari kerja)',
       },
       {
         id: 'payment',

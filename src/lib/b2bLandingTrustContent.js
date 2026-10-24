@@ -124,9 +124,9 @@ export const b2bServicesByPath = {
     'MOQ 5 pcs untuk trial desain',
   ],
   '/kontak-kerja-sama': [
-    'Kerja sama vendor & procurement',
-    'Bulk order corporate & sekolah',
-    'Reseller / kolaborasi brand',
+    'Produksi jersey custom untuk perusahaan & sekolah',
+    'Kerja sama reseller / brand jersey',
+    'Repeat order untuk tim & komunitas',
     'Konsultasi via WhatsApp 08.00–20.00 WIB',
   ],
 }

@@ -86,7 +86,7 @@ const b2bSteps = [
       title: '💬 Konsultasi Langsung',
       description: `
         <p>Klik tombol ini untuk <strong>langsung chat</strong> dengan tim sales kami via WhatsApp.</p>
-        ${tip('⚡', 'Respon cepat 5-15 menit pada jam kerja (Senin-Sabtu, 08:00-17:00).')}
+        ${tip('⚡', 'CS WhatsApp 0877-1186-8290, jam 08.00–20.00 WIB.')}
       `,
       side: 'bottom',
       align: 'end',
@@ -274,7 +274,7 @@ function showChoiceModal() {
           <span class="ahr-tour-choice-icon">🏢</span>
           <span class="ahr-tour-choice-text">
             <span class="ahr-tour-choice-label">Custom / Grosir / Korporat</span>
-            <span class="ahr-tour-choice-desc">Saya butuh produk custom dengan desain sendiri atau order dalam jumlah besar (20+ pcs)</span>
+            <span class="ahr-tour-choice-desc">Saya butuh produk custom dengan desain sendiri (min. 5 pcs, produksi 2–3 hari kerja)</span>
           </span>
         </button>
       </div>

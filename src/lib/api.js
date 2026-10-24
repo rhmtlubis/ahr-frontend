@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { getCatalogLandingPageUrl, getDisplayCurrency } from './currency.js'
+import { applyOfficialFactsToResponse } from './officialFacts.js'
 
 export {
   buildCatalogQuery,
@@ -92,7 +93,7 @@ export async function fetchCatalogLandingPage(locale = 'id') {
     throw new Error('Failed to load landing page content')
   }
 
-  return response.json()
+  return applyOfficialFactsToResponse(await response.json())
 }
 
 export async function fetchCatalogPriceQuote({
