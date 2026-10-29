@@ -244,7 +244,7 @@ function App() {
   useDocumentTitle(
     language === 'en'
       ? 'AHR Corporation Custom Sublimation Jerseys & Sportswear Manufacturer'
-      : 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja | AHR Corporation',
+      : 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja',
     language === 'en'
       ? 'AHR Corporation produces custom sublimation jerseys, team uniforms, sportswear, and made-to-order apparel for clubs, schools, communities, and companies.'
       : OFFICIAL_HOME_DESCRIPTION,
@@ -794,6 +794,22 @@ function App() {
 
       <main>
         <section className="hero-video-section" id="hero">
+          {/* H1 tunggal beranda (SEO 29 Okt 2026); visually-hidden agar tampilan hero tidak berubah. */}
+          <h1
+            style={{
+              position: 'absolute',
+              width: 1,
+              height: 1,
+              margin: -1,
+              padding: 0,
+              overflow: 'hidden',
+              clip: 'rect(0 0 0 0)',
+              whiteSpace: 'nowrap',
+              border: 0,
+            }}
+          >
+            {landingPageContent.hero.title || 'AHR Corporation - Jersey Custom Sublimasi dan Apparel Printing'}
+          </h1>
           {useMobileHeroVideo ? null : (
             <picture className={shouldPlayHeroVideo ? 'hero-poster hero-poster-hidden' : 'hero-poster'}>
               <source media="(max-width: 767px)" srcSet={heroPosterMobileUrl} />

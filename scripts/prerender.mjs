@@ -96,8 +96,8 @@ async function main() {
       imageAlt: breadcrumbName,
       type: 'website',
       bodyContent: buildB2bLandingBodyContent(payload, {
-        // Layout lean: H1 sudah ada di hero statis (di luar #root) → judul ringkasan tersembunyi pakai h2 (1 H1 per halaman).
-        headingTag: variant.layout === 'lean' ? 'h2' : 'h1',
+        // H1 sudah dirender halaman (hero lean / React) → judul ringkasan tersembunyi pakai h2 (1 H1 per halaman).
+        headingTag: 'h2',
         relatedLinks: variant.relatedLinks || [],
         articleHtml: variant.seoArticle ? `${variant.seoArticle.html}\n${variant.seoArticle.closingHtml || ''}` : '',
       }),
@@ -331,7 +331,7 @@ async function main() {
               name: siteData.siteName,
               url: toPublicUrl('/'),
               logo: resolveAbsoluteUrl(siteData.defaultImage),
-              description: siteData.brandDescription,
+              description: OFFICIAL_HOME_DESCRIPTION,
               contactPoint: [
                 {
                   '@type': 'ContactPoint',
@@ -346,7 +346,7 @@ async function main() {
               '@type': 'WebSite',
               name: siteData.siteName,
               url: toPublicUrl('/'),
-              description: siteData.brandDescription,
+              description: OFFICIAL_HOME_DESCRIPTION,
             },
             buildFaqSchema(siteData.faqItems),
           ],
@@ -405,6 +405,7 @@ async function main() {
           'AHR melayani kebutuhan jersey custom sublimasi, apparel printing, dan produksi seragam untuk tim, komunitas, sekolah, dan perusahaan.',
           'Halaman ini memuat ringkasan profil perusahaan untuk membantu pengunjung dan crawler memahami identitas brand AHR.',
         ],
+        { headingTag: 'h2' },
       ),
       jsonLd: [
         buildBreadcrumbSchema([
@@ -866,8 +867,8 @@ function ensureDirectory(directoryPath) {
 function buildHomepageBodyContent(siteData) {
   return [
     '<section data-prerendered-seo hidden aria-hidden="true">',
-    `  <h1>${escapeHtml(siteData.siteName)} - Jersey Custom Sublimasi dan Apparel Printing</h1>`,
-    `  <p>${escapeHtml(siteData.brandDescription)}</p>`,
+    `  <h2>${escapeHtml(siteData.siteName)} - Jersey Custom Sublimasi dan Apparel Printing</h2>`,
+    `  <p>${escapeHtml(OFFICIAL_HOME_DESCRIPTION)}</p>`,
     '  <h2>Kategori dan Produk Utama</h2>',
     '  <ul>',
     ...siteData.products.slice(0, 6).map(
@@ -1004,10 +1005,10 @@ function buildProductBodyContent(product, siteData) {
     .join('\n')
 }
 
-function buildSimplePageBodyContent(title, intro, paragraphs = []) {
+function buildSimplePageBodyContent(title, intro, paragraphs = [], { headingTag = 'h1' } = {}) {
   return [
     '<section data-prerendered-seo hidden aria-hidden="true">',
-    `  <h1>${escapeHtml(title)}</h1>`,
+    `  <${headingTag}>${escapeHtml(title)}</${headingTag}>`,
     `  <p>${escapeHtml(intro)}</p>`,
     ...paragraphs.map((paragraph) => `  <p>${escapeHtml(paragraph)}</p>`),
     '</section>',

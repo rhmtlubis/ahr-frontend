@@ -2,7 +2,7 @@ function normalizeCategoryValue(value = '') {
   return String(value || '')
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[^a-z0-9_\s-]/g, '') // underscore dipertahankan: rute asli /kategori/world_cup/
     .replace(/\s+/g, '-')
 }
 
