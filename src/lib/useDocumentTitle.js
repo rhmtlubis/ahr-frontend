@@ -11,7 +11,10 @@ const DEFAULT_OG_IMAGE = `${DEFAULT_SITE_URL}/og-preview.png`
 export function buildPageTitle(pageTitle) {
   const trimmedTitle = String(pageTitle || '').trim()
 
-  return trimmedTitle ? `${trimmedTitle} | ${DEFAULT_TITLE}` : DEFAULT_TITLE
+  if (!trimmedTitle) return DEFAULT_TITLE
+  // Jangan tambah suffix bila judul sudah berakhiran brand (mis. "| AHR", "| AHR Printing") → cegah title dobel.
+  if (/\|\s*AHR(\s+[A-Za-z]+)?\s*$/.test(trimmedTitle)) return trimmedTitle
+  return `${trimmedTitle} | ${DEFAULT_TITLE}`
 }
 
 function ensureMetaTag(selector, attributes) {
