@@ -12,8 +12,8 @@ import { getPrivacyPolicyPlainParagraphs, privacyPolicy } from '../src/content/p
 import { fallbackSiteData, legacyProductRedirects } from './prerender-fallback-data.mjs'
 import { getCategoryRoute, getCategorySeoContent } from '../src/lib/categorySeo.js'
 import { articles as fallbackArticles } from '../src/content/articles.js'
-import { applyOfficialFacts } from '../src/lib/officialFacts.js'
-import { b2bLandingVariants } from '../src/lib/b2bLandingVariants.js'
+import { applyOfficialFacts, OFFICIAL_HOME_DESCRIPTION } from '../src/lib/officialFacts.js'
+import { b2bLandingVariants, seoRelatedLinks } from '../src/lib/b2bLandingVariants.js'
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
 import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
 
@@ -90,11 +90,17 @@ async function main() {
       routePath,
       filePath: path.join(distRoot, routePath.replace(/^\//, ''), 'index.html'),
       title: pageTitle,
+      ...(variant.exactTitle ? { fullTitle: variant.title } : {}),
       description: variant.description || payload.intro,
       image: resolveAbsoluteUrl(siteData.defaultImage),
       imageAlt: breadcrumbName,
       type: 'website',
-      bodyContent: buildB2bLandingBodyContent(payload),
+      bodyContent: buildB2bLandingBodyContent(payload, {
+        // Layout lean: H1 sudah ada di hero statis (di luar #root) → judul ringkasan tersembunyi pakai h2 (1 H1 per halaman).
+        headingTag: variant.layout === 'lean' ? 'h2' : 'h1',
+        relatedLinks: variant.relatedLinks || [],
+        articleHtml: variant.seoArticle ? `${variant.seoArticle.html}\n${variant.seoArticle.closingHtml || ''}` : '',
+      }),
       ...(variant.layout === 'lean' && variant.lean
         ? {
             headContent: `${buildLeanHeadHtml(variant)}\n    <style data-b2b-lean-critical>${leanCriticalCss}</style>`,
@@ -106,7 +112,7 @@ async function main() {
           { name: 'Home', url: toPublicUrl('/') },
           { name: breadcrumbName, url: toPublicUrl(routePath) },
         ]),
-        buildFaqSchema(payload.faqs),
+        variant.faqJsonLd || buildFaqSchema(payload.faqs),
         {
           '@context': 'https://schema.org',
           '@type': 'LocalBusiness',
@@ -312,7 +318,8 @@ async function main() {
           routePath: '/',
           filePath: indexPath,
           title: 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja',
-          description: siteData.brandDescription,
+          // Meta beranda = data terverifikasi (approve Komisaris 29 Okt 2026), bukan subheadline CMS.
+          description: OFFICIAL_HOME_DESCRIPTION,
           image: resolveAbsoluteUrl(siteData.defaultImage),
           imageAlt: 'AHR custom jersey and sublimation apparel',
           type: 'website',
@@ -362,6 +369,9 @@ async function main() {
     makeB2bAdsPage('/jersey-tim-komunitas', 'Jersey Tim & Komunitas'),
     makeB2bAdsPage('/konveksi-jersey-bandung', 'Konveksi Jersey Bandung'),
     makeB2bAdsPage('/jersey-printing-jakarta', 'Jersey Printing Jakarta'),
+    makeB2bAdsPage('/jersey-futsal-custom', 'Jersey Futsal Custom'),
+    makeB2bAdsPage('/jersey-lari-custom', 'Jersey Lari Custom'),
+    makeB2bAdsPage('/jersey-basket-custom-printing', 'Jersey Basket Custom Printing'),
     {
       routePath: '/all-products',
       filePath: path.join(distRoot, 'all-products', 'index.html'),
@@ -728,7 +738,7 @@ function buildSiteData(payload) {
 function injectMetadata(template, page) {
   const canonicalPath = page.redirectTo || page.routePath
   const canonicalUrl = toPublicUrl(canonicalPath)
-  const fullTitle = `${page.title} | ${fallbackSiteData.siteName}`
+  const fullTitle = page.fullTitle || `${page.title} | ${fallbackSiteData.siteName}`
   const locale = 'id_ID'
   const robots = page.routePath === '/cart' ? 'noindex, nofollow' : 'index, follow'
   const jsonLdMarkup = Array.isArray(page.jsonLd)
@@ -865,6 +875,8 @@ function buildHomepageBodyContent(siteData) {
         `    <li><a href="/produk/${escapeAttribute(product.slug)}">${escapeHtml(product.name)}</a>${product.category ? ` - ${escapeHtml(product.category)}` : ''}</li>`,
     ),
     '  </ul>',
+    '  <h2>Jersey Custom per Olahraga</h2>',
+    `  <ul>${seoRelatedLinks.map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`,
     '  <h2>Pertanyaan Umum</h2>',
     '  <ul>',
     ...siteData.faqItems.slice(0, 4).map(
@@ -1002,7 +1014,7 @@ function buildSimplePageBodyContent(title, intro, paragraphs = []) {
   ].join('\n')
 }
 
-function buildB2bLandingBodyContent(payload) {
+function buildB2bLandingBodyContent(payload, { headingTag = 'h1', articleHtml = '', relatedLinks = [] } = {}) {
   const {
     title,
     intro,
@@ -1021,7 +1033,11 @@ function buildB2bLandingBodyContent(payload) {
 
   return [
     '<section data-prerendered-seo hidden aria-hidden="true">',
-    `  <h1>${escapeHtml(title)}</h1>`,
+    `  <${headingTag}>${escapeHtml(title)}</${headingTag}>`,
+    articleHtml ? `  ${articleHtml}` : '',
+    relatedLinks.length
+      ? `  <nav aria-label="Halaman terkait"><ul>${relatedLinks.map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul></nav>`
+      : '',
     intro ? `  <p>${escapeHtml(intro)}</p>` : '',
     priceLead ? `  <p><strong>${escapeHtml(priceLead)}</strong></p>` : '',
     trustBar.length

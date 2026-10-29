@@ -508,6 +508,10 @@ export default function B2BLandingPage() {
           `Catatan: ${form.notes || ''}`,
         ]
       : null
+    // SEO LP organik: link WA persis dari draft Marketing (tag [SEO-...] di awal teks) bila form kosong.
+    if (!lines && landingVariant.waHref) {
+      return landingVariant.waHref
+    }
     return buildLeanWhatsAppUrl(
       landingVariant.lean.contact.whatsappNumber,
       waTracking,

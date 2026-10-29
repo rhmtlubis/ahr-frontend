@@ -7,6 +7,7 @@ import {
   getB2bFaqsForPath,
   b2bServicesByPath,
 } from './b2bLandingTrustContent.js'
+import { seoLandingPages } from './seoLandingPages.js'
 
 const sharedKeywords = 'ahr corporation, jersey custom, konveksi jersey, printing jersey, vendor jersey, jersey tim, jersey komunitas, b2b apparel'
 
@@ -698,6 +699,52 @@ Object.entries(qsOverrides).forEach(([path, o]) => {
   variant.portfolioItems = b2bProductionPhotos
   variant.faqs = [qsFaqMoq, qsFaqTime, qsFaqHow, qsFaqShip(o.ship)]
   variant.prerender = { ...(variant.prerender || {}), priceLead: `${QS_DIFFERENTIATOR} · CS WhatsApp 0877-1186-8290 (08.00–20.00 WIB)` }
+})
+
+// SEO LP organik (draft final Marketing 29 Okt 2026, approve Komisaris 29 Okt 12.00 WIB).
+// Template = layout "lean" /konveksi-jersey-printing; konten, FAQ, JSON-LD, dan link WA persis dari draft.
+export const seoRelatedLinks = [
+  { label: 'Konveksi Jersey Printing', href: '/konveksi-jersey-printing/' },
+  { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
+  { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
+]
+b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = seoRelatedLinks
+Object.entries(seoLandingPages).forEach(([path, page]) => {
+  const base = structuredClone(b2bLandingVariants['/konveksi-jersey-printing'])
+  const words = page.h1.split(' ')
+  const cut = Math.max(1, words.findIndex((w) => /^untuk$/i.test(w)))
+  base.canonicalPath = path
+  base.exactTitle = true
+  base.title = page.title
+  base.description = page.description
+  base.keywords = `${sharedKeywords}, ${page.breadcrumb.toLowerCase()}`
+  base.hero = { ...base.hero, eyebrow: page.breadcrumb, title: page.h1, body: page.description }
+  base.waContext = page.breadcrumb.toLowerCase()
+  base.waHref = page.waHref
+  base.tracking = {
+    utmSource: 'seo',
+    utmMedium: 'organic',
+    utmCampaign: page.slug,
+    utmContent: page.slug,
+    waIntro: decodeURIComponent(page.waHref.split('text=')[1].split('&')[0]),
+  }
+  base.faqs = page.faqs
+  base.faqJsonLd = page.faqJsonLd
+  base.seoArticle = { html: page.articleHtml, closingHtml: page.closingHtml }
+  base.relatedLinks = seoRelatedLinks.filter((link) => link.href !== `${path}/`)
+  base.lean.hero = {
+    ...base.lean.hero,
+    titleStrong: words.slice(0, cut).join(' '),
+    titleLight: words.slice(cut).join(' '),
+    subtitle: 'Full print sublimasi: minimal order 5 pcs, produksi 2–3 hari kerja, kirim ke seluruh Indonesia.',
+  }
+  base.lean.nav = [
+    { label: 'Info', href: '#info' },
+    ...base.lean.nav,
+  ]
+  base.lean.faq = { title: page.faqTitle }
+  b2bLandingVariants[path] = base
 })
 
 export function getB2bLandingVariant(pathname) {

@@ -237,6 +237,11 @@ export default function B2BLeanLanding({
       )}
 
       <main>
+        {variant.seoArticle ? (
+          <section className="lv2-section lv2-section--white" id="info" aria-label={variant.hero?.title}>
+            <div className="lv2-wrap lv2-article" dangerouslySetInnerHTML={{ __html: variant.seoArticle.html }} />
+          </section>
+        ) : null}
         <section className="lv2-section lv2-section--white" id="keunggulan" aria-labelledby="lv2-benefits-title">
           <div className="lv2-wrap">
             <div className="lv2-head">
@@ -388,6 +393,11 @@ export default function B2BLeanLanding({
           </div>
         </section>
 
+        {variant.seoArticle?.closingHtml ? (
+          <section className="lv2-section" aria-label="Mulai order">
+            <div className="lv2-wrap lv2-article" dangerouslySetInnerHTML={{ __html: variant.seoArticle.closingHtml }} />
+          </section>
+        ) : null}
         <section className="lv2-section" id="form" aria-labelledby="lv2-cta-title" ref={formRef}>
           <div className="lv2-wrap">
             <div className="lv2-cta">
@@ -514,6 +524,15 @@ export default function B2BLeanLanding({
             <a href="/profil">Profil perusahaan</a>
             <CookieSettingsLink className="cookie-settings-link lv2-cookie-link" />
           </nav>
+          {variant.relatedLinks?.length ? (
+            <nav className="lv2-footer-links" aria-label="Halaman terkait">
+              {variant.relatedLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          ) : null}
         </div>
       </footer>
 

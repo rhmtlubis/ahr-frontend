@@ -246,3 +246,12 @@
 @media (prefers-reduced-motion: reduce) {
   .lv2-btn, .lv2-sticky { transition: none; }
 }
+
+/* Konten artikel SEO LP organik (29 Okt 2026) — memakai tipografi lv2 yang sama */
+.lv2-article { max-width: 820px; line-height: 1.7; }
+.lv2-article h2 { margin: 32px 0 12px; font-size: clamp(22px, 3vw, 28px); line-height: 1.25; }
+.lv2-article h3 { margin: 20px 0 8px; font-size: 18px; }
+.lv2-article ul, .lv2-article ol { padding-left: 22px; }
+.lv2-article li { margin: 6px 0; }
+.lv2-article p a:not(.lv2-btn) { text-decoration: underline; text-underline-offset: 3px; }
+.lv2-article .lv2-btn { margin-top: 8px; }

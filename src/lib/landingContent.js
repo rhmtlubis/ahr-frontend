@@ -88,6 +88,25 @@ function appendArticleFooterGroup(groups = [], locale = 'id') {
   ]
 }
 
+// Tautan internal ke LP SEO organik (approve Komisaris 29 Okt 2026).
+function appendSportLandingFooterGroup(groups = []) {
+  if (isCssStore() || groups.some((group) => (group.links || []).some((link) => String(link?.href || '').includes('jersey-futsal-custom')))) {
+    return groups
+  }
+  return [
+    ...groups,
+    {
+      title: 'Jersey Custom',
+      links: [
+        { label: 'Konveksi Jersey Printing', href: '/konveksi-jersey-printing/' },
+        { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
+        { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
+        { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
+      ],
+    },
+  ]
+}
+
 function appendInternationalShippingFooterLink(groups = [], locale = 'id') {
   if (isCssStore()) {
     return groups
@@ -212,9 +231,8 @@ export function getLandingChromeContent(payload = {}, options = {}) {
     utilityLinks: isCssStore()
       ? []
       : appendArticleShortcut(normalizedUtilityLinks, locale),
-    footerGroups: appendInternationalShippingFooterLink(
-      appendArticleFooterGroup(normalizedFooterGroups, locale),
-      locale,
+    footerGroups: appendSportLandingFooterGroup(
+      appendInternationalShippingFooterLink(appendArticleFooterGroup(normalizedFooterGroups, locale), locale),
     ),
     navGroups: isCssStore()
       ? []

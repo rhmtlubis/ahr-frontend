@@ -14,8 +14,9 @@ export const OFFICIAL_FACTS = {
   csHours: '08.00–20.00 WIB',
 }
 
+// Meta beranda (approve Komisaris 29 Okt 2026): hanya data terverifikasi.
 export const OFFICIAL_HOME_DESCRIPTION =
-  'Jersey custom full print sublimasi untuk tim, komunitas, sekolah, dan perusahaan. Minimal order 5 pcs, produksi 2–3 hari kerja dari workshop Katapang, Bandung. CS WhatsApp 0877-1186-8290 (08.00–20.00 WIB).'
+  'Jersey custom full print min. 5 pcs, produksi 2–3 hari kerja setelah desain final & DP, 2x revisi gratis. Kirim ke seluruh Indonesia. CS WA 0877-1186-8290 (08.00–20.00 WIB).'
 
 export const OFFICIAL_HOME_HEADLINE =
   'Jersey full printing untuk tim dan komunitas, minimal 5 pcs, produksi 2–3 hari kerja.'
@@ -82,9 +83,12 @@ export function applyOfficialFacts(data) {
   if (Array.isArray(next.faqs)) next.faqs = next.faqs.map(fixFaq)
   if (Array.isArray(next.pricing_packages)) {
     // Paket "1 pcs" bertentangan dengan MOQ 5 pcs. Harga paket tidak diubah (perlu konfirmasi Owner).
-    next.pricing_packages = next.pricing_packages.map((pkg) =>
-      /^\s*[1-4]\s*pcs\s*$/i.test(String(pkg?.quantity || '')) ? { ...pkg, quantity: `${OFFICIAL_FACTS.moqPcs} pcs` } : pkg,
-    )
+    next.pricing_packages = next.pricing_packages
+      .map((pkg) =>
+        /^\s*[1-4]\s*pcs\s*$/i.test(String(pkg?.quantity || '')) ? { ...pkg, quantity: `${OFFICIAL_FACTS.moqPcs} pcs` } : pkg,
+      )
+      // "Mulai 180/pcs" belum terverifikasi (Komisaris 29 Okt 2026): teks harga itu saja yang dikosongkan.
+      .map((pkg) => (/mulai\s*180\s*\/\s*pcs/i.test(String(pkg?.price || '')) ? { ...pkg, price: '' } : pkg))
   }
   return next
 }

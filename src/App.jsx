@@ -1176,7 +1176,7 @@ function App() {
               >
                 <span className="pricing-quantity">{pricingPackage.quantity}</span>
                 <h3>{pricingPackage.name}</h3>
-                <strong>{pricingPackage.price}</strong>
+                {pricingPackage.price ? <strong>{pricingPackage.price}</strong> : null}
                 <ul className="pricing-feature-list">
                   {pricingPackage.features.map((feature) => (
                     <li key={feature}>{feature}</li>

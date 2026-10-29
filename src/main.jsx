@@ -131,6 +131,9 @@ createRoot(document.getElementById('root')).render(
                   <Route path="/kontak-kerja-sama" element={<B2BLandingPage />} />
                   <Route path="/vendor-jersey-b2b" element={<B2BLandingPage />} />
                   <Route path="/konveksi-jersey-printing" element={<B2BLandingPage />} />
+                  <Route path="/jersey-futsal-custom" element={<B2BLandingPage />} />
+                  <Route path="/jersey-lari-custom" element={<B2BLandingPage />} />
+                  <Route path="/jersey-basket-custom-printing" element={<B2BLandingPage />} />
                   <Route path="/pembuatan-jersey" element={<B2BLandingPage />} />
                   <Route path="/printing-jersey" element={<B2BLandingPage />} />
                   <Route path="/tempat-bikin-jersey" element={<B2BLandingPage />} />

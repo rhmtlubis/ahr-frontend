@@ -109,7 +109,8 @@ export function buildLeanTopHtml(variant, { phoneNumber, sourceCode } = {}) {
   const lean = variant.lean
   const tracking = variant.tracking
   const waHref = escapeHtml(
-    buildLeanWhatsAppUrl(phoneNumber || lean.contact.whatsappNumber, tracking, sourceCode || defaultLeanSourceCode(tracking)),
+    variant.waHref ||
+      buildLeanWhatsAppUrl(phoneNumber || lean.contact.whatsappNumber, tracking, sourceCode || defaultLeanSourceCode(tracking)),
   )
   const waAttrs = `target="_blank" rel="noopener noreferrer" href="${waHref}"`
   const nav = lean.nav.map((item) => `<a class="lv2-nav-pill" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')
