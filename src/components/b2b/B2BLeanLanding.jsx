@@ -376,7 +376,7 @@ export default function B2BLeanLanding({
         </section>
 
         {variant.showSportLinks ? (
-          <section className="lv2-section" id="jersey-per-olahraga" aria-labelledby="lv2-sport-title">
+          <section className="lv2-section lv2-section--white" id="jersey-per-olahraga" aria-labelledby="lv2-sport-title">
             <div className="lv2-wrap">
               <div className="lv2-head">
                 <span className="lv2-kicker">Per Olahraga</span>
