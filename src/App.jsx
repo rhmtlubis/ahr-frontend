@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { sportLinkCards, priceGuideLink } from './lib/b2bLandingVariants.js'
 import {
   ArrowRight,
   ChevronDown,
@@ -1302,6 +1303,21 @@ function App() {
             </button>
             {leadStatus.message ? <small className={`lead-status ${leadStatus.state}`}>{leadStatus.message}</small> : null}
           </form>
+        </section>
+
+        <section className="content-block section-soft sport-links-layout" id="jersey-per-olahraga">
+          <div className="section-heading">
+            <span>Per Olahraga</span>
+            <h2>Jersey Custom per Olahraga</h2>
+          </div>
+          <div className="process-grid sport-links-grid">
+            {[...sportLinkCards, priceGuideLink].map((link) => (
+              <a className="process-card sport-link-card" href={link.href} key={link.href}>
+                <h3>{link.label}</h3>
+                <p>{link.href === priceGuideLink.href ? 'Baca panduan ?' : 'Lihat detail ?'}</p>
+              </a>
+            ))}
+          </div>
         </section>
 
         <section className="content-block section-plain faq-layout" id="faq" data-reveal>

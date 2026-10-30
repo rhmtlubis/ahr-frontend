@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LEAN_DRAFT_MARKER, buildLeanTopHtml, leanIcon } from '../../lib/b2bLeanLanding.js'
 import './B2BLeanLanding.css'
 import CookieSettingsLink from '../layout/CookieSettingsLink.jsx'
+import { sportLinkCards, priceGuideLink } from '../../lib/b2bLandingVariants.js'
 
 const BENEFIT_ICONS = {
   moq: 'M4 7h16M4 12h16M4 17h10',
@@ -373,6 +374,35 @@ export default function B2BLeanLanding({
             </ol>
           </div>
         </section>
+
+        {variant.showSportLinks ? (
+          <section className="lv2-section" id="jersey-per-olahraga" aria-labelledby="lv2-sport-title">
+            <div className="lv2-wrap">
+              <div className="lv2-head">
+                <span className="lv2-kicker">Per Olahraga</span>
+                <h2 className="lv2-h2" id="lv2-sport-title">
+                  Jersey Custom per Olahraga
+                </h2>
+              </div>
+              <ul className="lv2-benefits lv2-sport-links">
+                {sportLinkCards.map((link) => (
+                  <li className="lv2-benefit" key={link.href}>
+                    <a href={link.href}>
+                      <h3>{link.label}</h3>
+                      <p>Lihat detail &rarr;</p>
+                    </a>
+                  </li>
+                ))}
+                <li className="lv2-benefit" key={priceGuideLink.href}>
+                  <a href={priceGuideLink.href}>
+                    <h3>{priceGuideLink.label}</h3>
+                    <p>Baca panduan &rarr;</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+        ) : null}
 
         <section className="lv2-section lv2-section--white" id="faq" aria-labelledby="lv2-faq-title">
           <div className="lv2-wrap lv2-split">

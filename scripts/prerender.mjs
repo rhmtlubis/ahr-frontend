@@ -13,7 +13,7 @@ import { fallbackSiteData, legacyProductRedirects } from './prerender-fallback-d
 import { getCategoryRoute, getCategorySeoContent } from '../src/lib/categorySeo.js'
 import { articles as fallbackArticles } from '../src/content/articles.js'
 import { applyOfficialFacts, OFFICIAL_HOME_DESCRIPTION } from '../src/lib/officialFacts.js'
-import { b2bLandingVariants, seoRelatedLinks } from '../src/lib/b2bLandingVariants.js'
+import { b2bLandingVariants, seoRelatedLinks, priceGuideLink } from '../src/lib/b2bLandingVariants.js'
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
 import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
 
@@ -877,7 +877,7 @@ function buildHomepageBodyContent(siteData) {
     ),
     '  </ul>',
     '  <h2>Jersey Custom per Olahraga</h2>',
-    `  <ul>${seoRelatedLinks.map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`,
+    `  <ul>${[...seoRelatedLinks, priceGuideLink].map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`,
     '  <h2>Pertanyaan Umum</h2>',
     '  <ul>',
     ...siteData.faqItems.slice(0, 4).map(

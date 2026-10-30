@@ -710,6 +710,13 @@ export const seoRelatedLinks = [
   { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
 ]
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = seoRelatedLinks
+// Internal link per olahraga + panduan harga (approve Komisaris 30 Okt 2026). Dipakai beranda & /konveksi-jersey-printing/.
+export const sportLinkCards = [
+  { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
+  { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
+]
+export const priceGuideLink = { label: 'Panduan harga jersey printing 2026', href: '/artikel/harga-bikin-jersey-custom-2026/' }
 Object.entries(seoLandingPages).forEach(([path, page]) => {
   const base = structuredClone(b2bLandingVariants['/konveksi-jersey-printing'])
   const words = page.h1.split(' ')
@@ -776,3 +783,10 @@ Object.values(b2bLandingVariants).forEach((variant) => {
     variant.lean.legal.privacyHref = PRIVACY_POLICY_PATH
   }
 })
+
+// Hanya /konveksi-jersey-printing/ (approve Komisaris 30 Okt 2026): section 'Jersey Custom per Olahraga' + link panduan harga.
+b2bLandingVariants['/konveksi-jersey-printing'].showSportLinks = true
+b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = [
+  ...seoRelatedLinks.filter((link) => link.href !== '/konveksi-jersey-printing/'),
+  priceGuideLink,
+]

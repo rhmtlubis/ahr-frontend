@@ -255,3 +255,8 @@
 .lv2-article li { margin: 6px 0; }
 .lv2-article p a:not(.lv2-btn) { text-decoration: underline; text-underline-offset: 3px; }
 .lv2-article .lv2-btn { margin-top: 8px; }
+
+/* Internal link per olahraga (30 Okt 2026) */
+.lv2-sport-links a { display: block; color: inherit; text-decoration: none; }
+.lv2-sport-links .lv2-benefit h3 { margin-top: 0; font-size: 16px; color: var(--lv-navy); }
+.lv2-sport-links .lv2-benefit:hover h3 { text-decoration: underline; }

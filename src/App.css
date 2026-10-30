@@ -9742,3 +9742,9 @@ main {
     display: none;
   }
 }
+
+/* Internal link per olahraga (30 Okt 2026) */
+.sport-link-card { display: block; color: inherit; text-decoration: none; }
+.sport-link-card:hover h3 { text-decoration: underline; }
+@media (max-width: 900px) { .sport-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .sport-links-grid { grid-template-columns: 1fr; } }
