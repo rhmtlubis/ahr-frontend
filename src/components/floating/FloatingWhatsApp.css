@@ -1,0 +1,32 @@
+/* Tombol WA mengambang (30 Okt 2026). Di atas overlay tur (z 100000) dan di atas bar bawah (cookie/sticky). */
+.ahr-wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + var(--ahr-float-bar, 0px) + env(safe-area-inset-bottom, 0px));
+  z-index: 100001;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+  transition: transform 0.15s ease, bottom 0.2s ease;
+}
+.ahr-wa-float:hover { transform: scale(1.06); }
+.ahr-wa-float:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; }
+/* Tombol tur "?" dipindah ke atas tombol WA agar tidak bertumpuk. */
+.has-wa-float .ahr-tour-trigger {
+  bottom: calc(20px + 58px + 14px + var(--ahr-float-bar, 0px) + env(safe-area-inset-bottom, 0px)) !important;
+  right: 25px !important;
+}
+@media (max-width: 640px) {
+  .ahr-wa-float { right: 14px; bottom: calc(14px + var(--ahr-float-bar, 0px) + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; }
+  .has-wa-float .ahr-tour-trigger {
+    bottom: calc(14px + 54px + 12px + var(--ahr-float-bar, 0px) + env(safe-area-inset-bottom, 0px)) !important;
+    right: 19px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ahr-wa-float { transition: none; } }

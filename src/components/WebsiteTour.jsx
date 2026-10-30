@@ -384,8 +384,38 @@ export default function WebsiteTour() {
     if (hasCompletedTour()) return
     hasTriggered.current = true
 
-    const timer = setTimeout(() => startTour(true), 2000)
-    return () => clearTimeout(timer)
+    // Popup sambutan ditunda (approve Komisaris 30 Okt 2026): tidak pernah dalam 25 detik pertama,
+    // muncul setelah ~25 detik (tab aktif) atau saat exit-intent setelahnya. Tur manual tetap via tombol "?".
+    const DELAY_MS = 25000
+    const startedAt = Date.now()
+    let shown = false
+    let timer = null
+    const show = () => {
+      if (shown || hasCompletedTour() || document.querySelector('.ahr-tour-choice-overlay, .driver-popover')) return
+      shown = true
+      cleanup()
+      startTour(true)
+    }
+    const onTimer = () => {
+      if (document.hidden) return // tunggu tab aktif lagi
+      show()
+    }
+    const onVisible = () => {
+      if (!document.hidden && Date.now() - startedAt >= DELAY_MS) show()
+    }
+    const onExitIntent = (event) => {
+      if (Date.now() - startedAt < DELAY_MS) return
+      if (!event.relatedTarget && event.clientY <= 0) show()
+    }
+    function cleanup() {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+      document.removeEventListener('mouseout', onExitIntent)
+    }
+    timer = setTimeout(onTimer, DELAY_MS)
+    document.addEventListener('visibilitychange', onVisible)
+    document.addEventListener('mouseout', onExitIntent)
+    return cleanup
   }, [])
 
   return null

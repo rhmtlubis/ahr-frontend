@@ -17,6 +17,7 @@ import { isB2cOnlyStore, isCssStore } from './lib/storeConfig'
 import RouteScrollManager from './components/routing/RouteScrollManager.jsx'
 import B2bMainSiteRedirect from './components/routing/B2bMainSiteRedirect.jsx'
 import CartRecoveryBanner from './components/cart/CartRecoveryBanner.jsx'
+import FloatingWhatsApp from './components/floating/FloatingWhatsApp.jsx'
 
 if (isCssStore()) {
   document.documentElement.dataset.brandSkin = 'css'
@@ -109,6 +110,7 @@ createRoot(document.getElementById('root')).render(
           <AnalyticsRouteTracker />
           <ConsentSettingsHost />
           <CartRecoveryBanner />
+          <FloatingWhatsApp />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/admin/*" element={<LegacyAdminRedirect />} />
