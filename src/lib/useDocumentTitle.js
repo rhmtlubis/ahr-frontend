@@ -61,8 +61,10 @@ function buildCanonicalUrl(canonicalPath) {
   }
 
   const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`
+  // Canonical trailing slash (30 Okt 2026): /profil -> /profil/ (kecuali file berekstensi / query / hash)
+  const slashPath = /[?#]/.test(normalizedPath) || /\.[a-z0-9]+$/i.test(normalizedPath) || normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`
 
-  return `${DEFAULT_SITE_URL}${normalizedPath}`
+  return `${DEFAULT_SITE_URL.replace(/\/+$/, '')}${slashPath}`
 }
 
 export default function useDocumentTitle(pageTitle, pageDescription = DEFAULT_DESCRIPTION, options = {}) {

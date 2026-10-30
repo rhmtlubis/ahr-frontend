@@ -48,7 +48,7 @@ export function buildOrganizationStructuredData(options = {}) {
       '@type': 'Organization',
       name: organizationName,
       alternateName: 'AHR',
-      url: normalizedSiteUrl,
+      url: `${normalizedSiteUrl}/`,
       logo: normalizedLogoUrl,
       description,
       sameAs,
@@ -58,10 +58,10 @@ export function buildOrganizationStructuredData(options = {}) {
       '@type': 'WebSite',
       name: organizationName,
       alternateName: 'AHR',
-      url: normalizedSiteUrl,
+      url: `${normalizedSiteUrl}/`,
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${normalizedSiteUrl}/all-products`,
+        target: `${normalizedSiteUrl}/all-products/`,
       },
     },
   ]
@@ -76,7 +76,7 @@ export function buildProductStructuredData(product, options = {}) {
     siteUrl = 'https://ahrcorporation.id',
     locale = 'id',
   } = options
-  const canonicalUrl = `${siteUrl.replace(/\/+$/, '')}/produk/${product.slug}`
+  const canonicalUrl = `${siteUrl.replace(/\/+$/, '')}/produk/${product.slug}/`
   const imageUrls = (Array.isArray(product.gallery) ? product.gallery : [product.image])
     .filter(Boolean)
     .map((image) => (/^https?:\/\//i.test(image) ? image : `${siteUrl.replace(/\/+$/, '')}${image.startsWith('/') ? image : `/${image}`}`))
@@ -108,13 +108,13 @@ export function buildProductStructuredData(product, options = {}) {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteUrl,
+          item: `${siteUrl.replace(/\/+$/, '')}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Produk',
-          item: `${siteUrl.replace(/\/+$/, '')}/all-products`,
+          item: `${siteUrl.replace(/\/+$/, '')}/all-products/`,
         },
         {
           '@type': 'ListItem',
@@ -152,7 +152,7 @@ export function buildArticleStructuredData(article, options = {}) {
 
   const { siteUrl = 'https://ahrcorporation.id' } = options
   const normalizedSiteUrl = siteUrl.replace(/\/+$/, '')
-  const canonicalUrl = `${normalizedSiteUrl}/artikel/${article.slug}`
+  const canonicalUrl = `${normalizedSiteUrl}/artikel/${article.slug}/`
   const rawImage = String(article.coverImage || '/og-preview.png').trim()
   const imageUrl = /^https?:\/\//i.test(rawImage)
     ? rawImage
@@ -167,7 +167,7 @@ export function buildArticleStructuredData(article, options = {}) {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: normalizedSiteUrl,
+          item: `${normalizedSiteUrl}/`,
         },
         {
           '@type': 'ListItem',
@@ -250,7 +250,7 @@ export function buildArticleListingStructuredData(articleList = [], options = {}
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: normalizedSiteUrl,
+          item: `${normalizedSiteUrl}/`,
         },
         {
           '@type': 'ListItem',
@@ -270,7 +270,7 @@ export function buildArticleListingStructuredData(articleList = [], options = {}
       blogPost: articleList.map((article) => ({
         '@type': 'BlogPosting',
         headline: article.title,
-        url: `${normalizedSiteUrl}/artikel/${article.slug}`,
+        url: `${normalizedSiteUrl}/artikel/${article.slug}/`,
         datePublished: article.publishedAt,
         dateModified: article.updatedAt || article.publishedAt,
       })),
@@ -296,13 +296,13 @@ export function buildCategoryListingStructuredData(category, products = [], opti
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: normalizedSiteUrl,
+          item: `${normalizedSiteUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Produk',
-          item: `${normalizedSiteUrl}/all-products`,
+          item: `${normalizedSiteUrl}/all-products/`,
         },
         {
           '@type': 'ListItem',
@@ -323,7 +323,7 @@ export function buildCategoryListingStructuredData(category, products = [], opti
         itemListElement: products.slice(0, 24).map((product, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          url: `${normalizedSiteUrl}/produk/${product.slug}`,
+          url: `${normalizedSiteUrl}/produk/${product.slug}/`,
           name: product.name,
         })),
       },

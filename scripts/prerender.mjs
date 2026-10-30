@@ -58,7 +58,7 @@ function toPublicPath(routePath = '/') {
 function toPublicUrl(routePath = '/') {
   const publicPath = toPublicPath(routePath)
 
-  return publicPath === '/' ? siteUrl : `${siteUrl}${publicPath}`
+  return `${siteUrl}${publicPath}`
 }
 
 async function main() {
