@@ -114,23 +114,29 @@ async function main() {
         ]),
         variant.faqJsonLd || buildFaqSchema(payload.faqs),
         {
+          // GEO 31 Okt 2026: LP = Service, provider merujuk Organization beranda (bukan LocalBusiness duplikat).
           '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          name: 'AHR Corporation / CV AHR Printing',
+          '@type': 'Service',
+          name: pageTitle,
+          serviceType: 'Konveksi jersey custom full print sublimasi',
           description: variant.description || payload.intro,
           url: toPublicUrl(routePath),
-          telephone: formatTelephoneForSchema(siteData.whatsappNumber),
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang',
-            addressLocality: 'Kabupaten Bandung',
-            addressRegion: 'Jawa Barat',
-            postalCode: '40921',
-            addressCountry: 'ID',
+          areaServed: { '@type': 'Country', name: 'Indonesia' },
+          provider: { '@id': `${mainSiteUrl}/#organization` },
+          // Harga "mulai Rp88.000/pcs", MOQ 5 pcs (approve Owner 31 Okt 2026, konfirmasi Komisaris sebelum deploy).
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'IDR',
+            price: 88000,
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'IDR',
+              minPrice: 88000,
+              unitText: 'pcs',
+            },
+            eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 5, unitText: 'pcs' },
+            availability: 'https://schema.org/InStock',
           },
-          // Google place "AHR Corporation" (link Maps resmi dari Komisaris, 8 Okt 2026).
-          geo: { '@type': 'GeoCoordinates', latitude: -6.9952828, longitude: 107.5746296 },
-          hasMap: 'https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A',
         },
       ],
     }
@@ -160,7 +166,10 @@ async function main() {
         '@type': 'Product',
         name: product.name,
         category: product.category || undefined,
-        description: truncateText(product.summary || siteData.brandDescription, 400),
+        description: truncateText(
+          product.summary || `${product.name} — jersey custom full print sublimasi dari ${siteData.siteName}.`,
+          400,
+        ),
         image: [resolveAbsoluteUrl(product.image || siteData.defaultImage)],
         brand: {
           '@type': 'Brand',
@@ -325,29 +334,7 @@ async function main() {
           type: 'website',
           bodyContent: buildHomepageBodyContent(siteData),
           jsonLd: [
-            {
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: siteData.siteName,
-              url: toPublicUrl('/'),
-              logo: resolveAbsoluteUrl(siteData.defaultImage),
-              description: OFFICIAL_HOME_DESCRIPTION,
-              contactPoint: [
-                {
-                  '@type': 'ContactPoint',
-                  telephone: formatTelephoneForSchema(siteData.whatsappNumber),
-                  contactType: 'customer service',
-                  availableLanguage: ['id', 'en'],
-                },
-              ],
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              name: siteData.siteName,
-              url: toPublicUrl('/'),
-              description: OFFICIAL_HOME_DESCRIPTION,
-            },
+            buildHomeEntityGraph(siteData),
             buildFaqSchema(siteData.faqItems),
           ],
         },
@@ -452,6 +439,14 @@ async function main() {
             [
               'Gunakan halaman ini untuk menghubungi tim AHR, membuka WhatsApp, dan menemukan jalur tercepat menuju katalog serta company profile.',
             ],
+            {
+              links: [
+                { href: '/konveksi-jersey-printing/', label: 'Jersey custom sublimasi (min. 5 pcs, mulai Rp88.000/pcs)' },
+                { href: '/b2b/', label: 'Kerja sama B2B / instansi' },
+                { href: '/all-products/', label: 'Katalog produk' },
+                { href: '/profil/', label: 'Profil perusahaan' },
+              ],
+            },
           ),
           jsonLd: [
             buildBreadcrumbSchema([
@@ -551,11 +546,16 @@ async function main() {
     await writeFile(path.join(distRoot, 'llms.txt'), buildCssLlmsTxt(llmsPayload), 'utf8')
     await writeFile(path.join(distRoot, 'llms-full.txt'), buildCssLlmsFullTxt(llmsPayload), 'utf8')
   } else {
-    await writeFile(path.join(distRoot, 'llms.txt'), buildLlmsTxt(llmsPayload), 'utf8')
+    // GEO 31 Okt 2026: llms.txt kurasi (approve Komisaris) di scripts/geo-curated/ bila ada.
+    const curatedLlms = await readFile(path.join(projectRoot, 'scripts', 'geo-curated', 'llms.txt'), 'utf8').catch(() => null)
+    await writeFile(path.join(distRoot, 'llms.txt'), curatedLlms || buildLlmsTxt(llmsPayload), 'utf8')
     await writeFile(path.join(distRoot, 'llms-full.txt'), buildLlmsFullTxt(llmsPayload), 'utf8')
   }
 
-  await writeFile(path.join(distRoot, 'robots.txt'), buildRobotsTxt(siteUrl), 'utf8')
+  const curatedRobots = isCssStore
+    ? null
+    : await readFile(path.join(projectRoot, 'scripts', 'geo-curated', 'robots.txt'), 'utf8').catch(() => null)
+  await writeFile(path.join(distRoot, 'robots.txt'), curatedRobots || buildRobotsTxt(siteUrl), 'utf8')
 }
 
 function normalizeBaseUrl(value) {
@@ -683,7 +683,8 @@ function buildSiteData(payload) {
 
           return {
             slug: String(product.slug || product.id || '').trim(),
-            name: String(product.name || 'Produk AHR').trim(),
+            // Typo CMS "Jersery" -> "Jersey" (approve Owner 31 Okt 2026). Perbaiki juga di data CMS.
+            name: String(product.name || 'Produk AHR').trim().replace(/\bJersery\b/gi, 'Jersey'),
             category: String(product.category_label || product.category || '').trim(),
             summary,
             priceHint,
@@ -867,7 +868,7 @@ function ensureDirectory(directoryPath) {
 function buildHomepageBodyContent(siteData) {
   return [
     '<section data-prerendered-seo hidden aria-hidden="true">',
-    `  <h2>${escapeHtml(siteData.siteName)} - Jersey Custom Sublimasi dan Apparel Printing</h2>`,
+    `  <h1>${escapeHtml(siteData.siteName)} - Jersey Custom Sublimasi dan Apparel Printing</h1>`,
     `  <p>${escapeHtml(OFFICIAL_HOME_DESCRIPTION)}</p>`,
     '  <h2>Kategori dan Produk Utama</h2>',
     '  <ul>',
@@ -880,7 +881,7 @@ function buildHomepageBodyContent(siteData) {
     `  <ul>${[...seoRelatedLinks, priceGuideLink].map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`,
     '  <h2>Pertanyaan Umum</h2>',
     '  <ul>',
-    ...siteData.faqItems.slice(0, 4).map(
+    ...siteData.faqItems.map(
       (faq) => `    <li><strong>${escapeHtml(faq.question)}</strong> ${escapeHtml(faq.answer)}</li>`,
     ),
     '  </ul>',
@@ -994,7 +995,7 @@ function buildProductBodyContent(product, siteData) {
   return [
     '<article data-prerendered-seo hidden aria-hidden="true">',
     `  <h1>${escapeHtml(product.name)}</h1>`,
-    `  <p>${escapeHtml(product.summary || siteData.brandDescription)}</p>`,
+    `  <p>${escapeHtml(product.summary || `${product.name} — jersey custom full print sublimasi dari ${siteData.siteName}.`)}</p>`,
     detailItems.length > 0 ? '  <ul>' : '',
     ...detailItems.map((item) => `    <li>${escapeHtml(item)}</li>`),
     detailItems.length > 0 ? '  </ul>' : '',
@@ -1005,12 +1006,15 @@ function buildProductBodyContent(product, siteData) {
     .join('\n')
 }
 
-function buildSimplePageBodyContent(title, intro, paragraphs = [], { headingTag = 'h1' } = {}) {
+function buildSimplePageBodyContent(title, intro, paragraphs = [], { headingTag = 'h1', links = [] } = {}) {
   return [
     '<section data-prerendered-seo hidden aria-hidden="true">',
     `  <${headingTag}>${escapeHtml(title)}</${headingTag}>`,
     `  <p>${escapeHtml(intro)}</p>`,
     ...paragraphs.map((paragraph) => `  <p>${escapeHtml(paragraph)}</p>`),
+    links.length > 0
+      ? `  <ul>${links.map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`
+      : '',
     '</section>',
   ].join('\n')
 }
@@ -1225,3 +1229,74 @@ main().catch((error) => {
   console.error(error)
   process.exitCode = 1
 })
+
+// GEO 31 Okt 2026: satu @graph entitas (Organization + WebSite + LocalBusiness workshop) dengan @id stabil.
+function buildHomeEntityGraph(siteData) {
+  const base = mainSiteUrl
+  const telephone = formatTelephoneForSchema(siteData.whatsappNumber)
+  const address = {
+    '@type': 'PostalAddress',
+    streetAddress: 'Bumi Ciborerang Indah, Blk. B No.1, Sangkanhurip, Kec. Katapang',
+    addressLocality: 'Kabupaten Bandung',
+    addressRegion: 'Jawa Barat',
+    postalCode: '40921',
+    addressCountry: 'ID',
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${base}/#organization`,
+        name: siteData.siteName,
+        legalName: 'CV AHR Printing',
+        url: `${base}/`,
+        logo: { '@type': 'ImageObject', url: `${base}/ahr-brand-logo.webp` },
+        description: OFFICIAL_HOME_DESCRIPTION,
+        telephone,
+        address,
+        sameAs: [
+          'https://www.instagram.com/ahr.printingsublimasi',
+          'https://www.tiktok.com/@ahrprintingsublimation',
+          'https://www.facebook.com/profile.php?id=61581033434195',
+        ],
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            telephone,
+            contactType: 'customer service',
+            areaServed: 'ID',
+            availableLanguage: ['id', 'en'],
+            hoursAvailable: {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+              opens: '08:00',
+              closes: '20:00',
+            },
+          },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${base}/#website`,
+        name: siteData.siteName,
+        url: `${base}/`,
+        inLanguage: 'id-ID',
+        description: OFFICIAL_HOME_DESCRIPTION,
+        publisher: { '@id': `${base}/#organization` },
+      },
+      {
+        '@type': ['LocalBusiness', 'ClothingStore'],
+        '@id': `${base}/#workshop`,
+        name: 'AHR Corporation (CV AHR Printing) — Workshop Katapang',
+        parentOrganization: { '@id': `${base}/#organization` },
+        url: `${base}/`,
+        image: `${base}/og-preview.png`,
+        telephone,
+        address,
+        geo: { '@type': 'GeoCoordinates', latitude: -6.9952828, longitude: 107.5746296 },
+        hasMap: 'https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A',
+      },
+    ],
+  }
+}

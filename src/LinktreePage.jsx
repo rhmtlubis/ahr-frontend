@@ -170,11 +170,19 @@ export default function LinktreePage() {
         </div>
 
         <div className="linktree-quick-actions">
-          <Link className="quick-action primary" to="/all-products">
+          <Link className="quick-action primary" to="/konveksi-jersey-printing/">
+            <ExternalLink size={18} />
+            <span>Jersey custom sublimasi (min. 5 pcs)</span>
+          </Link>
+          <Link className="quick-action" to="/b2b/">
+            <PhoneCall size={18} />
+            <span>Kerja sama B2B / instansi</span>
+          </Link>
+          <Link className="quick-action" to="/all-products/">
             <ExternalLink size={18} />
             <span>Lihat katalog produk</span>
           </Link>
-          <Link className="quick-action" to="/profil">
+          <Link className="quick-action" to="/profil/">
             <PhoneCall size={18} />
             <span>Profil perusahaan</span>
           </Link>

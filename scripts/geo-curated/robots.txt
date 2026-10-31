@@ -1,0 +1,51 @@
+# robots.txt AHR Corporation (GEO, approve Komisaris 31 Okt 2026): bot search & training diizinkan.
+User-agent: *
+Allow: /
+# Disallow: /checkout
+# Disallow: /cart
+# Disallow: /akun
+# Keputusan Owner 31 Okt 2026 (a): bot search DAN training (GPTBot, ClaudeBot, Google-Extended, CCBot, dll.) DIIZINKAN. Disallow path privat opsional (masih dikomentari).
+
+# --- Search / answer engines (direkomendasikan Allow) ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- Training crawlers (KEPUTUSAN BISNIS; ganti ke "Disallow: /" bila tidak ingin konten dipakai training) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://ahrcorporation.id/sitemap.xml
+# AI context: https://ahrcorporation.id/llms.txt , https://ahrcorporation.id/llms-full.txt
