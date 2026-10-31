@@ -97,7 +97,7 @@ export default function LinktreePage() {
             <img className="linktree-logo" src="/ahr-brand-logo.webp" alt="AHR logo" width="295" height="295" />
           </div>
           <span className="linktree-eyebrow">AHR Printing Sublimasi</span>
-          <h1>Kontak AHR</h1>
+          <h2 className="linktree-title">Kontak AHR</h2>
           <p>
             Pilih marketing atau sosial media yang ingin kamu buka.
           </p>

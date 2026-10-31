@@ -107,9 +107,11 @@
   text-transform: uppercase;
 }
 
-.linktree-brand h1 {
+.linktree-brand h1,
+.linktree-brand .linktree-title {
   font-size: clamp(1.9rem, 5vw, 2.8rem);
   line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 .linktree-brand p {
@@ -312,7 +314,8 @@
     font-size: 0.88rem;
   }
 
-  .linktree-brand h1 {
+  .linktree-brand h1,
+  .linktree-brand .linktree-title {
     font-size: clamp(1.45rem, 8vw, 2rem);
   }
 

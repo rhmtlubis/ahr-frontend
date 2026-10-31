@@ -796,7 +796,7 @@ function App() {
       <main>
         <section className="hero-video-section" id="hero">
           {/* H1 tunggal beranda (SEO 29 Okt 2026); visually-hidden agar tampilan hero tidak berubah. */}
-          <h1
+          <h2
             style={{
               position: 'absolute',
               width: 1,
@@ -810,7 +810,7 @@ function App() {
             }}
           >
             {landingPageContent.hero.title || 'AHR Corporation - Jersey Custom Sublimasi dan Apparel Printing'}
-          </h1>
+          </h2>
           {useMobileHeroVideo ? null : (
             <picture className={shouldPlayHeroVideo ? 'hero-poster hero-poster-hidden' : 'hero-poster'}>
               <source media="(max-width: 767px)" srcSet={heroPosterMobileUrl} />
