@@ -61,8 +61,10 @@ const defaultLeadForm = {
   segment: 'b2c-direct',
 }
 const capabilityIcons = [MessageCircleMore, LayoutGrid, ShieldCheck, Truck]
-const heroDesktopFallbackVideoUrl = '/videos/ahr-hero-desktop.m4v'
-const heroMobileFallbackVideoUrl = '/videos/ahr-hero-mobile.mp4'
+const heroDesktopFallbackVideoUrl = '/videos/ahr-hero-desktop-720.mp4'
+const heroMobileFallbackVideoUrl = '/videos/ahr-hero-mobile-720.mp4'
+const heroDesktopFallbackPosterUrl = '/hero-poster-desktop.webp'
+const heroMobileFallbackPosterUrl = '/hero-poster-mobile.webp'
 
 function isVideoUrl(url) {
   return typeof url === 'string' && /\.(mp4|m4v|webm|ogg|ogv)(?:$|\?)/i.test(url)
@@ -303,12 +305,14 @@ function App() {
     : heroDesktopFallbackVideoUrl
   const heroMobileVideoUrl = heroMobileFallbackVideoUrl
   const heroPosterDesktopUrl =
-    heroDesktopMediaUrl && !isVideoUrl(heroDesktopMediaUrl) ? heroDesktopMediaUrl : '/og-preview.png'
+    heroDesktopMediaUrl && !isVideoUrl(heroDesktopMediaUrl) ? heroDesktopMediaUrl : heroDesktopFallbackPosterUrl
   const heroPosterMobileUrl =
     landingPageContent.hero.mobileMedia?.url &&
     !isVideoUrl(landingPageContent.hero.mobileMedia.url)
       ? landingPageContent.hero.mobileMedia.url
-      : heroPosterDesktopUrl
+      : heroDesktopMediaUrl && !isVideoUrl(heroDesktopMediaUrl)
+        ? heroDesktopMediaUrl
+        : heroMobileFallbackPosterUrl
   const heroAltText =
     landingPageContent.hero.mobileMedia?.alt_text ||
     landingPageContent.hero.desktopMedia?.alt_text ||
@@ -377,14 +381,33 @@ function App() {
     const tryPlay = () => {
       const video = heroVideoRef.current
 
-      if (!video) {
+      if (!video || !video.paused) {
         return
       }
 
       video.muted = true
       video.playsInline = true
-      video.load()
+      video.preload = 'auto'
+      if (video.readyState === 0) {
+        video.load()
+      }
       video.play()?.catch(() => {})
+    }
+
+    // PSI: mulai video hanya setelah halaman load + idle, supaya poster jadi LCP.
+    let idleId
+    let startTimeoutId
+    const scheduleStart = () => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(tryPlay, { timeout: 2500 })
+      } else {
+        startTimeoutId = window.setTimeout(tryPlay, 1200)
+      }
+    }
+    if (document.readyState === 'complete') {
+      scheduleStart()
+    } else {
+      window.addEventListener('load', scheduleStart, { once: true })
     }
 
     const interactionEvents = ['pointerdown', 'keydown', 'touchstart']
@@ -399,16 +422,21 @@ function App() {
 
     const autoplayHintId = window.setTimeout(() => {
       setShowHeroVideoHint((current) => (shouldPlayHeroVideo ? false : current || true))
-    }, 1800)
-    const timeoutId = window.setTimeout(tryPlay, 200)
+    }, 4500)
 
     return () => {
       interactionEvents.forEach((eventName) =>
         window.removeEventListener(eventName, handleUserGesture),
       )
       window.removeEventListener('focus', tryPlay)
+      window.removeEventListener('load', scheduleStart)
       window.clearTimeout(autoplayHintId)
-      window.clearTimeout(timeoutId)
+      if (startTimeoutId) {
+        window.clearTimeout(startTimeoutId)
+      }
+      if (idleId && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId)
+      }
     }
   }, [heroDesktopVideoUrl, heroMobileVideoUrl, shouldPlayHeroVideo])
 
@@ -811,7 +839,7 @@ function App() {
           >
             {landingPageContent.hero.title || 'AHR Corporation - Jersey Custom Sublimasi dan Apparel Printing'}
           </h2>
-          {useMobileHeroVideo ? null : (
+          {(
             <picture className={shouldPlayHeroVideo ? 'hero-poster hero-poster-hidden' : 'hero-poster'}>
               <source media="(max-width: 767px)" srcSet={heroPosterMobileUrl} />
               <img
@@ -830,13 +858,12 @@ function App() {
           <video
             ref={heroVideoRef}
             className="hero-video hero-motion-media"
-            autoPlay
             loop
             muted
             playsInline
             webkit-playsinline="true"
-            preload="auto"
-            poster={useMobileHeroVideo ? '' : heroPosterMobileUrl}
+            preload="none"
+            poster={useMobileHeroVideo ? heroPosterMobileUrl : heroPosterDesktopUrl}
             aria-hidden="true"
             onPlaying={() => setShouldPlayHeroVideo(true)}
             onPlay={() => setShowHeroVideoHint(false)}
