@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import { Check } from 'lucide-react'
 import { useCart } from '../../lib/cart.jsx'
 import { pulseHeaderCartButton } from '../../lib/cartAddFeedback'

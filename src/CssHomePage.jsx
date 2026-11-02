@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, CircleHelp, ExternalLink } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import ArticleCategoryStrip from './components/articles/ArticleCategoryStrip'
 import ProductFeaturedBadge from './components/catalog/ProductFeaturedBadge'
@@ -28,6 +28,7 @@ import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
 import { getMainSiteUrl, getRetailHeaderActions } from './lib/storeConfig'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 export default function CssHomePage() {
   const { language, t } = useLanguage()
@@ -273,7 +274,7 @@ export default function CssHomePage() {
                 : 'Butuh jersey tim, apparel korporat, atau sublimasi custom skala produksi? Kunjungi situs utama AHR untuk penawaran B2B.'}
             </p>
           </div>
-          <a className="css-home-ahr-link" href={mainSiteUrl} target="_blank" rel="noreferrer">
+          <a className="css-home-ahr-link" href={toCanonicalPath(mainSiteUrl)} target="_blank" rel="noreferrer">
             {language === 'en' ? 'Visit ahrcorporation.id' : 'Kunjungi ahrcorporation.id'}
             <ExternalLink size={16} />
           </a>
@@ -290,11 +291,11 @@ export default function CssHomePage() {
             </p>
           </div>
           <div className="css-home-cta-actions">
-            <a className="css-home-cta-button" href={buildCssWhatsAppUrl(getCssFooterMessage(language))} target="_blank" rel="noreferrer">
+            <a className="css-home-cta-button" href={toCanonicalPath(buildCssWhatsAppUrl(getCssFooterMessage(language)))} target="_blank" rel="noreferrer">
               WhatsApp
               <ArrowRight size={16} />
             </a>
-            <a className="css-home-cta-button css-home-cta-button--ghost" href={contactProfile.instagram_url} target="_blank" rel="noreferrer">
+            <a className="css-home-cta-button css-home-cta-button--ghost" href={toCanonicalPath(contactProfile.instagram_url)} target="_blank" rel="noreferrer">
               Instagram
               <ArrowRight size={16} />
             </a>

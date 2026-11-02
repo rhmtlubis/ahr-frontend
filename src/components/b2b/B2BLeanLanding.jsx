@@ -3,6 +3,7 @@ import { LEAN_DRAFT_MARKER, buildLeanTopHtml, leanIcon } from '../../lib/b2bLean
 import './B2BLeanLanding.css'
 import CookieSettingsLink from '../layout/CookieSettingsLink.jsx'
 import { sportLinkCards, priceGuideLink } from '../../lib/b2bLandingVariants.js'
+import { toCanonicalPath } from '../../lib/canonicalPath.js'
 
 const BENEFIT_ICONS = {
   moq: 'M4 7h16M4 12h16M4 17h10',
@@ -387,14 +388,14 @@ export default function B2BLeanLanding({
               <ul className="lv2-benefits lv2-sport-links">
                 {sportLinkCards.map((link) => (
                   <li className="lv2-benefit" key={link.href}>
-                    <a href={link.href}>
+                    <a href={toCanonicalPath(link.href)}>
                       <h3>{link.label}</h3>
                       <p>Lihat detail &rarr;</p>
                     </a>
                   </li>
                 ))}
                 <li className="lv2-benefit" key={priceGuideLink.href}>
-                  <a href={priceGuideLink.href}>
+                  <a href={toCanonicalPath(priceGuideLink.href)}>
                     <h3>{priceGuideLink.label}</h3>
                     <p>Baca panduan &rarr;</p>
                   </a>
@@ -452,7 +453,7 @@ export default function B2BLeanLanding({
                     <InlineIcon name="pin" />
                     <span>
                       Workshop: {lean.contact.address}.{' '}
-                      <a href={lean.contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={toCanonicalPath(lean.contact.mapUrl)} target="_blank" rel="noopener noreferrer">
                         Buka Google Maps
                       </a>
                     </span>
@@ -514,7 +515,7 @@ export default function B2BLeanLanding({
                 <p className="lv2-form-note">
                   Dengan mengirim form, Anda setuju dihubungi via WhatsApp sesuai{' '}
                   {lean.legal.privacyHref ? (
-                    <a href={lean.legal.privacyHref}>Kebijakan Privasi</a>
+                    <a href={toCanonicalPath(lean.legal.privacyHref)}>Kebijakan Privasi</a>
                   ) : variant.draftMarkers ? (
                     <Marked text={lean.legal.privacyLabel} />
                   ) : (
@@ -543,21 +544,21 @@ export default function B2BLeanLanding({
             <p>{lean.contact.address}</p>
           </div>
           <nav className="lv2-footer-links" aria-label="Tautan legal">
-            <a href={lean.legal.termsHref}>Syarat &amp; Ketentuan</a>
+            <a href={toCanonicalPath(lean.legal.termsHref)}>Syarat &amp; Ketentuan</a>
             {lean.legal.privacyHref ? (
-              <a href={lean.legal.privacyHref}>Kebijakan Privasi</a>
+              <a href={toCanonicalPath(lean.legal.privacyHref)}>Kebijakan Privasi</a>
             ) : variant.draftMarkers ? (
               <span>
                 <Marked text={lean.legal.privacyLabel} />
               </span>
             ) : null}
-            <a href="/profil">Profil perusahaan</a>
+            <a href={toCanonicalPath('/profil')}>Profil perusahaan</a>
             <CookieSettingsLink className="cookie-settings-link lv2-cookie-link" />
           </nav>
           {variant.relatedLinks?.length ? (
             <nav className="lv2-footer-links" aria-label="Halaman terkait">
               {variant.relatedLinks.map((link) => (
-                <a key={link.href} href={link.href}>
+                <a key={link.href} href={toCanonicalPath(link.href)}>
                   {link.label}
                 </a>
               ))}

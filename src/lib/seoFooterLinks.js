@@ -1,0 +1,27 @@
+// P1 SEO (2026-11-02): tautan statis footer ke LP & kategori (Ahrefs orphan). Dipakai SiteFooter + prerender.
+export const SEO_FOOTER_GROUPS = [
+  {
+    title: 'Layanan Jersey',
+    links: [
+      { label: 'Pembuatan Jersey Custom', href: '/pembuatan-jersey/' },
+      { label: 'Printing Jersey', href: '/printing-jersey/' },
+      { label: 'Tempat Bikin Jersey', href: '/tempat-bikin-jersey/' },
+      { label: 'Jersey Tim & Komunitas', href: '/jersey-tim-komunitas/' },
+      { label: 'Vendor Jersey B2B', href: '/vendor-jersey-b2b/' },
+      { label: 'Konveksi Jersey Bandung', href: '/konveksi-jersey-bandung/' },
+      { label: 'Jersey Printing Jakarta', href: '/jersey-printing-jakarta/' },
+      { label: 'Kontak Kerja Sama', href: '/kontak-kerja-sama/' },
+    ],
+  },
+  {
+    title: 'Kategori Produk',
+    links: [
+      { label: 'Jersey Sepak Bola', href: '/kategori/sepak-bola/' },
+      { label: 'Koleksi World Cup', href: '/kategori/world_cup/' },
+      { label: 'Jersey Padel', href: '/kategori/padel/' },
+      { label: 'Kaos / T-Shirt', href: '/kategori/tshirt/' },
+      { label: 'Casual', href: '/kategori/casual/' },
+    ],
+  },
+]
+

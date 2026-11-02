@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import { ShoppingBag, X } from 'lucide-react'
 import { useCart } from '../../lib/cart.jsx'
 import {

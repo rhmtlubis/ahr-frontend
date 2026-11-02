@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ArrowLeft, CreditCard, LockKeyhole, MapPin, Package, Store, Wallet } from 'lucide-react'
 import OrderShipmentTracking from './components/orders/OrderShipmentTracking'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import SiteFooter from './components/layout/SiteFooter'
@@ -25,6 +26,7 @@ import {
 import { getPendingPayment, savePendingPayment } from './lib/pendingPayment'
 import { getCountryLabel } from './lib/shippingCountries'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 function formatOrderAmount(order, language, exchangeRateMeta, storePromo, amountMinor, sourceCurrency) {
   if (amountMinor === null || amountMinor === undefined) {
@@ -519,12 +521,12 @@ function OrderDetailContent({
           {whatsappNumber ? (
             <a
               className="cta-button cta-button-dark customer-order-expired-whatsapp"
-              href={buildWhatsAppUrl(
+              href={toCanonicalPath(buildWhatsAppUrl(
                 whatsappNumber,
                 language === 'en'
                   ? `Hi AHR, my order ${order.order_number} payment expired. Can you help me reorder?`
                   : `Halo AHR, pembayaran order ${order.order_number} sudah kedaluwarsa. Bisa bantu saya pesan ulang?`,
-              )}
+              ))}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -890,12 +892,12 @@ function ErrorState({ language, loadError, isGuestView, whatsappNumber, orderNum
       {whatsappNumber && isGuestView ? (
         <a
           className="cta-button cta-button-dark"
-          href={buildWhatsAppUrl(
+          href={toCanonicalPath(buildWhatsAppUrl(
             whatsappNumber,
             language === 'en'
               ? `Hi AHR, I need help accessing order ${orderNumber || ''}.`
               : `Halo AHR, saya butuh bantuan mengakses order ${orderNumber || ''}.`,
-          )}
+          ))}
           target="_blank"
           rel="noopener noreferrer"
         >

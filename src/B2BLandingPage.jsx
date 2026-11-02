@@ -34,6 +34,7 @@ import useDocumentTitle from './lib/useDocumentTitle'
 import B2BLeanLanding from './components/b2b/B2BLeanLanding.jsx'
 import { buildLeanWhatsAppUrl } from './lib/b2bLeanLanding.js'
 import { applyOfficialFacts } from './lib/officialFacts.js'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 const defaultForm = {
   name: '',
@@ -667,7 +668,7 @@ export default function B2BLandingPage() {
               </a>
               <a
                 className="cta-button cta-button-light b2b-hero-wa-cta"
-                href={buildPageWhatsAppUrl(formMessage, 'hero-whatsapp')}
+                href={toCanonicalPath(buildPageWhatsAppUrl(formMessage, 'hero-whatsapp'))}
                 onClick={(event) => handleWhatsAppCtaClick(event, 'hero-whatsapp')}
               >
                 {pageContent.hero.secondaryCta}
@@ -839,7 +840,7 @@ export default function B2BLandingPage() {
             {pageContent.portfolio_items.map((item) => (
               <a
                 className="b2b-portfolio-card"
-                href={pageContent.embed_links.instagramProfile}
+                href={toCanonicalPath(pageContent.embed_links.instagramProfile)}
                 key={`${item.src}-${item.caption}`}
                 rel="noreferrer"
                 target="_blank"
@@ -891,7 +892,7 @@ export default function B2BLandingPage() {
               return (
                 <a
                   className={`b2b-social-card b2b-social-card--${link.platform}`}
-                  href={link.href}
+                  href={toCanonicalPath(link.href)}
                   key={link.platform}
                   rel="noreferrer"
                   target="_blank"
@@ -917,7 +918,7 @@ export default function B2BLandingPage() {
           <div className="b2b-embed-actions">
             <a
               className="b2b-embed-action b2b-embed-action--instagram"
-              href={pageContent.embed_links.instagramProfile}
+              href={toCanonicalPath(pageContent.embed_links.instagramProfile)}
               rel="noreferrer"
               target="_blank"
               onClick={() =>
@@ -931,7 +932,7 @@ export default function B2BLandingPage() {
             </a>
             <a
               className="b2b-embed-action b2b-embed-action--tiktok"
-              href={pageContent.embed_links.tiktokProfile}
+              href={toCanonicalPath(pageContent.embed_links.tiktokProfile)}
               rel="noreferrer"
               target="_blank"
             >
@@ -977,7 +978,7 @@ export default function B2BLandingPage() {
             </ul>
             <a
               className="cta-button cta-button-light"
-              href={pageContent.workshop.mapUrl}
+              href={toCanonicalPath(pageContent.workshop.mapUrl)}
               rel="noreferrer"
               target="_blank"
             >
@@ -993,7 +994,7 @@ export default function B2BLandingPage() {
               <h2>{pageContent.section_content.final_cta_title}</h2>
             </div>
             <a
-              href={buildPageWhatsAppUrl(formMessage, 'final-cta')}
+              href={toCanonicalPath(buildPageWhatsAppUrl(formMessage, 'final-cta'))}
               onClick={(event) => handleWhatsAppCtaClick(event, 'final-cta')}
             >
               Chat WhatsApp <ArrowRight size={16} />
@@ -1081,7 +1082,7 @@ export default function B2BLandingPage() {
               </div>
               <a
                 className="cta-button cta-button-dark"
-                href={buildPageWhatsAppUrl(formMessage, 'contact-card')}
+                href={toCanonicalPath(buildPageWhatsAppUrl(formMessage, 'contact-card'))}
                 target="_blank"
                 rel="noreferrer"
                 onClick={(event) => handleWhatsAppCtaClick(event, 'contact-card')}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 
 export default function ArticleCategoryStrip({
   categories = [],

@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './CssLinktreePage.css'
 import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import { initializeAnalyticsAndTrackCurrentPage, updateConsent } from './lib/analytics'
@@ -32,6 +32,7 @@ import {
 } from './lib/cssStoreConfig'
 import { useLanguage } from './lib/i18n.jsx'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 export default function CssLinktreePage() {
   const { language } = useLanguage()
@@ -174,7 +175,7 @@ export default function CssLinktreePage() {
                       <a
                         className="css-linktree-share-option"
                         key={channel.id}
-                        href={channel.href}
+                        href={toCanonicalPath(channel.href)}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -230,10 +231,10 @@ export default function CssLinktreePage() {
             <Link to="/" aria-label={isEnglish ? 'CS Studio website' : 'Website CS Studio'}>
               <Globe size={18} aria-hidden="true" />
             </Link>
-            <a href={`tel:+${contactProfile.whatsapp_number}`} aria-label="Telepon CS Studio">
+            <a href={toCanonicalPath(`tel:+${contactProfile.whatsapp_number}`)} aria-label="Telepon CS Studio">
               <Phone size={18} aria-hidden="true" />
             </a>
-            <a href={getCssInstagramUrl()} target="_blank" rel="noreferrer" aria-label="Instagram CS Studio">
+            <a href={toCanonicalPath(getCssInstagramUrl())} target="_blank" rel="noreferrer" aria-label="Instagram CS Studio">
               <FaInstagram size={18} aria-hidden="true" />
             </a>
           </div>
@@ -317,7 +318,7 @@ export default function CssLinktreePage() {
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
 
-            <a className="css-linktree-link-card" href={contactProfile.main_site_url} target="_blank" rel="noreferrer">
+            <a className="css-linktree-link-card" href={toCanonicalPath(contactProfile.main_site_url)} target="_blank" rel="noreferrer">
               <span>
                 <strong>{isEnglish ? 'Visit AHR Corporation' : 'Kunjungi AHR Corporation'}</strong>
                 <span>{isEnglish ? 'Custom jersey production partner' : 'Mitra produksi jersey custom'}</span>
@@ -366,7 +367,7 @@ export default function CssLinktreePage() {
                   }
 
                   return (
-                    <a className={className} key={channel.id} href={channel.href} target="_blank" rel="noreferrer">
+                    <a className={className} key={channel.id} href={toCanonicalPath(channel.href)} target="_blank" rel="noreferrer">
                       {content}
                     </a>
                   )
@@ -378,7 +379,7 @@ export default function CssLinktreePage() {
 
         <p className="css-linktree-footer">
           {isEnglish ? 'Produced by ' : 'Produksi '}
-          <a href={contactProfile.main_site_url} target="_blank" rel="noreferrer">
+          <a href={toCanonicalPath(contactProfile.main_site_url)} target="_blank" rel="noreferrer">
             AHR Corporation
           </a>
         </p>

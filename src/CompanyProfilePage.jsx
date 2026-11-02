@@ -9,6 +9,7 @@ import { companyProfilePlaceholderImage } from './lib/cmsContent.js'
 import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 function buildWhatsAppUrl(phoneNumber, message) {
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
@@ -173,7 +174,7 @@ function CompanyProfilePage() {
               <span>{t('profile.contactEyebrow')}</span>
               <h2>{sectionContent.company_profile_contact_heading}</h2>
             </div>
-            <a href={companyProfile.address.mapUrl} target="_blank" rel="noreferrer">
+            <a href={toCanonicalPath(companyProfile.address.mapUrl)} target="_blank" rel="noreferrer">
               {t('common.openMaps')}
               <ArrowRight size={16} />
             </a>
@@ -199,7 +200,7 @@ function CompanyProfilePage() {
           <div className="contact-actions">
             <a
               className="cta-button cta-button-dark"
-              href={companyProfile.address.mapUrl}
+              href={toCanonicalPath(companyProfile.address.mapUrl)}
               target="_blank"
               rel="noreferrer"
               aria-label={t('common.mapLabel')}
@@ -208,7 +209,7 @@ function CompanyProfilePage() {
             </a>
             <a
               className="cta-button cta-button-light"
-              href={buildWhatsAppUrl(brand.whatsapp_number, t('profile.whatsappMessage'))}
+              href={toCanonicalPath(buildWhatsAppUrl(brand.whatsapp_number, t('profile.whatsappMessage')))}
               target="_blank"
               rel="noreferrer"
             >

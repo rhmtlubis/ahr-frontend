@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import ProductFeaturedBadge from './ProductFeaturedBadge'
 import ProductPrice from './ProductPrice'
 import { useLanguage } from '../../lib/i18n.jsx'

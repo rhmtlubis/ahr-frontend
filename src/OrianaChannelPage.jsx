@@ -5,6 +5,7 @@ import './OrianaChannelPage.css'
 import { initializeMetaPixel, trackMetaPixelEvent } from './lib/metaPixel'
 import { isCssStore } from './lib/storeConfig'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 const ORIANA_META_PIXEL_ID =
   import.meta.env.VITE_META_PIXEL_ORIANA_ID || '27046894451626338'
@@ -95,7 +96,7 @@ export default function OrianaChannelPage() {
             return (
               <a
                 className={`oriana-channel-link accent-${item.accent}`}
-                href={item.href}
+                href={toCanonicalPath(item.href)}
                 key={item.label}
                 target="_blank"
                 rel="noreferrer"

@@ -16,6 +16,8 @@ import { applyOfficialFacts, OFFICIAL_HOME_DESCRIPTION } from '../src/lib/offici
 import { b2bLandingVariants, seoRelatedLinks, priceGuideLink } from '../src/lib/b2bLandingVariants.js'
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
 import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
+import { toCanonicalPath } from '../src/lib/canonicalPath.js'
+import { SEO_FOOTER_GROUPS } from '../src/lib/seoFooterLinks.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
@@ -524,7 +526,7 @@ async function main() {
 
   for (const page of [...staticPages, ...categoryPages, ...productPages, ...articlePages, ...redirectPages]) {
     await ensureDirectory(path.dirname(page.filePath))
-    await writeFile(page.filePath, injectMetadata(template, page), 'utf8')
+    await writeFile(page.filePath, canonicalizeInternalHrefs(injectMetadata(template, page)), 'utf8')
   }
 
   await writeFile(
@@ -737,6 +739,11 @@ function buildSiteData(payload) {
   }
 }
 
+// P0 SEO (2026-11-02): semua href internal di HTML prerender ke bentuk canonical (trailing slash).
+function canonicalizeInternalHrefs(html) {
+  return html.replace(/href="(\/[^"]*)"/g, (match, href) => `href="${toCanonicalPath(href)}"`)
+}
+
 function injectMetadata(template, page) {
   const canonicalPath = page.redirectTo || page.routePath
   const canonicalUrl = toPublicUrl(canonicalPath)
@@ -885,6 +892,10 @@ function buildHomepageBodyContent(siteData) {
       (faq) => `    <li><strong>${escapeHtml(faq.question)}</strong> ${escapeHtml(faq.answer)}</li>`,
     ),
     '  </ul>',
+    ...SEO_FOOTER_GROUPS.map(
+      (group) =>
+        `  <nav aria-label="${escapeAttribute(group.title)}"><h2>${escapeHtml(group.title)}</h2><ul>${group.links.map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul></nav>`,
+    ),
     '</section>',
   ].join('\n')
 }

@@ -8,9 +8,10 @@ import {
   Store,
 } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa6'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './LinktreePage.css'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 const marketingContacts = [
   {
@@ -128,8 +129,8 @@ export default function LinktreePage() {
                   <p>{contact.note}</p>
                 </div>
                 <div className="linktree-item-actions">
-                  <a href={`tel:${contact.phoneRaw}`}>Telepon</a>
-                  <a href={buildWhatsAppUrl(contact.phoneRaw)} target="_blank" rel="noreferrer">
+                  <a href={toCanonicalPath(`tel:${contact.phoneRaw}`)}>Telepon</a>
+                  <a href={toCanonicalPath(buildWhatsAppUrl(contact.phoneRaw))} target="_blank" rel="noreferrer">
                     WhatsApp
                   </a>
                 </div>
@@ -151,7 +152,7 @@ export default function LinktreePage() {
               return (
                 <a
                   className={`linktree-item social-item accent-${item.accent}`}
-                  href={item.href}
+                  href={toCanonicalPath(item.href)}
                   key={item.label}
                   target="_blank"
                   rel="noreferrer"

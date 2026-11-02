@@ -1,3 +1,4 @@
+import { toCanonicalPath } from '../../lib/canonicalPath.js'
 import { useState } from 'react'
 import { Copy, ExternalLink, MapPin, RefreshCw, Truck } from 'lucide-react'
 import {
@@ -171,7 +172,7 @@ export default function OrderShipmentTracking({
         {hasTrackingLink ? (
           <a
             className="customer-order-tracking-link"
-            href={shipment.courier_tracking_url}
+            href={toCanonicalPath(shipment.courier_tracking_url)}
             target="_blank"
             rel="noreferrer"
           >

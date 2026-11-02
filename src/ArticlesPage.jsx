@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, CalendarDays, Clock3 } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import './ArticlePage.css'
 import ArticleCategoryStrip from './components/articles/ArticleCategoryStrip'

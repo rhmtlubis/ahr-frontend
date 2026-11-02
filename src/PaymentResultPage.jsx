@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle, Clock, CreditCard, MessageCircleMore, Package, XCircle } from 'lucide-react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import SiteFooter from './components/layout/SiteFooter'
@@ -22,6 +23,7 @@ import {
 import { initializeAnalyticsAndTrackCurrentPage, setEnhancedConversionUserData, trackPurchaseConversion, updateConsent } from './lib/analytics'
 import { useMidtransPayment } from './lib/useMidtransPayment'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 export default function PaymentResultPage({ status }) {
   const { language, t } = useLanguage()
@@ -297,7 +299,7 @@ export default function PaymentResultPage({ status }) {
               {currentConfig.secondaryAction && (
                 <a
                   className="cta-button cta-button-light"
-                  href={currentConfig.secondaryAction.href}
+                  href={toCanonicalPath(currentConfig.secondaryAction.href)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

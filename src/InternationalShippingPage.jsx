@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Globe } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'

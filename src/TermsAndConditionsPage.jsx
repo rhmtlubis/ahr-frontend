@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
@@ -11,6 +11,7 @@ import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
 import { PRIVACY_POLICY_PATH } from './lib/legalLinks'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 function buildWhatsAppUrl(phoneNumber, message) {
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
@@ -114,7 +115,7 @@ export default function TermsAndConditionsPage() {
             ))}
             <p className="terms-document-related">
               {language === 'en' ? 'How we process personal data is explained in our ' : 'Cara kami memproses data pribadi dijelaskan di '}
-              <a href={PRIVACY_POLICY_PATH}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>.
+              <a href={toCanonicalPath(PRIVACY_POLICY_PATH)}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>.
             </p>
           </article>
         </section>

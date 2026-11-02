@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import { useLanguage } from '../../lib/i18n.jsx'
 
 function formatCategoryTitle(activeCategoryLabel, t) {

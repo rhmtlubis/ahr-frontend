@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import ProductPrice from '../catalog/ProductPrice'
 import { getProductSizeOptions } from '../../lib/cart.jsx'

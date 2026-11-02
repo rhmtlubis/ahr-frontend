@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
@@ -11,6 +11,7 @@ import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
 import { PRIVACY_POLICY_PATH } from './lib/legalLinks'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 function buildWhatsAppUrl(phoneNumber, message) {
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
@@ -65,12 +66,12 @@ function PolicyBlock({ block }) {
               {item.href && item.linkLabel ? (
                 <>
                   <PolicyText text={item.value} />{' '}
-                  <a href={item.href} target="_blank" rel="noreferrer">
+                  <a href={toCanonicalPath(item.href)} target="_blank" rel="noreferrer">
                     {item.linkLabel}
                   </a>
                 </>
               ) : item.href ? (
-                <a href={item.href} target="_blank" rel="noreferrer">
+                <a href={toCanonicalPath(item.href)} target="_blank" rel="noreferrer">
                   {item.value}
                 </a>
               ) : (
@@ -158,7 +159,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <p className="terms-document-intro">
               {privacyPolicy.related.before}
-              <a href={privacyPolicy.related.href}>{privacyPolicy.related.label}</a>
+              <a href={toCanonicalPath(privacyPolicy.related.href)}>{privacyPolicy.related.label}</a>
               {privacyPolicy.related.after}
             </p>
             {privacyPolicy.sections.map((section) => (

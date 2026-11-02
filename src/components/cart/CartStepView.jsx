@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import { ChevronRight, ShoppingBag } from 'lucide-react'
 import CartTrustShippingPanel from './CartTrustShippingPanel'
 import FreeShippingProgressBar from './FreeShippingProgressBar'

@@ -5,6 +5,8 @@ import { PRIVACY_POLICY_PATH } from '../../lib/legalLinks'
 import { getRetailFooterContent, getStoreBrandName, isCssStore } from '../../lib/storeConfig'
 import CssBrandMark from '../css/CssBrandMark.jsx'
 import CookieSettingsLink from './CookieSettingsLink.jsx'
+import { SEO_FOOTER_GROUPS } from '../../lib/seoFooterLinks.js'
+import { toCanonicalPath } from '../../lib/canonicalPath.js'
 
 export default function SiteFooter({
   footerGroups,
@@ -17,7 +19,8 @@ export default function SiteFooter({
 }) {
   const { language, t } = useLanguage()
   const retailFooter = getRetailFooterContent(language)
-  const resolvedFooterGroups = retailFooter?.footerGroups ?? footerGroups
+  const baseFooterGroups = retailFooter?.footerGroups ?? footerGroups ?? []
+  const resolvedFooterGroups = isCssStore() ? baseFooterGroups : [...baseFooterGroups, ...SEO_FOOTER_GROUPS]
   const resolvedContactProfile = retailFooter?.contactProfile ?? contactProfile
   const resolvedFooterMessage = retailFooter?.footerMessage ?? footerMessage
   const companyDescription =
@@ -45,7 +48,7 @@ export default function SiteFooter({
                 socialLinks.map((link) => (
                   <a
                     key={link.label}
-                    href={link.href}
+                    href={toCanonicalPath(link.href)}
                     aria-label={link.label}
                     target={link.external ? '_blank' : undefined}
                     rel={link.external ? 'noreferrer' : undefined}
@@ -55,10 +58,10 @@ export default function SiteFooter({
                 ))
               ) : (
                 <>
-                  <a href={companyProfile.address.mapUrl} aria-label={defaultMapLabel} target="_blank" rel="noreferrer">
+                  <a href={toCanonicalPath(companyProfile.address.mapUrl)} aria-label={defaultMapLabel} target="_blank" rel="noreferrer">
                     <MapPin size={18} />
                   </a>
-                  <a href="/profil" aria-label={t('common.profileLabel')}>
+                  <a href={toCanonicalPath('/profil')} aria-label={t('common.profileLabel')}>
                     <Store size={18} />
                   </a>
                   <a href="#final-cta" aria-label={t('common.whatsappLabel')}>
@@ -71,7 +74,7 @@ export default function SiteFooter({
           {isCssStore() && resolvedContactProfile?.whatsapp_display ? (
             <p className="css-footer-contact-line">
               WhatsApp:{' '}
-              <a href={`https://wa.me/${resolvedContactProfile.whatsapp_number}`} target="_blank" rel="noreferrer">
+              <a href={toCanonicalPath(`https://wa.me/${resolvedContactProfile.whatsapp_number}`)} target="_blank" rel="noreferrer">
                 {resolvedContactProfile.whatsapp_display}
               </a>
             </p>
@@ -85,7 +88,7 @@ export default function SiteFooter({
               <ul>
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>
+                    <a href={toCanonicalPath(link.href)} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>
                       {link.label}
                     </a>
                   </li>
@@ -110,10 +113,10 @@ export default function SiteFooter({
       <div className="footer-bottom">
         <span>{resolvedBottomText}</span>
         <div className="footer-bottom-links">
-          {!isCssStore() ? <a href="/profil">{t('common.aboutUs')}</a> : null}
-          <a href="/artikel">Blog</a>
+          {!isCssStore() ? <a href={toCanonicalPath('/profil')}>{t('common.aboutUs')}</a> : null}
+          <a href={toCanonicalPath('/artikel')}>Blog</a>
           {!isCssStore() ? (
-            <a href={PRIVACY_POLICY_PATH}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>
+            <a href={toCanonicalPath(PRIVACY_POLICY_PATH)}>{language === 'en' ? 'Privacy Policy' : 'Kebijakan Privasi'}</a>
           ) : null}
           <CookieSettingsLink label={language === 'en' ? 'Cookie settings' : 'Pengaturan cookie'} />
           <a href="#hero">{t('common.backToTop')}</a>

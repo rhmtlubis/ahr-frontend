@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import { sportLinkCards, priceGuideLink } from './lib/b2bLandingVariants.js'
 import {
   ArrowRight,
@@ -52,6 +52,7 @@ import { buildOrganizationStructuredData } from './lib/structuredData'
 import { getCategoryRoute } from './lib/categorySeo.js'
 import useDocumentTitle from './lib/useDocumentTitle'
 import { OFFICIAL_HOME_DESCRIPTION } from './lib/officialFacts'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 const defaultLeadForm = {
   name: '',
@@ -1157,7 +1158,7 @@ function App() {
                   <a
                     className="client-brand-card"
                     key={brandKey}
-                    href={brand.url}
+                    href={toCanonicalPath(brand.url)}
                     target="_blank"
                     rel="noreferrer"
                     aria-hidden={isDuplicate ? 'true' : undefined}
@@ -1339,7 +1340,7 @@ function App() {
           </div>
           <div className="process-grid sport-links-grid">
             {[...sportLinkCards, priceGuideLink].map((link) => (
-              <a className="process-card sport-link-card" href={link.href} key={link.href}>
+              <a className="process-card sport-link-card" href={toCanonicalPath(link.href)} key={link.href}>
                 <h3>{link.label}</h3>
                 <p>{link.href === priceGuideLink.href ? 'Baca panduan ?' : 'Lihat detail ?'}</p>
               </a>
@@ -1415,7 +1416,7 @@ function App() {
               <span>{sectionContent.contact_eyebrow}</span>
               <h2>{sectionContent.contact_title}</h2>
             </div>
-            <a href={companyProfile.address.mapUrl} target="_blank" rel="noreferrer">
+            <a href={toCanonicalPath(companyProfile.address.mapUrl)} target="_blank" rel="noreferrer">
               {t('common.openMaps')}
               <ArrowRight size={16} />
             </a>
@@ -1441,7 +1442,7 @@ function App() {
           <div className="contact-actions">
             <a
               className="cta-button cta-button-dark"
-              href={companyProfile.address.mapUrl}
+              href={toCanonicalPath(companyProfile.address.mapUrl)}
               target="_blank"
               rel="noreferrer"
               aria-label={defaultMapLabel}

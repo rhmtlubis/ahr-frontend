@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ChevronDown, MessageSquareMore, ShoppingCart } from 'lucide-react'
-import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import CategoryFilterHeader from './components/landing/CategoryFilterHeader'
 import ProductFeaturedBadge from './components/catalog/ProductFeaturedBadge'

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
@@ -15,6 +15,7 @@ import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
 import { getRetailHeaderActions, isCssStore } from './lib/storeConfig'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 export default function ReturnPolicyPage() {
   const { language, t } = useLanguage()
@@ -237,7 +238,7 @@ export default function ReturnPolicyPage() {
               </p>
               <p>
                 <strong>WhatsApp:</strong>{' '}
-                <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                <a href={toCanonicalPath(whatsappUrl)} target="_blank" rel="noreferrer">
                   {`0${whatsappNumber.slice(2)}`}
                 </a>
               </p>

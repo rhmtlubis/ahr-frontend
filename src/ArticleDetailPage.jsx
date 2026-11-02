@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3 } from 'lucide-react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import './ArticlePage.css'
 import SiteFooter from './components/layout/SiteFooter'
@@ -13,6 +14,7 @@ import { getLandingChromeContent } from './lib/landingContent'
 import { getRetailHeaderActions, isCssStore } from './lib/storeConfig'
 import { buildArticleStructuredData } from './lib/structuredData.js'
 import useDocumentTitle from './lib/useDocumentTitle'
+import { toCanonicalPath } from './lib/canonicalPath.js'
 
 function formatArticleDate(date, locale) {
   return new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'id-ID', {
@@ -202,7 +204,7 @@ function ArticleDetailPage() {
                     ) : (
                       <a
                         className="article-link-button"
-                        href={`https://wa.me/${brand.whatsapp_number}?text=${encodeURIComponent('Halo AHR, saya ingin konsultasi order jersey custom.')}`}
+                        href={toCanonicalPath(`https://wa.me/${brand.whatsapp_number}?text=${encodeURIComponent('Halo AHR, saya ingin konsultasi order jersey custom.')}`)}
                         target="_blank"
                         rel="noreferrer"
                       >

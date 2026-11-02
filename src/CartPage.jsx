@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, CreditCard, LockKeyhole, LogOut, Mail, Minus, Plus, ShoppingBag, Trash2, Truck } from 'lucide-react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import CustomerGoogleAuthButton from './components/auth/CustomerGoogleAuthButton'
 import ShippingOptionPicker from './components/checkout/ShippingOptionPicker'

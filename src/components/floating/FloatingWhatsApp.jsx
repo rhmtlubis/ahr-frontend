@@ -4,6 +4,7 @@ import { getAttributionParams } from '../../lib/attribution'
 import { trackEvent } from '../../lib/analytics'
 import { isCssStore } from '../../lib/storeConfig'
 import './FloatingWhatsApp.css'
+import { toCanonicalPath } from '../../lib/canonicalPath.js'
 
 // Tombol WA mengambang di semua halaman publik (approve Komisaris 30 Okt 2026).
 const WHATSAPP_NUMBER = '6287711868290'
@@ -70,7 +71,7 @@ export default function FloatingWhatsApp() {
   return (
     <a
       className="ahr-wa-float"
-      href={href}
+      href={toCanonicalPath(href)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat WhatsApp AHR"

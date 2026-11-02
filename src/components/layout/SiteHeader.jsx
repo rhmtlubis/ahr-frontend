@@ -1,11 +1,12 @@
 import { ChevronRight, Menu, ShoppingBag, ShoppingCart, UserRound, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../routing/CanonicalLink.jsx'
 import { useCustomer } from '../../lib/customer.jsx'
 import { useLanguage } from '../../lib/i18n.jsx'
 import { getStoreBrandName, getRetailHeaderNav, isCssStore } from '../../lib/storeConfig'
 import CssBrandMark from '../css/CssBrandMark.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
+import { toCanonicalPath } from '../../lib/canonicalPath.js'
 
 function normalizeLinks(links = [], defaultHref = '/#products') {
   return links.map((link) =>
@@ -133,7 +134,7 @@ export default function SiteHeader({
             <span className="utility-message">{utilityMessage}</span>
             {utilityAction ? (
               <a
-                href={utilityAction.href}
+                href={toCanonicalPath(utilityAction.href)}
                 onClick={() => onUtilityInteraction?.(utilityAction.label, 'utility-bar')}
               >
                 {utilityAction.label}
@@ -144,7 +145,7 @@ export default function SiteHeader({
             <div className="utility-links">
               {utilityLinks.map((item) => (
               <a
-                href={item.href}
+                href={toCanonicalPath(item.href)}
                 key={item.label}
                 onClick={() => onUtilityInteraction?.(item.label, 'utility-links')}
               >
@@ -243,7 +244,7 @@ export default function SiteHeader({
                         {normalizeLinks(column.links).map((link) => (
                           <li key={link.label}>
                             <a
-                              href={link.href}
+                              href={toCanonicalPath(link.href)}
                               onClick={() => {
                                 onNavInteraction?.(link.label, 'mobile-sidebar-link')
                                 handleMobileMenuClose('sidebar-link')
@@ -400,7 +401,7 @@ export default function SiteHeader({
                   <ul>
                     {normalizeLinks(column.links).map((link) => (
                       <li key={link.label}>
-                        <a href={link.href}>{link.label}</a>
+                        <a href={toCanonicalPath(link.href)}>{link.label}</a>
                       </li>
                     ))}
                   </ul>
