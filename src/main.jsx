@@ -101,6 +101,9 @@ function AnalyticsRouteTracker() {
   return null
 }
 
+// Ahrefs 3 Nov 2026: ringkasan prerender yang H1-nya juga dirender React dihapus -> 1 H1 setelah render.
+document.querySelectorAll('[data-seo-dup-h1]').forEach((node) => node.remove())
+
 createRoot(document.getElementById('root')).render(
   <LanguageProvider>
     <CustomerProvider>

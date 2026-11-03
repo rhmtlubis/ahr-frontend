@@ -23,5 +23,15 @@ export const SEO_FOOTER_GROUPS = [
       { label: 'Casual', href: '/kategori/casual/' },
     ],
   },
+  {
+    title: 'Kanal AHR',
+    links: [
+      { label: 'Profil Perusahaan', href: '/profil/' },
+      { label: 'Linktree AHR', href: '/linktree/' },
+      { label: 'Oriana Channel', href: '/oriana-channel/' },
+      { label: 'Kontak B2B', href: '/b2b/' },
+      { label: 'Kebijakan Privasi', href: '/kebijakan-privasi/' },
+    ],
+  },
 ]
 

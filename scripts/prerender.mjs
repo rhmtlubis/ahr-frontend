@@ -92,6 +92,7 @@ async function main() {
       routePath,
       filePath: path.join(distRoot, routePath.replace(/^\//, ''), 'index.html'),
       title: pageTitle,
+      seoDupH1: variant.layout !== 'lean',
       ...(variant.exactTitle ? { fullTitle: variant.title } : {}),
       description: variant.description || payload.intro,
       image: resolveAbsoluteUrl(siteData.defaultImage),
@@ -99,7 +100,7 @@ async function main() {
       type: 'website',
       bodyContent: buildB2bLandingBodyContent(payload, {
         // H1 sudah dirender halaman (hero lean / React) → judul ringkasan tersembunyi pakai h2 (1 H1 per halaman).
-        headingTag: 'h2',
+        headingTag: variant.layout === 'lean' ? 'h2' : 'h1',
         relatedLinks: variant.relatedLinks || [],
         articleHtml: variant.seoArticle ? `${variant.seoArticle.html}\n${variant.seoArticle.closingHtml || ''}` : '',
       }),
@@ -394,8 +395,8 @@ async function main() {
           'AHR melayani kebutuhan jersey custom sublimasi, apparel printing, dan produksi seragam untuk tim, komunitas, sekolah, dan perusahaan.',
           'Halaman ini memuat ringkasan profil perusahaan untuk membantu pengunjung dan crawler memahami identitas brand AHR.',
         ],
-        { headingTag: 'h2' },
       ),
+      seoDupH1: true,
       jsonLd: [
         buildBreadcrumbSchema([
           { name: 'Home', url: toPublicUrl('/') },
@@ -496,6 +497,7 @@ async function main() {
               privacyPolicy.intro,
               getPrivacyPolicyPlainParagraphs(),
             ),
+            seoDupH1: true,
             jsonLd: [
               buildBreadcrumbSchema([
                 { name: 'Home', url: toPublicUrl('/') },
@@ -793,7 +795,15 @@ function injectMetadata(template, page) {
   }
 
   if (page.bodyContent) {
-    html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${page.bodyContent}`)
+    let body = page.bodyContent
+    if (page.seoDupH1) {
+      // H1 juga dirender React -> section ini dihapus saat mount (1 H1 setelah render).
+      body = body.replace('<section data-prerendered-seo ', '<section data-prerendered-seo data-seo-dup-h1 ')
+    }
+    if (page.routePath !== '/' && !isCssStore) {
+      body += `\n    ${buildSeoFooterNav()}`
+    }
+    html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${body}`)
   }
 
   if (page.beforeRootContent) {
@@ -1015,6 +1025,12 @@ function buildProductBodyContent(product, siteData) {
   ]
     .filter(Boolean)
     .join('\n')
+}
+
+// Ahrefs 3 Nov 2026: tautan footer statis di raw HTML (crawler tanpa JS).
+function buildSeoFooterNav() {
+  const groups = [{ title: 'Navigasi', links: [{ label: 'Beranda', href: '/' }, { label: 'Semua Produk', href: '/all-products/' }] }, ...SEO_FOOTER_GROUPS]
+  return `<nav data-prerendered-seo hidden aria-hidden="true" aria-label="Footer">${groups.map((group) => `<h2>${escapeHtml(group.title)}</h2><ul>${group.links.map((link) => `<li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`).join('')}</nav>`
 }
 
 function buildSimplePageBodyContent(title, intro, paragraphs = [], { headingTag = 'h1', links = [] } = {}) {
