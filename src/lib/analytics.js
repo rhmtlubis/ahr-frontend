@@ -462,13 +462,30 @@ export function sanitizeAnalyticsPath(pathname, search = '') {
   return sanitizedSearch ? `${pathname}?${sanitizedSearch}` : pathname
 }
 
+// GA4 fix 3 Nov 2026 (approve Komisaris): page_view dikirim eksplisit sebagai event (bukan config ulang),
+// dengan page_location/page_title yang benar, hanya sekali per load (route change via Enhanced Measurement). Consent Mode v2 advanced: gtag dimuat untuk semua
+// pengunjung dengan default denied (ping tanpa cookie), update ke granted hanya saat accept.
+let lastTrackedPagePath = null
+
 export function trackPageView(path = sanitizeAnalyticsPath(window.location.pathname, window.location.search)) {
   if (typeof window === 'undefined' || !window.gtag || !measurementId) {
     return
   }
 
-  window.gtag('config', measurementId, {
-    page_path: path,
+  // Hanya page_view awal (landing) dikirim manual. Perpindahan route SPA sudah dihitung oleh GA4
+  // Enhanced Measurement "page changes based on browser history events" (aktif di stream, title sudah benar);
+  // mengirim manual juga = double count (terverifikasi Playwright 3 Nov 2026).
+  const pagePath = path || '/'
+  if (lastTrackedPagePath !== null) {
+    return
+  }
+  lastTrackedPagePath = pagePath
+
+  window.gtag('event', 'page_view', {
+    send_to: measurementId,
+    page_location: `${window.location.origin}${pagePath.startsWith('/') ? '' : '/'}${pagePath}`,
+    page_path: pagePath,
+    page_title: document.title,
   })
 }
 
