@@ -708,6 +708,7 @@ export const seoRelatedLinks = [
   { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
   { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
   { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
+  { label: 'Vendor Jersey Printing Bandung', href: '/vendor-jersey-printing-bandung/' },
   { label: 'Panduan harga jersey printing 2026', href: '/artikel/harga-bikin-jersey-custom-2026/' },
   { label: 'Cara memilih bahan jersey', href: '/artikel/cara-memilih-bahan-jersey-untuk-komunitas-dan-event/' },
   { label: 'Tips desain jersey custom', href: '/artikel/tips-menyusun-desain-jersey-custom-agar-hasil-print-lebih-maksimal/' },
@@ -791,4 +792,18 @@ Object.values(b2bLandingVariants).forEach((variant) => {
 b2bLandingVariants['/konveksi-jersey-printing'].showSportLinks = true
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = [
   ...seoRelatedLinks.filter((link) => link.href !== '/konveksi-jersey-printing/'),
+]
+
+// Vendor Jersey Printing Bandung (permintaan Komisaris 5 Nov 2026): tautan keluar dari /konveksi-jersey-bandung/ + LocalBusiness JSON-LD.
+b2bLandingVariants['/konveksi-jersey-bandung'].relatedLinks = [
+  { label: 'Vendor Jersey Printing Bandung', href: '/vendor-jersey-printing-bandung/' },
+  { label: 'Printing Jersey', href: '/printing-jersey/' },
+  { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
+]
+b2bLandingVariants['/vendor-jersey-printing-bandung'].localBusinessJsonLd = true
+b2bLandingVariants['/vendor-jersey-printing-bandung'].relatedLinks = [
+  { label: 'Konveksi Jersey Bandung', href: '/konveksi-jersey-bandung/' },
+  { label: 'Printing Jersey', href: '/printing-jersey/' },
+  ...seoRelatedLinks.filter((link) => link.href !== '/vendor-jersey-printing-bandung/'),
 ]

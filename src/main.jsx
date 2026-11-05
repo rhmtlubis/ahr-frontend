@@ -144,6 +144,7 @@ createRoot(document.getElementById('root')).render(
                   <Route path="/tempat-bikin-jersey" element={<B2BLandingPage />} />
                   <Route path="/jersey-tim-komunitas" element={<B2BLandingPage />} />
                   <Route path="/konveksi-jersey-bandung" element={<B2BLandingPage />} />
+                  <Route path="/vendor-jersey-printing-bandung" element={<B2BLandingPage />} />
                   <Route path="/jersey-printing-jakarta" element={<B2BLandingPage />} />
                 </>
               )}

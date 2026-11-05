@@ -141,6 +141,7 @@ async function main() {
             availability: 'https://schema.org/InStock',
           },
         },
+        ...(variant.localBusinessJsonLd ? [buildWorkshopLocalBusiness(siteData)] : []),
       ],
     }
   }
@@ -358,6 +359,7 @@ async function main() {
     makeB2bAdsPage('/tempat-bikin-jersey', 'Tempat Bikin Jersey'),
     makeB2bAdsPage('/jersey-tim-komunitas', 'Jersey Tim & Komunitas'),
     makeB2bAdsPage('/konveksi-jersey-bandung', 'Konveksi Jersey Bandung'),
+    makeB2bAdsPage('/vendor-jersey-printing-bandung', 'Vendor Jersey Printing Bandung'),
     makeB2bAdsPage('/jersey-printing-jakarta', 'Jersey Printing Jakarta'),
     makeB2bAdsPage('/jersey-futsal-custom', 'Jersey Futsal Custom'),
     makeB2bAdsPage('/jersey-lari-custom', 'Jersey Lari Custom'),
@@ -1266,6 +1268,16 @@ main().catch((error) => {
   console.error(error)
   process.exitCode = 1
 })
+
+// 5 Nov 2026: LocalBusiness workshop (NAP sama dengan beranda, @id sama → satu entitas) untuk LP lokal Bandung.
+function buildWorkshopLocalBusiness(siteData) {
+  const node = buildHomeEntityGraph(siteData)['@graph'].find((item) => item['@id'] === `${mainSiteUrl}/#workshop`)
+  return {
+    '@context': 'https://schema.org',
+    ...node,
+    areaServed: [{ '@type': 'City', name: 'Bandung' }, { '@type': 'Country', name: 'Indonesia' }],
+  }
+}
 
 // GEO 31 Okt 2026: satu @graph entitas (Organization + WebSite + LocalBusiness workshop) dengan @id stabil.
 function buildHomeEntityGraph(siteData) {

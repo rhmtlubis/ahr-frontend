@@ -13,6 +13,7 @@ export const SEO_FOOTER_GROUPS = [
       { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
       { label: 'Vendor Jersey B2B', href: '/vendor-jersey-b2b/' },
       { label: 'Konveksi Jersey Bandung', href: '/konveksi-jersey-bandung/' },
+      { label: 'Vendor Jersey Printing Bandung', href: '/vendor-jersey-printing-bandung/' },
       { label: 'Jersey Printing Jakarta', href: '/jersey-printing-jakarta/' },
       { label: 'Kontak Kerja Sama', href: '/kontak-kerja-sama/' },
     ],

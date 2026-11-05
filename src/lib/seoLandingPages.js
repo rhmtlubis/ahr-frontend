@@ -363,5 +363,122 @@ export const seoLandingPages = {
         }
       ]
     }
+  },
+  "/vendor-jersey-printing-bandung": {
+    "slug": "vendor-jersey-printing-bandung",
+    "short": "vendor-bdg",
+    "breadcrumb": "Vendor Jersey Printing Bandung",
+    "title": "Vendor Jersey Printing Bandung | AHR Corporation",
+    "description": "Vendor jersey printing Bandung dengan workshop sendiri di Katapang, Kab. Bandung. Full print sublimasi dry-fit, minimal order 5 pcs, kirim seluruh Indonesia. WA 0877-1186-8290.",
+    "h1": "Vendor Jersey Printing Bandung",
+    "waHref": "https://wa.me/6287711868290?text=%5BSEO-vendor-bdg%5D%20Halo%20AHR%2C%20saya%20cari%20vendor%20jersey%20printing%20di%20Bandung.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=vendor-jersey-printing-bandung",
+    "waLabel": "Chat WhatsApp Vendor Jersey Bandung",
+    "faqTitle": "FAQ Vendor Jersey Printing Bandung",
+    "faqs": [
+      {
+        "question": "Di mana lokasi workshop vendor jersey printing AHR di Bandung?",
+        "answer": "Workshop AHR ada di Bumi Ciborerang Indah Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921. Untuk datang langsung, buat janji temu dulu via WhatsApp 0877-1186-8290."
+      },
+      {
+        "question": "Berapa minimal order jersey printing di AHR?",
+        "answer": "Minimal order 5 pcs per desain, cocok untuk tim kecil, komunitas, hingga order corporate."
+      },
+      {
+        "question": "Teknik printing apa yang dipakai?",
+        "answer": "Full print sublimasi di bahan dry-fit, sehingga warna menyatu ke serat kain dan desain bisa memenuhi seluruh permukaan jersey."
+      },
+      {
+        "question": "Jersey apa saja yang bisa dibuat?",
+        "answer": "Jersey futsal, sepak bola, lari, basket, esports, jersey komunitas, dan seragam corporate."
+      },
+      {
+        "question": "Berapa lama produksinya?",
+        "answer": "Estimasi 2–3 hari kerja setelah desain final disetujui dan DP diterima."
+      },
+      {
+        "question": "Bagaimana alur order-nya?",
+        "answer": "Konsultasi via WhatsApp, desain/mockup dibantu tim kami, konfirmasi dan DP, produksi di workshop Katapang, lalu jersey dikirim."
+      },
+      {
+        "question": "Pembayaran ke rekening mana?",
+        "answer": "Pembayaran hanya ke rekening resmi BCA 4373358293 a.n. AHR PRINTING CV. Jangan transfer ke rekening lain atas nama pribadi."
+      },
+      {
+        "question": "Apakah bisa kirim ke luar Bandung?",
+        "answer": "Bisa. Jersey dikirim ke seluruh Indonesia via ekspedisi. Untuk area Bandung, bisa ambil di workshop Katapang dengan janji temu."
+      }
+    ],
+    "articleHtml": "<p>Mencari <strong>vendor jersey printing Bandung</strong> yang punya workshop sendiri? AHR Corporation (CV AHR Printing) memproduksi jersey custom full print sublimasi di workshop sendiri di Katapang, Kabupaten Bandung. Desain, printing, jahit, dan quality control dikerjakan satu atap, dengan minimal order 5 pcs dan pengiriman ke seluruh Indonesia.</p>\n<p><a class=\"lv2-btn lv2-btn--primary\" data-wa=\"article\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://wa.me/6287711868290?text=%5BSEO-vendor-bdg%5D%20Halo%20AHR%2C%20saya%20cari%20vendor%20jersey%20printing%20di%20Bandung.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=vendor-jersey-printing-bandung\">Chat WhatsApp Vendor Jersey Bandung</a></p>\n<h2>Tentang AHR Corporation</h2>\n<p>AHR Corporation adalah produsen jersey custom dan apparel olahraga dengan workshop sendiri di Kabupaten Bandung. Kami melayani tim, komunitas, sekolah, event, perusahaan, hingga reseller/vendor yang butuh jersey printing dengan desain sesuai identitas masing-masing.</p>\n<h2>Alamat Workshop & Kontak</h2>\n<ul>\n<li><strong>Alamat:</strong> Bumi Ciborerang Indah Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921 (<a href=\"https://maps.app.goo.gl/1Sy2xoM3Fiutdn25A\" target=\"_blank\" rel=\"noopener noreferrer\">Google Maps</a>).</li>\n<li><strong>WhatsApp CS:</strong> <a href=\"https://wa.me/6287711868290?text=%5BSEO-vendor-bdg%5D%20Halo%20AHR%2C%20saya%20cari%20vendor%20jersey%20printing%20di%20Bandung.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=vendor-jersey-printing-bandung\" target=\"_blank\" rel=\"noopener noreferrer\">0877-1186-8290</a> (+62 877-1186-8290), 08.00–20.00 WIB.</li>\n<li><strong>Kunjungan workshop:</strong> dengan janji temu via WhatsApp.</li>\n</ul>\n<h2>Full Print Sublimasi Bahan Dry-Fit</h2>\n<p>Semua jersey dibuat dengan teknik <strong>full print sublimasi</strong> di bahan dry-fit. Warna menyatu ke serat kain sehingga desain tetap tajam, ringan, dan nyaman dipakai bergerak. Gradasi, motif, logo, sponsor, nama, dan nomor punggung bisa dicetak di seluruh permukaan jersey.</p>\n<h2>Minimal Order 5 Pcs</h2>\n<p>Minimal order hanya <strong>5 pcs</strong> per desain, jadi tim kecil dan komunitas bisa order tanpa harus menunggu jumlah besar. Estimasi produksi 2–3 hari kerja setelah desain final disetujui dan DP diterima.</p>\n<h2>Layanan Jersey Printing</h2>\n<ul>\n<li><a href=\"/jersey-futsal-custom/\">Jersey futsal custom</a></li>\n<li>Jersey sepak bola (<a href=\"/kategori/sepak-bola/\">lihat katalog</a>)</li>\n<li><a href=\"/jersey-lari-custom/\">Jersey lari custom</a> untuk running club dan event</li>\n<li><a href=\"/jersey-basket-custom-printing/\">Jersey basket custom printing</a></li>\n<li>Jersey esports</li>\n<li><a href=\"/jersey-tim-komunitas/\">Jersey tim &amp; komunitas</a></li>\n<li>Seragam corporate (<a href=\"/vendor-jersey-b2b/\">vendor jersey B2B</a>)</li>\n</ul>\n<p>Lihat juga <a href=\"/konveksi-jersey-bandung/\">konveksi jersey Bandung</a>, <a href=\"/printing-jersey/\">printing jersey</a>, dan <a href=\"/konveksi-jersey-printing/\">konveksi jersey printing</a>.</p>\n<h2>Alur Order</h2>\n<ol>\n<li><strong>Konsultasi WhatsApp.</strong> Chat 0877-1186-8290, sampaikan jenis jersey, jumlah, ukuran, dan deadline.</li>\n<li><strong>Desain.</strong> Kirim logo/referensi; tim kami bantu menyiapkan mockup sampai disetujui.</li>\n<li><strong>DP.</strong> Setelah mockup final disetujui, lakukan konfirmasi order dan pembayaran DP.</li>\n<li><strong>Produksi.</strong> Printing sublimasi, jahit, dan QC di workshop Katapang.</li>\n<li><strong>Kirim.</strong> Jersey dikirim via ekspedisi ke seluruh Indonesia, atau diambil di workshop dengan janji temu.</li>\n</ol>\n<h2>Pembayaran Resmi</h2>\n<p>Pembayaran <strong>hanya</strong> ke rekening resmi <strong>BCA 4373358293 a.n. AHR PRINTING CV</strong>. Kami tidak pernah meminta transfer ke rekening lain atau atas nama pribadi. Jika ragu, konfirmasi dulu ke WhatsApp CS 0877-1186-8290.</p>",
+    "closingHtml": "<h2>Siap Order Jersey Printing di Bandung?</h2>\n<p>Kirim jenis jersey, jumlah, dan referensi desain sekarang. Tim kami bantu dari desain sampai jersey siap dikirim.</p>\n<p><a class=\"lv2-btn lv2-btn--primary\" data-wa=\"article\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://wa.me/6287711868290?text=%5BSEO-vendor-bdg%5D%20Halo%20AHR%2C%20saya%20cari%20vendor%20jersey%20printing%20di%20Bandung.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=vendor-jersey-printing-bandung\">Mulai Order via WhatsApp</a></p>",
+    "faqJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Di mana lokasi workshop vendor jersey printing AHR di Bandung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Workshop AHR ada di Bumi Ciborerang Indah Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921. Untuk datang langsung, buat janji temu dulu via WhatsApp 0877-1186-8290."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa minimal order jersey printing di AHR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minimal order 5 pcs per desain, cocok untuk tim kecil, komunitas, hingga order corporate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Teknik printing apa yang dipakai?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Full print sublimasi di bahan dry-fit, sehingga warna menyatu ke serat kain dan desain bisa memenuhi seluruh permukaan jersey."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jersey apa saja yang bisa dibuat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jersey futsal, sepak bola, lari, basket, esports, jersey komunitas, dan seragam corporate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa lama produksinya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Estimasi 2–3 hari kerja setelah desain final disetujui dan DP diterima."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana alur order-nya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Konsultasi via WhatsApp, desain/mockup dibantu tim kami, konfirmasi dan DP, produksi di workshop Katapang, lalu jersey dikirim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pembayaran ke rekening mana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pembayaran hanya ke rekening resmi BCA 4373358293 a.n. AHR PRINTING CV. Jangan transfer ke rekening lain atas nama pribadi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah bisa kirim ke luar Bandung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. Jersey dikirim ke seluruh Indonesia via ekspedisi. Untuk area Bandung, bisa ambil di workshop Katapang dengan janji temu."
+          }
+        }
+      ]
+    }
   }
 }

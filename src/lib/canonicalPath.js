@@ -17,6 +17,7 @@ const CANONICAL_SLASH_SEGMENTS = new Set([
   'jersey-tim-komunitas',
   'vendor-jersey-b2b',
   'konveksi-jersey-bandung',
+  'vendor-jersey-printing-bandung',
   'jersey-printing-jakarta',
   'kontak-kerja-sama',
   'konveksi-jersey-printing',
