@@ -708,6 +708,9 @@ export const seoRelatedLinks = [
   { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
   { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
   { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
+  { label: 'Panduan harga jersey printing 2026', href: '/artikel/harga-bikin-jersey-custom-2026/' },
+  { label: 'Cara memilih bahan jersey', href: '/artikel/cara-memilih-bahan-jersey-untuk-komunitas-dan-event/' },
+  { label: 'Tips desain jersey custom', href: '/artikel/tips-menyusun-desain-jersey-custom-agar-hasil-print-lebih-maksimal/' },
 ]
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = seoRelatedLinks
 // Internal link per olahraga + panduan harga (approve Komisaris 30 Okt 2026). Dipakai beranda & /konveksi-jersey-printing/.
@@ -788,5 +791,4 @@ Object.values(b2bLandingVariants).forEach((variant) => {
 b2bLandingVariants['/konveksi-jersey-printing'].showSportLinks = true
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = [
   ...seoRelatedLinks.filter((link) => link.href !== '/konveksi-jersey-printing/'),
-  priceGuideLink,
 ]

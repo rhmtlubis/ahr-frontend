@@ -225,6 +225,26 @@ function ArticleDetailPage() {
           <aside className="article-sidebar">
             <div className="article-sidebar-card">
               <div className="article-detail-related-header">
+                <h2>{language === 'en' ? 'Jersey services' : 'Layanan jersey'}</h2>
+                <p>{language === 'en' ? 'Open a related landing page.' : 'Buka halaman layanan terkait.'}</p>
+              </div>
+              <div className="article-sidebar-list">
+                {[
+                  { href: '/konveksi-jersey-printing/', label: 'Konveksi Jersey Printing' },
+                  { href: '/jersey-futsal-custom/', label: 'Jersey Futsal Custom' },
+                  { href: '/jersey-lari-custom/', label: 'Jersey Lari Custom' },
+                  { href: '/jersey-basket-custom-printing/', label: 'Jersey Basket Custom Printing' },
+                ].map((item) => (
+                  <Link className="article-sidebar-item" to={item.href} key={item.href}>
+                    <div>
+                      <strong>{item.label}</strong>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="article-sidebar-card">
+              <div className="article-detail-related-header">
                 <h2>Related news</h2>
                 <p>{language === 'en' ? 'More articles you can open next.' : 'Artikel lain yang bisa dibuka berikutnya.'}</p>
               </div>

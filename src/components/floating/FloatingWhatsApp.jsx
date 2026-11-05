@@ -6,7 +6,7 @@ import { isCssStore } from '../../lib/storeConfig'
 import './FloatingWhatsApp.css'
 import { toCanonicalPath } from '../../lib/canonicalPath.js'
 
-// Tombol WA mengambang di semua halaman publik (approve Komisaris 30 Okt 2026).
+// Tombol WA mengambang di semua halaman publik (approve 30 Okt 2026; template+GA4 params 5 Nov 2026).
 const WHATSAPP_NUMBER = '6287711868290'
 const CTA_CONTEXT = 'floating-wa'
 const HIDDEN_PREFIXES = ['/admin', '/cart', '/akun', '/payment']
@@ -15,7 +15,14 @@ const BOTTOM_BARS = '.cookie-consent-overlay, .lv2-sticky:not(.is-hidden), .b2b-
 
 function buildFloatingWhatsAppUrl() {
   const utm = getAttributionParams()
-  const message = 'Halo AHR, saya ingin konsultasi jersey custom.'
+  const message = [
+    'Halo AHR, saya ingin konsultasi/order jersey custom.',
+    '',
+    'Jenis jersey: (futsal / lari / basket / lainnya)',
+    'Jumlah pcs:',
+    'Deadline:',
+    'Kota:',
+  ].join('\n')
   const body = [
     message,
     `Sumber: ${utm.utm_source || 'direct'} / ${utm.utm_medium || 'none'}`,
@@ -77,9 +84,10 @@ export default function FloatingWhatsApp() {
       aria-label="Chat WhatsApp AHR"
       onClick={() => {
         trackEvent('wa_click', {
-          location: CTA_CONTEXT,
-          button_location: CTA_CONTEXT,
+          page_location: typeof window !== 'undefined' ? window.location.href : '',
+          button_position: 'sticky_bottom_right',
           page_path: pathname,
+          location: CTA_CONTEXT,
         })
       }}
     >

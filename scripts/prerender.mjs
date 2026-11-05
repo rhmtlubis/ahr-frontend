@@ -988,6 +988,12 @@ function buildArticlesListingBodyContent(articleList) {
 }
 
 function buildArticleBodyContent(article) {
+  const jerseyLinks = [
+    { href: '/konveksi-jersey-printing/', label: 'Konveksi Jersey Printing' },
+    { href: '/jersey-futsal-custom/', label: 'Jersey Futsal Custom' },
+    { href: '/jersey-lari-custom/', label: 'Jersey Lari Custom' },
+    { href: '/jersey-basket-custom-printing/', label: 'Jersey Basket Custom Printing' },
+  ]
   return [
     '<article data-prerendered-seo hidden aria-hidden="true">',
     `  <h1>${escapeHtml(article.title)}</h1>`,
@@ -999,7 +1005,11 @@ function buildArticleBodyContent(article) {
       ...section.paragraphs.slice(0, 1).map((paragraph) => `    <li>${escapeHtml(paragraph)}</li>`),
     ]),
     '  </ul>',
-    '  <p><a href="/artikel">Kembali ke daftar artikel</a></p>',
+    '  <h2>Layanan Jersey Terkait</h2>',
+    '  <ul>',
+    ...jerseyLinks.map((link) => `    <li><a href="${escapeAttribute(link.href)}">${escapeHtml(link.label)}</a></li>`),
+    '  </ul>',
+    '  <p><a href="/artikel/">Kembali ke daftar artikel</a></p>',
     '</article>',
   ].join('\n')
 }
