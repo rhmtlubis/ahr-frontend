@@ -56,16 +56,45 @@ export default function FloatingWhatsApp() {
       return undefined
     }
     const root = document.documentElement
-    const update = () => root.style.setProperty('--ahr-float-bar', `${measureBottomOffset()}px`)
+    let lastOffset = -1
+    const update = () => {
+      const offset = measureBottomOffset()
+      if (offset === lastOffset) {
+        return
+      }
+      lastOffset = offset
+      root.style.setProperty('--ahr-float-bar', `${offset}px`)
+    }
     update()
-    const timer = window.setInterval(update, 400)
+    const observed = new Set()
+    const observer =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => update())
+        : null
+    const watchBars = () => {
+      document.querySelectorAll(BOTTOM_BARS).forEach((el) => {
+        if (observed.has(el)) {
+          return
+        }
+        observed.add(el)
+        observer?.observe(el)
+      })
+    }
+    watchBars()
+    const mutation =
+      typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => {
+            watchBars()
+            update()
+          })
+        : null
+    mutation?.observe(document.body, { childList: true, subtree: true })
     window.addEventListener('resize', update)
-    window.addEventListener('scroll', update, { passive: true })
     root.classList.add('has-wa-float')
     return () => {
-      window.clearInterval(timer)
+      observer?.disconnect()
+      mutation?.disconnect()
       window.removeEventListener('resize', update)
-      window.removeEventListener('scroll', update)
       root.classList.remove('has-wa-float')
       root.style.removeProperty('--ahr-float-bar')
     }

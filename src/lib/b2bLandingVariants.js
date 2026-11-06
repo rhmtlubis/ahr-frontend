@@ -8,6 +8,7 @@ import {
   b2bServicesByPath,
 } from './b2bLandingTrustContent.js'
 import { seoLandingPages } from './seoLandingPages.js'
+export { sportLinkCards, priceGuideLink } from './homeSportLinks.js'
 
 const sharedKeywords = 'ahr corporation, jersey custom, konveksi jersey, printing jersey, vendor jersey, jersey tim, jersey komunitas, b2b apparel'
 
@@ -762,13 +763,7 @@ export const seoRelatedLinks = [
   { label: 'Tips desain jersey custom', href: '/artikel/tips-menyusun-desain-jersey-custom-agar-hasil-print-lebih-maksimal/' },
 ]
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = seoRelatedLinks
-// Internal link per olahraga + panduan harga (approve Komisaris 30 Okt 2026). Dipakai beranda & /konveksi-jersey-printing/.
-export const sportLinkCards = [
-  { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
-  { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
-  { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
-]
-export const priceGuideLink = { label: 'Panduan harga jersey printing 2026', href: '/artikel/harga-bikin-jersey-custom-2026/' }
+// Tautan olahraga ada di homeSportLinks.js supaya beranda tidak ikut mengunduh modul ini.
 Object.entries(seoLandingPages).forEach(([path, page]) => {
   const base = structuredClone(b2bLandingVariants['/konveksi-jersey-printing'])
   const words = page.h1.split(' ')

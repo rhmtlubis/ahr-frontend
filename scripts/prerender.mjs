@@ -342,6 +342,22 @@ async function main() {
           imageAlt: 'AHR custom jersey and sublimation apparel',
           type: 'website',
           bodyContent: buildHomepageBodyContent(siteData),
+          // Poster hero ada di HTML pertama supaya LCP tidak menunggu bundle JS. Video tetap diputar React setelahnya.
+          earlyHeadContent: [
+            '<link rel="preload" as="image" href="/hero-poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />',
+            '<link rel="preload" as="image" href="/hero-poster-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />',
+          ].join('\n    '),
+          headContent: [
+            '<style id="boot-hero-css">#boot-hero{position:fixed;z-index:0;left:0;right:0;top:96px;height:calc(100svh - 180px);overflow:hidden;pointer-events:none;background:#022554}#boot-hero img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}@media(min-width:768px){#boot-hero{top:118px;height:min(760px,62vw)}}#boot-hero.is-placed{position:absolute;inset:0;top:0;height:100%;width:100%}</style>',
+          ].join('\n    '),
+          beforeRootContent: [
+            '<div id="boot-hero">',
+            '  <picture>',
+            '    <source media="(max-width: 767px)" srcset="/hero-poster-mobile.webp" />',
+            '    <img src="/hero-poster-desktop.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async" />',
+            '  </picture>',
+            '</div>',
+          ].join('\n    '),
           jsonLd: [
             buildHomeEntityGraph(siteData),
             buildFaqSchema(siteData.faqItems),
@@ -795,6 +811,10 @@ function injectMetadata(template, page) {
       '</head>',
       `\n    <meta http-equiv="refresh" content="0;url=${redirectUrl}" />\n    <script>window.location.replace(${JSON.stringify(redirectUrl)})</script>\n  </head>`,
     )
+  }
+
+  if (page.earlyHeadContent) {
+    html = html.replace('<head>', `<head>\n    ${page.earlyHeadContent}`)
   }
 
   if (page.headContent) {

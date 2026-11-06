@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from './components/routing/CanonicalLink.jsx'
-import { sportLinkCards, priceGuideLink } from './lib/b2bLandingVariants.js'
+import { sportLinkCards, priceGuideLink } from './lib/homeSportLinks.js'
 import {
   ArrowRight,
   ChevronDown,
@@ -243,6 +243,51 @@ function getEmptyLandingPageContent() {
   }
 }
 
+function pickWebpAlternate(product) {
+  const gallery = Array.isArray(product?.gallery) ? product.gallery : []
+  return gallery.find((url) => url && url !== product.image && /\.webp(?:$|\?)/i.test(url)) || ''
+}
+
+function ProductMedia({ product }) {
+  const alternate = pickWebpAlternate(product)
+  const [showAlternate, setShowAlternate] = useState(false)
+
+  return (
+    <div
+      className="product-media"
+      onPointerEnter={() => {
+        if (alternate) setShowAlternate(true)
+      }}
+      onFocus={() => {
+        if (alternate) setShowAlternate(true)
+      }}
+    >
+      {product.isFeatured ? <ProductFeaturedBadge /> : null}
+      <img
+        className="product-image product-image-primary"
+        src={product.image}
+        alt={product.name}
+        width="800"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+        style={{ objectPosition: product.imagePosition || 'center center' }}
+      />
+      {showAlternate && alternate ? (
+        <img
+          className="product-image product-image-hover"
+          src={alternate}
+          alt=""
+          width="800"
+          height="1000"
+          decoding="async"
+          style={{ objectPosition: product.imagePosition || 'center center' }}
+        />
+      ) : null}
+    </div>
+  )
+}
+
 function App() {
   const { language, t } = useLanguage()
   useDocumentTitle(
@@ -375,6 +420,30 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const boot = document.getElementById('boot-hero')
+    const hero = document.getElementById('hero')
+    if (!boot || !hero) {
+      return undefined
+    }
+    const image = boot.querySelector('img')
+    const source = boot.querySelector('source')
+    if (image) {
+      if (heroAltText) image.alt = heroAltText
+      if (heroPosterDesktopUrl && image.getAttribute('src') !== heroPosterDesktopUrl) {
+        image.src = heroPosterDesktopUrl
+      }
+    }
+    if (source && heroPosterMobileUrl) {
+      source.srcset = heroPosterMobileUrl
+    }
+    if (boot.parentElement !== hero) {
+      hero.prepend(boot)
+      boot.classList.add('is-placed')
+    }
+    return undefined
+  }, [heroAltText, heroPosterDesktopUrl, heroPosterMobileUrl])
+
+  useEffect(() => {
     if (typeof window === 'undefined') {
       return undefined
     }
@@ -386,24 +455,26 @@ function App() {
         return
       }
 
+      const nextSrc = useMobileHeroVideo ? heroMobileVideoUrl : heroDesktopVideoUrl
       video.muted = true
       video.playsInline = true
-      video.preload = 'auto'
+      // src dipasang saat pemutaran, bukan saat render pertama, supaya video 2 MB tidak menyaingi poster LCP.
+      if (nextSrc && video.getAttribute('src') !== nextSrc) {
+        video.preload = 'auto'
+        video.src = nextSrc
+      }
       if (video.readyState === 0) {
         video.load()
       }
       video.play()?.catch(() => {})
     }
 
-    // PSI: mulai video hanya setelah halaman load + idle, supaya poster jadi LCP.
+    // Poster adalah LCP. Video tetap otomatis, tetapi unduhannya dimulai setelah halaman tenang
+    // supaya file ~2 MB tidak menyaingi poster. Ketuk/scroll tetap memutar lebih awal.
     let idleId
     let startTimeoutId
     const scheduleStart = () => {
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(tryPlay, { timeout: 2500 })
-      } else {
-        startTimeoutId = window.setTimeout(tryPlay, 1200)
-      }
+      startTimeoutId = window.setTimeout(tryPlay, 8000)
     }
     if (document.readyState === 'complete') {
       scheduleStart()
@@ -439,7 +510,7 @@ function App() {
         window.cancelIdleCallback(idleId)
       }
     }
-  }, [heroDesktopVideoUrl, heroMobileVideoUrl, shouldPlayHeroVideo])
+  }, [heroDesktopVideoUrl, heroMobileVideoUrl, shouldPlayHeroVideo, useMobileHeroVideo])
 
   useEffect(() => {
     const start = Date.now()
@@ -840,7 +911,7 @@ function App() {
           >
             {landingPageContent.hero.title || 'AHR Corporation - Jersey Custom Sublimasi dan Apparel Printing'}
           </h2>
-          {(
+          {typeof document !== 'undefined' && document.getElementById('boot-hero') ? null : (
             <picture className={shouldPlayHeroVideo ? 'hero-poster hero-poster-hidden' : 'hero-poster'}>
               <source media="(max-width: 767px)" srcSet={heroPosterMobileUrl} />
               <img
@@ -864,13 +935,11 @@ function App() {
             playsInline
             webkit-playsinline="true"
             preload="none"
-            poster={useMobileHeroVideo ? heroPosterMobileUrl : heroPosterDesktopUrl}
             aria-hidden="true"
             onPlaying={() => setShouldPlayHeroVideo(true)}
             onPlay={() => setShowHeroVideoHint(false)}
             onCanPlay={() => heroVideoRef.current?.play()?.catch(() => {})}
             onLoadedData={() => heroVideoRef.current?.play()?.catch(() => {})}
-            src={useMobileHeroVideo ? heroMobileVideoUrl : heroDesktopVideoUrl}
           >
           </video>
           {!shouldPlayHeroVideo && showHeroVideoHint ? (
@@ -1006,31 +1075,7 @@ function App() {
                       onClick={() => handleProductNavigate(product)}
                       aria-label={`${t('common.detail')} ${product.name}`}
                     >
-                      <div className="product-media">
-                        {product.isFeatured ? <ProductFeaturedBadge /> : null}
-                        <img
-                          className="product-image product-image-primary"
-                          src={product.image}
-                          alt={product.name}
-                          width="800"
-                          height="1000"
-                          loading="lazy"
-                          decoding="async"
-                          style={{ objectPosition: product.imagePosition || 'center center' }}
-                        />
-                        {product.gallery?.[1] ? (
-                          <img
-                            className="product-image product-image-hover"
-                            src={product.gallery[1]}
-                            alt={`${product.name} alternate`}
-                            width="800"
-                            height="1000"
-                            loading="lazy"
-                            decoding="async"
-                            style={{ objectPosition: product.imagePosition || 'center center' }}
-                          />
-                        ) : null}
-                      </div>
+                      <ProductMedia product={product} />
                       <div className="product-body">
                         <ProductPrice product={product} />
                         <h3 className="product-card-name">{product.name}</h3>
@@ -1080,31 +1125,7 @@ function App() {
                       onClick={() => handleProductNavigate(product)}
                       aria-label={`${t('common.detail')} ${product.name}`}
                     >
-                      <div className="product-media">
-                        {product.isFeatured ? <ProductFeaturedBadge /> : null}
-                        <img
-                          className="product-image product-image-primary"
-                          src={product.image}
-                          alt={product.name}
-                          width="800"
-                          height="1000"
-                          loading="lazy"
-                          decoding="async"
-                          style={{ objectPosition: product.imagePosition || 'center center' }}
-                        />
-                        {product.gallery?.[1] ? (
-                          <img
-                            className="product-image product-image-hover"
-                            src={product.gallery[1]}
-                            alt={`${product.name} alternate`}
-                            width="800"
-                            height="1000"
-                            loading="lazy"
-                            decoding="async"
-                            style={{ objectPosition: product.imagePosition || 'center center' }}
-                          />
-                        ) : null}
-                      </div>
+                      <ProductMedia product={product} />
                       <div className="product-body">
                         <ProductPrice product={product} />
                         <h3 className="product-card-name">{product.name}</h3>

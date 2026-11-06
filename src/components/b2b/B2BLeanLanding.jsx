@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LEAN_DRAFT_MARKER, buildLeanTopHtml, leanIcon } from '../../lib/b2bLeanLanding.js'
 import './B2BLeanLanding.css'
 import CookieSettingsLink from '../layout/CookieSettingsLink.jsx'
-import { sportLinkCards, priceGuideLink } from '../../lib/b2bLandingVariants.js'
+import { sportLinkCards, priceGuideLink } from '../../lib/homeSportLinks.js'
 import { toCanonicalPath } from '../../lib/canonicalPath.js'
 
 const BENEFIT_ICONS = {
