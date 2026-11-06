@@ -238,68 +238,68 @@ export const seoLandingPages = {
   "/jersey-basket-custom-printing": {
     "slug": "jersey-basket-custom-printing",
     "short": "basket",
-    "breadcrumb": "Jersey Basket Custom Printing",
-    "title": "Jersey Basket Custom Printing Full Print | MOQ 5 Pcs | AHR",
-    "description": "Jersey basket custom printing sublimasi untuk tim, sekolah & liga. MOQ 5 pcs, produksi 2?3 hari kerja, kirim seluruh Indonesia. Chat WhatsApp AHR.",
-    "h1": "Jersey Basket Custom Printing untuk Tim, Sekolah, dan Liga",
+    "breadcrumb": "Jersey Basket Custom",
+    "title": "Jersey Basket Custom untuk Tim Basket | Min. 5 Pcs | AHR",
+    "description": "Jersey basket custom untuk tim basket. Full print sublimasi dry-fit, minimal 5 pcs, workshop sendiri di Katapang, Kabupaten Bandung. WhatsApp 0877-1186-8290.",
+    "h1": "Jersey Basket Custom untuk Tim Basket",
     "waHref": "https://wa.me/6287711868290?text=%5BSEO-basket%5D%20Halo%20AHR%2C%20saya%20mau%20order%20jersey%20basket%20custom%20printing.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=jersey-basket-custom-printing",
     "waLabel": "Chat WhatsApp untuk Order Jersey Basket",
-    "faqTitle": "FAQ Jersey Basket Custom Printing",
+    "faqTitle": "FAQ Jersey Basket Custom untuk Tim Basket",
     "faqs": [
       {
-        "question": "Berapa minimal order jersey basket custom printing?",
-        "answer": "Minimal order 5 pcs, cukup untuk satu starting five tim basket."
+        "question": "Berapa minimal order jersey basket custom untuk tim basket?",
+        "answer": "Minimal 5 pcs, cukup untuk satu starting five tim basket."
       },
       {
-        "question": "Berapa lama proses produksinya?",
+        "question": "Berapa lama proses produksi jersey basket custom?",
         "answer": "Estimasi produksi 2–3 hari kerja setelah desain final disetujui dan DP diterima."
       },
       {
-        "question": "Apakah bisa sekalian dibuatkan celana basket?",
+        "question": "Apakah tim basket bisa sekalian memesan celana?",
         "answer": "Bisa didiskusikan. Sampaikan kebutuhan set jersey dan celana saat chat WhatsApp agar tim kami bisa menyesuaikan desainnya."
       },
       {
-        "question": "Apakah sekolah bisa meminta invoice atau purchase order?",
+        "question": "Apakah sekolah atau klub bisa meminta invoice?",
         "answer": "Bisa. Kami melayani kebutuhan invoice dan purchase order untuk sekolah maupun perusahaan."
       },
       {
-        "question": "Apakah desain jersey basket bisa dibantu?",
-        "answer": "Bisa. Kirim logo dan referensi warna, desain dibantu tim kami hingga mockup siap disetujui."
+        "question": "Apakah desain jersey basket custom bisa dibantu?",
+        "answer": "Bisa. Kirim logo dan referensi warna tim basket, desain dibantu tim kami hingga mockup siap disetujui."
       },
       {
-        "question": "Apakah desain jersey basket bisa direvisi?",
+        "question": "Apakah mockup jersey basket custom bisa direvisi?",
         "answer": "Bisa. Mockup desain bisa direvisi hingga 2x gratis sebelum desain final disetujui."
       },
       {
-        "question": "Apakah ada garansi cetak ulang dan sample fisik?",
-        "answer": "Ada garansi cetak ulang, dan sample fisik tersedia secara opsional. Detail syarat garansi cetak ulang bisa ditanyakan ke CS kami."
+        "question": "Apakah ada sample fisik dan garansi cetak ulang?",
+        "answer": "Sample fisik tersedia secara opsional, dan ada garansi cetak ulang. Detail syaratnya bisa ditanyakan ke CS kami."
       },
       {
-        "question": "Apakah bisa kirim ke luar Jawa?",
-        "answer": "Bisa. Kami kirim ke seluruh Indonesia melalui ekspedisi."
+        "question": "Apakah jersey tim basket bisa dikirim ke luar Bandung?",
+        "answer": "Bisa. Kami kirim ke seluruh Indonesia melalui ekspedisi dari workshop di Katapang, Kabupaten Bandung."
       },
       {
-        "question": "Bagaimana cara mulai order?",
-        "answer": "Chat WhatsApp 0877-1186-8290 pukul 08.00–20.00 WIB, lalu kirim logo, jumlah, dan ukuran pemain."
+        "question": "Bagaimana tim basket mulai order?",
+        "answer": "Chat WhatsApp 0877-1186-8290 pukul 08.00–20.00 WIB, lalu kirim logo, jumlah (minimal 5 pcs), serta nama, nomor, dan ukuran pemain."
       }
     ],
-    "articleHtml": "<p>Butuh <strong>jersey basket custom printing</strong> yang tampil gagah di lapangan dan nyaman dipakai sepanjang empat kuarter? AHR Printing membuat jersey basket full print sublimasi untuk tim basket, ekstrakurikuler sekolah, klub kampus, komunitas, hingga penyelenggara liga. Minimal order hanya 5 pcs, cukup untuk satu starting five, dengan estimasi produksi 2–3 hari kerja setelah desain final disetujui dan DP diterima.</p>\n<p>Basket menuntut gerakan eksplosif: lompat, pivot, dan sprint pendek. Jersey yang tepat harus memberi ruang gerak di bahu dan lengan, tetap ringan, serta menampilkan nomor punggung yang jelas terbaca dari tribun. Berikut panduan lengkap untuk membuat jersey basket tim Anda bersama AHR.</p>\n<p><a class=\"lv2-btn lv2-btn--primary\" data-wa=\"article\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://wa.me/6287711868290?text=%5BSEO-basket%5D%20Halo%20AHR%2C%20saya%20mau%20order%20jersey%20basket%20custom%20printing.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=jersey-basket-custom-printing\">Chat WhatsApp untuk Order Jersey Basket</a></p>\n\n<h2>Siapa yang Cocok Order Jersey Basket Custom?</h2>\n<h3>Tim Sekolah dan Ekstrakurikuler</h3>\n<p>Tim basket SMP, SMA, dan SMK membutuhkan jersey untuk latihan, pertandingan antar sekolah, hingga kompetisi pelajar. Warna dan logo sekolah bisa ditampilkan dengan bangga. Untuk administrasi, kami bisa membantu invoice dan purchase order.</p>\n<h3>Klub, Komunitas, dan Tim Kampus</h3>\n<p>Klub basket dan komunitas pickup game bisa membuat jersey yang mencerminkan karakter tim, lengkap dengan nama dan nomor punggung tiap pemain.</p>\n<h3>Penyelenggara Liga dan Turnamen</h3>\n<p>Panitia liga atau turnamen antar kantor bisa memesan jersey untuk beberapa tim sekaligus dengan desain seragam namun warna berbeda per tim.</p>\n<h2>Bahan dan Teknik Printing Jersey Basket</h2>\n<p>Jersey basket AHR dibuat dengan <strong>full print sublimasi</strong>, sehingga warna menyatu ke serat kain dry-fit. Desain, gradasi, hingga detail kecil tetap tajam tanpa lapisan tinta yang terasa kaku di kulit. Semua tahap, mulai dari desain, printing, jahit, sampai quality control, dikerjakan satu atap di workshop kami di Kabupaten Bandung. Penjelasan lengkap layanan produksi kami tersedia di halaman <a href=\"/konveksi-jersey-printing/\">jasa konveksi jersey printing AHR</a>.</p>\n<h2>Keunggulan Jersey Basket Custom Printing di AHR</h2>\n<ul>\n<li><strong>Minimal order 5 pcs.</strong> Satu starting five sudah bisa langsung order.</li>\n<li><strong>Proses 2–3 hari kerja.</strong> Estimasi produksi setelah desain final disetujui dan DP diterima.</li>\n<li><strong>Desain dibantu tim kami.</strong> Kirim logo dan ide warna, tim kami bantu membuat mockup siap produksi.</li>\n<li><strong>Kirim ke seluruh Indonesia.</strong> Tim dan sekolah di berbagai daerah tetap bisa order.</li>\n<li><strong>2x revisi gratis.</strong> Mockup desain bisa direvisi hingga 2x gratis sampai sesuai keinginan tim.</li>\n<li><strong>Sample fisik opsional.</strong> Bila diperlukan, sample fisik bisa diminta sebelum produksi massal; detailnya bisa ditanyakan ke CS kami.</li>\n<li><strong>Garansi cetak ulang.</strong> Tersedia garansi cetak ulang; detail syarat garansi cetak ulang bisa ditanyakan ke CS kami.</li>\n</ul>\n<h2>Elemen Desain Jersey Basket yang Bisa Dikustom</h2>\n<h3>Warna, Motif, dan Gradasi</h3>\n<p>Full print memungkinkan desain memenuhi seluruh kain: motif garis, pola abstrak, gradasi, atau elemen khas kota dan sekolah Anda.</p>\n<h3>Nama, Nomor, dan Logo</h3>\n<p>Nama pemain dan nomor punggung bisa berbeda untuk setiap jersey dalam satu order. Logo tim, sekolah, dan sponsor dapat ditempatkan di dada, punggung, atau sisi jersey.</p>\n<h3>Set Jersey dan Celana</h3>\n<p>Sampaikan jika tim membutuhkan set lengkap jersey dan celana dengan desain senada, agar tim kami bisa menyesuaikan saat konsultasi.</p>\n<h2>Alur Order Jersey Basket Custom Printing</h2>\n<ol>\n<li><strong>Chat WhatsApp.</strong> Hubungi CS kami di 0877-1186-8290 (08.00–20.00 WIB) dan ceritakan kebutuhan tim.</li>\n<li><strong>Kirim logo/desain, jumlah, dan ukuran.</strong> Lengkapi dengan daftar nama, nomor punggung, dan ukuran pemain.</li>\n<li><strong>Desain dibantu tim kami.</strong> Mockup disiapkan sesuai brief untuk Anda cek dan bisa direvisi hingga 2x gratis.</li>\n<li><strong>Konfirmasi dan DP.</strong> Setelah mockup disetujui, lakukan konfirmasi order dan pembayaran DP.</li>\n<li><strong>Produksi 2–3 hari kerja.</strong> Jersey dicetak, dijahit, dan dicek kualitasnya.</li>\n<li><strong>Kirim.</strong> Jersey dikirim melalui ekspedisi ke alamat tim atau sekolah.</li>\n</ol>\n<h2>Tips Membuat Jersey Basket yang Tampil Maksimal</h2>\n<ul>\n<li><strong>Pastikan nomor punggung kontras.</strong> Nomor harus mudah dibaca wasit dan pencatat skor dari jarak jauh.</li>\n<li><strong>Siapkan dua warna.</strong> Jersey terang dan gelap membantu menghindari bentrok warna dengan tim lawan.</li>\n<li><strong>Cek aturan kompetisi.</strong> Beberapa liga punya ketentuan ukuran nomor atau penempatan logo sponsor.</li>\n<li><strong>Rekap ukuran dengan teliti.</strong> Pemain basket sering membutuhkan ukuran lebih besar, jadi kumpulkan ukuran tiap pemain sejak awal.</li>\n<li><strong>Pesan lebih awal.</strong> Beri jarak waktu yang cukup sebelum hari pertandingan agar produksi dan pengiriman berjalan lancar.</li>\n</ul>\n<p>AHR juga melayani <a href=\"/jersey-futsal-custom/\">bikin jersey futsal custom</a> untuk tim futsal dan komunitas, serta <a href=\"/jersey-lari-custom/\">jersey lari custom</a> untuk running club dan event lari.</p>\n<h2>Kenapa Memilih Full Print untuk Jersey Basket?</h2>\n<p>Dibandingkan teknik sablon biasa, full print sublimasi memberi kebebasan desain yang lebih luas. Warna dapat diaplikasikan ke seluruh permukaan jersey, termasuk sisi samping dan bagian bawah, tanpa batasan jumlah warna. Karena tinta menyatu ke serat kain, permukaan jersey tetap halus dan tidak terasa berat saat pemain berkeringat.</p>\n<h3>Satu Desain, Banyak Variasi</h3>\n<p>Untuk liga atau turnamen, Anda bisa menggunakan satu template desain lalu mengganti warna dasar untuk setiap tim. Cara ini membuat tampilan liga terlihat profesional dan seragam, sekaligus tetap memudahkan penonton membedakan setiap tim di lapangan.</p>\n<h3>Jersey Latihan dan Jersey Pertandingan</h3>\n<p>Banyak tim memisahkan jersey latihan dan jersey pertandingan. Jersey latihan bisa dibuat dengan desain lebih sederhana, sedangkan jersey pertandingan menampilkan detail lengkap seperti logo sponsor dan nama pemain. Diskusikan kebutuhan tim Anda agar tim kami bisa memberi saran yang sesuai.</p>\n<h3>Koordinasi Mudah untuk Pelatih dan Pengurus</h3>\n<p>Pelatih atau pengurus tim cukup menjadi satu kontak koordinasi lewat WhatsApp. Kami mengirim mockup untuk dicek, mengonfirmasi daftar pemain, lalu memberi kabar saat jersey sudah dikirim.</p>\n<h3>Jersey untuk Momen Spesial</h3>\n<p>Selain kompetisi resmi, jersey basket custom juga sering dibuat untuk class meeting, reuni alumni, atau pertandingan persahabatan antar komunitas. Desain bisa disesuaikan dengan tema acara agar jersey menjadi kenang-kenangan yang terus dipakai.</p>",
-    "closingHtml": "<h2>Wujudkan Jersey Basket Tim Anda</h2>\n<p>Kirim logo, jumlah, serta daftar nama, nomor, dan ukuran pemain sekarang. Tim kami siap membantu dari desain sampai jersey sampai di tangan Anda. Pelajari juga layanan produksi kami di halaman <a href=\"/konveksi-jersey-printing/\">konveksi jersey custom Bandung</a>.</p>\n<p><a class=\"lv2-btn lv2-btn--primary\" data-wa=\"article\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://wa.me/6287711868290?text=%5BSEO-basket%5D%20Halo%20AHR%2C%20saya%20mau%20order%20jersey%20basket%20custom%20printing.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=jersey-basket-custom-printing\">Order Jersey Basket via WhatsApp</a></p>",
+    "articleHtml": "<p>Tim basket yang membutuhkan <strong>jersey basket custom</strong> bisa mulai dari satu skuad kecil. AHR Printing membuat jersey basket full print sublimasi dry-fit untuk tim basket sekolah, klub, komunitas, dan liga. Minimal order <strong>5 pcs</strong>, cukup untuk starting five, dengan estimasi produksi 2–3 hari kerja setelah desain final disetujui dan DP diterima.</p>\n<p>Halaman ini untuk kebutuhan tim basket: ruang gerak di bahu dan lengan, plus nama dan nomor punggung yang terbaca dari tribun. Penjelasan teknik cetaknya ada di <a href=\"/printing-jersey/\">printing jersey sublimasi</a>. Jalur order tim dari brief sampai jersey dikirim ada di <a href=\"/konveksi-jersey-printing/\">konveksi jersey printing</a>.</p>\n<p><a class=\"lv2-btn lv2-btn--primary\" data-wa=\"article\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://wa.me/6287711868290?text=%5BSEO-basket%5D%20Halo%20AHR%2C%20saya%20mau%20order%20jersey%20basket%20custom%20printing.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=jersey-basket-custom-printing\">Chat WhatsApp untuk Order Jersey Basket</a></p>\n<h2>Jersey Basket Custom untuk Tim Basket yang Mana?</h2>\n<h3>Tim basket sekolah dan ekstrakurikuler</h3>\n<p>Tim basket SMP, SMA, dan SMK memakai jersey untuk latihan, pertandingan antar sekolah, dan kompetisi pelajar. Warna serta logo sekolah bisa dicetak full print. Untuk administrasi, kami bisa bantu invoice atau purchase order.</p>\n<h3>Klub, komunitas, dan tim kampus</h3>\n<p>Klub dan komunitas pickup game bisa punya jersey basket custom dengan nama dan nomor masing-masing pemain, tanpa harus menunggu jumlah order yang besar.</p>\n<h3>Liga dan turnamen antar tim basket</h3>\n<p>Panitia bisa memesan beberapa tim basket sekaligus: satu pola desain, warna berbeda per tim, supaya penonton tetap bisa membedakan skuad di lapangan.</p>\n<h2>Bahan Full Print Sublimasi Dry-Fit</h2>\n<p>Jersey basket custom di AHR memakai <strong>full print sublimasi</strong> pada bahan <strong>dry-fit</strong>. Warna menyatu ke serat kain, jadi permukaan jersey tetap ringan saat pemain berkeringat. Printing, jahit, dan quality control dikerjakan di workshop sendiri: Bumi Ciborerang Indah Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921. Kunjungan workshop hanya dengan janji temu lewat WhatsApp.</p>\n<h2>Minimal 5 Pcs untuk Satu Tim Basket</h2>\n<p>Tidak perlu order ratusan pcs. <strong>Minimal 5 pcs</strong> sudah cukup untuk satu starting five. Pemain cadangan ditambahkan pada daftar order yang sama.</p>\n<h2>Yang Bisa Dibedakan per Pemain</h2>\n<ul>\n<li><strong>Nama dan nomor punggung.</strong> Setiap pcs dalam satu order tim basket boleh berbeda.</li>\n<li><strong>Logo tim, sekolah, dan sponsor.</strong> Bisa diletakkan di dada, punggung, atau sisi jersey.</li>\n<li><strong>Warna home dan away.</strong> Dua warna membantu tim basket tidak bentrok dengan lawan.</li>\n<li><strong>Set dengan celana.</strong> Sampaikan saat chat bila tim membutuhkan celana dengan desain senada.</li>\n</ul>\n<h2>Alur Order Jersey Basket Custom</h2>\n<ol>\n<li><strong>Chat WhatsApp.</strong> Hubungi 0877-1186-8290 (08.00–20.00 WIB) dan sebut kebutuhan tim basket.</li>\n<li><strong>Kirim logo, jumlah, dan ukuran.</strong> Minimal 5 pcs. Lengkapi nama, nomor, dan ukuran tiap pemain.</li>\n<li><strong>Cek mockup.</strong> Tim kami siapkan mockup. Revisi hingga 2x gratis sebelum desain final disetujui.</li>\n<li><strong>Konfirmasi dan DP.</strong> Setelah mockup disetujui, konfirmasi order dan bayar DP.</li>\n<li><strong>Produksi 2–3 hari kerja.</strong> Jersey dicetak, dijahit, dan dicek di workshop Katapang.</li>\n<li><strong>Kirim.</strong> Dikirim melalui ekspedisi, atau diambil di workshop dengan janji temu.</li>\n</ol>\n<h2>Yang Termasuk saat Order di AHR</h2>\n<ul>\n<li><strong>Desain dibantu.</strong> Belum punya file jadi? Kirim logo dan warna tim basket.</li>\n<li><strong>2x revisi mockup gratis</strong> sebelum desain final disetujui.</li>\n<li><strong>Sample fisik opsional.</strong> Bisa diminta untuk order tertentu; syaratnya ditanyakan ke CS.</li>\n<li><strong>Garansi cetak ulang</strong> bila hasil cetak meleset dari approval. Syaratnya ditanyakan ke CS.</li>\n<li><strong>Kirim ke seluruh Indonesia</strong> dari workshop Kabupaten Bandung.</li>\n</ul>\n<h2>Tips Jersey untuk Tim Basket</h2>\n<ul>\n<li><strong>Nomor harus kontras.</strong> Wasit dan pencatat skor membaca nomor dari tribun.</li>\n<li><strong>Ukuran pemain basket sering lebih besar.</strong> Kumpulkan ukuran tiap pemain, jangan menyalin dari satu orang.</li>\n<li><strong>Cek aturan kompetisi.</strong> Beberapa liga mengatur ukuran nomor atau letak logo sponsor.</li>\n<li><strong>Sisakan waktu kirim.</strong> Estimasi 2–3 hari kerja dihitung setelah desain disetujui dan DP diterima.</li>\n</ul>\n<p>Cabang lain: <a href=\"/jersey-futsal-custom/\">jersey futsal custom</a> dan <a href=\"/jersey-lari-custom/\">jersey lari custom</a>.</p>",
+    "closingHtml": "<h2>Siap Buat Jersey Basket Custom untuk Tim Anda?</h2>\n<p>Kirim logo, jumlah (minimal 5 pcs), serta daftar nama, nomor, dan ukuran pemain. Workshop kami di Katapang, Kabupaten Bandung. Untuk teknik cetaknya, buka <a href=\"/printing-jersey/\">halaman printing jersey</a>. Untuk jalur order tim secara umum, lihat <a href=\"/konveksi-jersey-printing/\">konveksi jersey printing</a>.</p>\n<p><a class=\"lv2-btn lv2-btn--primary\" data-wa=\"article\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://wa.me/6287711868290?text=%5BSEO-basket%5D%20Halo%20AHR%2C%20saya%20mau%20order%20jersey%20basket%20custom%20printing.%20Jumlah%3A%20...%20pcs&utm_source=seo&utm_medium=organic&utm_campaign=jersey-basket-custom-printing\">Order Jersey Basket via WhatsApp</a></p>",
     "faqJsonLd": {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Berapa minimal order jersey basket custom printing?",
+          "name": "Berapa minimal order jersey basket custom untuk tim basket?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Minimal order 5 pcs, cukup untuk satu starting five tim basket."
+            "text": "Minimal 5 pcs, cukup untuk satu starting five tim basket."
           }
         },
         {
           "@type": "Question",
-          "name": "Berapa lama proses produksinya?",
+          "name": "Berapa lama proses produksi jersey basket custom?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Estimasi produksi 2–3 hari kerja setelah desain final disetujui dan DP diterima."
@@ -307,7 +307,7 @@ export const seoLandingPages = {
         },
         {
           "@type": "Question",
-          "name": "Apakah bisa sekalian dibuatkan celana basket?",
+          "name": "Apakah tim basket bisa sekalian memesan celana?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Bisa didiskusikan. Sampaikan kebutuhan set jersey dan celana saat chat WhatsApp agar tim kami bisa menyesuaikan desainnya."
@@ -315,7 +315,7 @@ export const seoLandingPages = {
         },
         {
           "@type": "Question",
-          "name": "Apakah sekolah bisa meminta invoice atau purchase order?",
+          "name": "Apakah sekolah atau klub bisa meminta invoice?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Bisa. Kami melayani kebutuhan invoice dan purchase order untuk sekolah maupun perusahaan."
@@ -323,15 +323,15 @@ export const seoLandingPages = {
         },
         {
           "@type": "Question",
-          "name": "Apakah desain jersey basket bisa dibantu?",
+          "name": "Apakah desain jersey basket custom bisa dibantu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bisa. Kirim logo dan referensi warna, desain dibantu tim kami hingga mockup siap disetujui."
+            "text": "Bisa. Kirim logo dan referensi warna tim basket, desain dibantu tim kami hingga mockup siap disetujui."
           }
         },
         {
           "@type": "Question",
-          "name": "Apakah desain jersey basket bisa direvisi?",
+          "name": "Apakah mockup jersey basket custom bisa direvisi?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Bisa. Mockup desain bisa direvisi hingga 2x gratis sebelum desain final disetujui."
@@ -339,26 +339,26 @@ export const seoLandingPages = {
         },
         {
           "@type": "Question",
-          "name": "Apakah ada garansi cetak ulang dan sample fisik?",
+          "name": "Apakah ada sample fisik dan garansi cetak ulang?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ada garansi cetak ulang, dan sample fisik tersedia secara opsional. Detail syarat garansi cetak ulang bisa ditanyakan ke CS kami."
+            "text": "Sample fisik tersedia secara opsional, dan ada garansi cetak ulang. Detail syaratnya bisa ditanyakan ke CS kami."
           }
         },
         {
           "@type": "Question",
-          "name": "Apakah bisa kirim ke luar Jawa?",
+          "name": "Apakah jersey tim basket bisa dikirim ke luar Bandung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bisa. Kami kirim ke seluruh Indonesia melalui ekspedisi."
+            "text": "Bisa. Kami kirim ke seluruh Indonesia melalui ekspedisi dari workshop di Katapang, Kabupaten Bandung."
           }
         },
         {
           "@type": "Question",
-          "name": "Bagaimana cara mulai order?",
+          "name": "Bagaimana tim basket mulai order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chat WhatsApp 0877-1186-8290 pukul 08.00–20.00 WIB, lalu kirim logo, jumlah, dan ukuran pemain."
+            "text": "Chat WhatsApp 0877-1186-8290 pukul 08.00–20.00 WIB, lalu kirim logo, jumlah (minimal 5 pcs), serta nama, nomor, dan ukuran pemain."
           }
         }
       ]

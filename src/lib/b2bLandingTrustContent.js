@@ -82,10 +82,10 @@ export const b2bServicesByPath = {
     'Custom nama, nomor, dan logo klub',
   ],
   '/konveksi-jersey-printing': [
-    'Printing jersey custom full print',
-    'Pembuatan jersey tim & komunitas',
-    'Tempat bikin jersey — workshop Bandung',
-    'Jersey custom printing sublimasi',
+    'Order jersey tim dari brief sampai kirim',
+    'Desain, jahit, dan QC satu atap',
+    'Minimal 5 pcs untuk satu tim',
+    'Workshop sendiri di Katapang, Kabupaten Bandung',
   ],
   '/pembuatan-jersey': [
     'Pembuatan jersey custom full print',
@@ -94,10 +94,10 @@ export const b2bServicesByPath = {
     'MOQ 5 pcs — produksi 2–3 hari kerja',
   ],
   '/printing-jersey': [
-    'Printing jersey full print sublimasi',
-    'Jersey custom printing warna tajam',
-    'Desain full body & gradient',
-    'Custom nama & nomor per pemain',
+    'Jasa printing jersey full print sublimasi',
+    'Warna menyatu ke serat kain dry-fit',
+    'Desain penuh, gradasi, dan logo',
+    'Dikerjakan di workshop Katapang, Kabupaten Bandung',
   ],
   '/tempat-bikin-jersey': [
     'Tempat bikin jersey di workshop Bandung',

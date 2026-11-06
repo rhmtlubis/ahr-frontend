@@ -120,26 +120,31 @@ async function main() {
           // GEO 31 Okt 2026: LP = Service, provider merujuk Organization beranda (bukan LocalBusiness duplikat).
           '@context': 'https://schema.org',
           '@type': 'Service',
-          name: pageTitle,
-          serviceType: 'Konveksi jersey custom full print sublimasi',
+          name: variant.schemaName || pageTitle,
+          serviceType: variant.serviceType || 'Konveksi jersey custom full print sublimasi',
           description: variant.description || payload.intro,
           url: toPublicUrl(routePath),
           areaServed: { '@type': 'Country', name: 'Indonesia' },
           provider: { '@id': `${mainSiteUrl}/#organization` },
-          // Harga "mulai Rp88.000/pcs", MOQ 5 pcs (approve Owner 31 Okt 2026, konfirmasi Komisaris sebelum deploy).
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'IDR',
-            price: 88000,
-            priceSpecification: {
-              '@type': 'UnitPriceSpecification',
-              priceCurrency: 'IDR',
-              minPrice: 88000,
-              unitText: 'pcs',
-            },
-            eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 5, unitText: 'pcs' },
-            availability: 'https://schema.org/InStock',
-          },
+          // Harga "mulai Rp88.000/pcs" tetap untuk halaman yang tidak menandai omitSchemaOffer.
+          // Tiga halaman intent (basket, printing, konveksi tim) tidak menampilkan harga, jadi offer harga tidak ikut.
+          ...(variant.omitSchemaOffer
+            ? {}
+            : {
+                offers: {
+                  '@type': 'Offer',
+                  priceCurrency: 'IDR',
+                  price: 88000,
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    priceCurrency: 'IDR',
+                    minPrice: 88000,
+                    unitText: 'pcs',
+                  },
+                  eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 5, unitText: 'pcs' },
+                  availability: 'https://schema.org/InStock',
+                },
+              }),
         },
         ...(variant.localBusinessJsonLd ? [buildWorkshopLocalBusiness(siteData)] : []),
       ],
@@ -353,9 +358,9 @@ async function main() {
         'Landing B2B AHR untuk kerja sama vendor, procurement, reseller, sekolah, EO, dan corporate yang butuh respon cepat ke WhatsApp.',
     },
     makeB2bAdsPage('/vendor-jersey-b2b', 'Vendor Jersey B2B'),
-    makeB2bAdsPage('/konveksi-jersey-printing', 'Konveksi Jersey Printing'),
+    makeB2bAdsPage('/konveksi-jersey-printing', 'Konveksi Jersey Custom untuk Order Tim'),
     makeB2bAdsPage('/pembuatan-jersey', 'Pembuatan Jersey'),
-    makeB2bAdsPage('/printing-jersey', 'Printing Jersey'),
+    makeB2bAdsPage('/printing-jersey', 'Printing Jersey Sublimasi'),
     makeB2bAdsPage('/tempat-bikin-jersey', 'Tempat Bikin Jersey'),
     makeB2bAdsPage('/jersey-tim-komunitas', 'Jersey Tim & Komunitas'),
     makeB2bAdsPage('/konveksi-jersey-bandung', 'Konveksi Jersey Bandung'),
@@ -363,7 +368,7 @@ async function main() {
     makeB2bAdsPage('/jersey-printing-jakarta', 'Jersey Printing Jakarta'),
     makeB2bAdsPage('/jersey-futsal-custom', 'Jersey Futsal Custom'),
     makeB2bAdsPage('/jersey-lari-custom', 'Jersey Lari Custom'),
-    makeB2bAdsPage('/jersey-basket-custom-printing', 'Jersey Basket Custom Printing'),
+    makeB2bAdsPage('/jersey-basket-custom-printing', 'Jersey Basket Custom untuk Tim Basket'),
     {
       routePath: '/all-products',
       filePath: path.join(distRoot, 'all-products', 'index.html'),

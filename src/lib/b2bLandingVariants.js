@@ -109,14 +109,14 @@ export const b2bLandingVariants = {
     // Klaim lain (harga, promo, angka proyek, testimoni, gratis desain, klien) SENGAJA tidak ditampilkan.
     layout: 'lean',
     canonicalPath: '/konveksi-jersey-printing',
-    title: 'Konveksi Jersey Custom & Printing Jersey Full Print – Workshop Bandung',
+    title: 'Konveksi Jersey Custom untuk Order Tim, Minimal 5 Pcs | AHR',
     description:
-      'Konveksi jersey custom & printing jersey full print sublimasi untuk tim, sekolah, dan perusahaan. Pembuatan jersey MOQ 5 pcs, produksi 2–3 hari kerja di workshop Katapang, Kabupaten Bandung. Chat WhatsApp 0877-1186-8290.',
-    keywords: `${sharedKeywords}, konveksi jersey custom, konveksi jersey printing, printing jersey, pembuatan jersey, jersey full print, jersey custom printing`,
+      'Konveksi jersey untuk order tim, dari brief sampai kirim. Desain, jahit, dan QC di workshop sendiri Katapang, Kabupaten Bandung. Minimal 5 pcs. WhatsApp 0877-1186-8290.',
+    keywords: `${sharedKeywords}, konveksi jersey custom, order jersey tim, workshop jersey bandung, minimal 5 pcs`,
     hero: {
       eyebrow: 'Konveksi Jersey Custom',
-      title: 'Konveksi Jersey Custom & Printing Jersey Full Print',
-      body: 'Pembuatan jersey full print sublimasi untuk tim, sekolah, dan perusahaan: MOQ 5 pcs, produksi 2–3 hari kerja.',
+      title: 'Konveksi Jersey Custom untuk Order Tim, Minimal 5 Pcs',
+      body: 'Order tim dikerjakan satu atap di workshop sendiri Katapang, Kabupaten Bandung: konsultasi, mockup, full print sublimasi, jahit, QC, lalu kirim. Minimal 5 pcs. Teknik cetaknya dijelaskan di halaman printing jersey.',
       primaryCta: 'Isi Form Penawaran',
       secondaryCta: 'Chat WhatsApp',
     },
@@ -155,8 +155,13 @@ export const b2bLandingVariants = {
       { title: 'Produksi & kirim', detail: 'Produksi 2–3 hari kerja, lalu dikirim via ekspedisi.' },
     ],
     faqs: [
-      { question: 'Minimal order berapa pcs?', answer: 'Minimal order 5 pcs.' },
-      { question: 'Berapa lama produksinya?', answer: 'Estimasi 2–3 hari kerja setelah desain disetujui.' },
+      {
+        question: 'Apa bedanya halaman ini dengan printing jersey?',
+        answer:
+          'Halaman ini untuk order tim dari brief sampai jersey dikirim, minimal 5 pcs. Halaman printing jersey menjelaskan teknik full print sublimasi pada bahan dry-fit.',
+      },
+      { question: 'Minimal order berapa pcs?', answer: 'Minimal order 5 pcs untuk satu order tim.' },
+      { question: 'Berapa lama produksinya?', answer: 'Estimasi 2–3 hari kerja setelah desain disetujui dan DP diterima.' },
       {
         question: 'Berapa harga jersey custom?',
         answer: 'Harga tergantung bahan, jumlah, dan detail desain. Kirim brief, penawaran kami kirim via WhatsApp.',
@@ -188,8 +193,8 @@ export const b2bLandingVariants = {
       hero: {
         eyebrow: 'Workshop Katapang · Kab. Bandung',
         titleStrong: 'Konveksi Jersey Custom',
-        titleLight: '& printing jersey full print',
-        subtitle: 'Pembuatan jersey untuk tim, sekolah, dan perusahaan: MOQ 5 pcs, produksi 2–3 hari kerja.',
+        titleLight: 'untuk Order Tim, Minimal 5 Pcs',
+        subtitle: 'Dari brief sampai jersey jadi di workshop sendiri Katapang, Kabupaten Bandung. Minimal order 5 pcs.',
         primaryCta: 'Chat WhatsApp',
         secondaryCta: 'Isi Form Penawaran',
         // Form singkat di hero (draft-hero-form). Field dipetakan ke payload form bawah:
@@ -366,59 +371,102 @@ export const b2bLandingVariants = {
   },
   '/printing-jersey': {
     canonicalPath: '/printing-jersey',
-    title: 'Printing Jersey Full Print Sublimasi | MOQ 5 Pcs | AHR',
+    title: 'Printing Jersey Sublimasi Full Print Dry-Fit | AHR',
     description:
-      'Printing jersey full print sublimasi warna tajam. MOQ 5 pcs, produksi 2–3 hari kerja. Chat WhatsApp AHR Bandung.',
-    keywords: `${sharedKeywords}, printing jersey, jasa printing jersey, jersey custom printing, full print sublimasi`,
+      'Jasa printing jersey: teknik full print sublimasi pada bahan dry-fit. Warna menyatu ke serat kain, dikerjakan di workshop sendiri Katapang, Kabupaten Bandung. WhatsApp 0877-1186-8290.',
+    keywords:
+      'printing jersey, jasa printing jersey, sublimasi jersey, full print sublimasi, dry-fit, printing jersey bandung, ahr corporation',
+    serviceType: 'Printing jersey full print sublimasi dry-fit',
+    schemaName: 'Printing Jersey Sublimasi Full Print Dry-Fit',
     hero: {
-      eyebrow: 'Printing Jersey Full Print',
-      title: 'Printing jersey full print — MOQ 5 pcs.',
-      body: 'Jasa printing jersey sublimasi untuk desain full body, logo klub, dan motif kompleks. Warna tajam, MOQ 5 pcs, produksi 2–3 hari kerja dari workshop Bandung.',
-      primaryCta: 'Kirim Brief Printing',
-      secondaryCta: 'Chat WhatsApp Sekarang',
+      eyebrow: 'Jasa Printing Jersey',
+      title: 'Printing Jersey Sublimasi Full Print Dry-Fit',
+      body: 'Halaman ini menjelaskan teknik printing jersey: full print sublimasi pada bahan dry-fit, dengan warna yang menyatu ke serat kain. Pengerjaan di workshop sendiri Katapang, Kabupaten Bandung. Order tim dari brief sampai jersey jadi (minimal 5 pcs) ada di halaman konveksi jersey printing.',
+      primaryCta: 'Kirim Referensi Desain',
+      secondaryCta: 'Chat WhatsApp Printing',
     },
-    formTitle: 'Brief printing jersey',
-    formSubtitle: 'Kirim referensi desain & jumlah — kami balas estimasi printing via WA.',
-    waContext: 'printing jersey',
+    formTitle: 'Brief file printing',
+    formSubtitle: 'Kirim file atau referensi motif. Untuk order tim utuh, sebut jumlah (minimal 5 pcs).',
+    waContext: 'printing jersey sublimasi',
     stats: sharedStats,
-    trustBar: [
-      'Printing jersey full print',
-      'Full print sublimasi',
-      'MOQ 5 pcs',
-      'Produksi 2–3 hari kerja',
-    ],
+    trustBar: ['Full print sublimasi', 'Bahan dry-fit', 'Workshop Katapang, Kabupaten Bandung', 'Minimal cetak 5 pcs'],
     testimonials: [],
     highlights: [
       {
         title: 'Full print sublimasi',
-        detail: 'Warna menyatu ke serat kain dry-fit.',
+        detail: 'Desain dicetak ke seluruh permukaan. Warna menyatu ke serat kain dry-fit, bukan lapisan tinta yang menumpuk.',
       },
       {
-        title: 'Desain kompleks OK',
-        detail: 'Gradient, motif full body, dan branding klub tetap tajam.',
+        title: 'Bukan halaman order tim',
+        detail: 'Yang dijelaskan di sini adalah teknik cetaknya. Jalur order tim dari brief sampai kirim ada di konveksi jersey printing.',
       },
       {
-        title: 'Produksi 2–3 hari kerja',
-        detail: 'Estimasi setelah desain disetujui.',
+        title: 'File desain',
+        detail: 'AI, PSD, atau PNG resolusi tinggi. Belum punya file? Kirim referensi foto untuk mockup.',
       },
       {
-        title: 'MOQ 5 pcs',
-        detail: 'Tidak perlu volume besar untuk mulai printing.',
+        title: 'Workshop sendiri',
+        detail: 'Printing dikerjakan di Katapang, Kabupaten Bandung, lalu panel dijahit dan dicek di tempat yang sama.',
       },
     ],
     intentBlocks: [
       {
-        title: 'Kenapa pilih printing jersey sublimasi?',
-        body: 'Cocok untuk desain full print, gradient, dan motif kompleks, karena warna menyatu ke serat kain.',
+        title: 'Apa itu printing jersey sublimasi?',
+        body: 'Full print sublimasi mencetak desain ke bahan dry-fit sehingga warna menjadi bagian dari serat kain. Gradasi, motif penuh, dan logo bisa masuk ke seluruh permukaan jersey.',
       },
       {
-        title: 'File apa yang dibutuhkan untuk printing jersey?',
-        body: 'Boleh AI/PSD/PNG resolusi tinggi, atau cukup referensi foto — tim AHR siapkan mockup untuk disetujui sebelum produksi.',
+        title: 'Apa bedanya dengan konveksi jersey printing?',
+        body: 'Printing jersey adalah penjelasan teknik cetaknya. Konveksi jersey printing adalah jalur order tim: konsultasi, mockup, jahit, QC, dan kirim, dengan minimal 5 pcs.',
       },
       {
-        title: 'Printing jersey untuk tim berulang',
-        body: 'Cocok untuk klub yang ganti nama/nomor tiap musim — kirim daftar nama & nomor terbaru saat order ulang.',
+        title: 'Di mana printing dikerjakan?',
+        body: 'Di workshop sendiri AHR, Bumi Ciborerang Indah Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung. Kunjungan dengan janji temu via WhatsApp 0877-1186-8290.',
       },
+    ],
+    processSteps: [
+      { title: 'Kirim file atau referensi', detail: 'AI, PSD, PNG resolusi tinggi, atau foto motif yang ingin dicetak.' },
+      { title: 'Cek mockup', detail: 'Tim AHR siapkan mockup sebelum desain masuk ke kain.' },
+      { title: 'Full print sublimasi', detail: 'Desain dicetak ke bahan dry-fit. Warna menyatu ke serat kain.' },
+      { title: 'Jahit dan QC', detail: 'Panel yang sudah dicetak dijahit dan dicek di workshop Katapang, lalu dikirim.' },
+    ],
+    faqs: [
+      {
+        question: 'Printing jersey AHR memakai teknik apa?',
+        answer:
+          'Full print sublimasi pada bahan dry-fit. Warna menyatu ke serat kain, sehingga desain bisa memenuhi seluruh permukaan jersey.',
+      },
+      {
+        question: 'Apa bedanya halaman ini dengan konveksi jersey printing?',
+        answer:
+          'Halaman ini menjelaskan teknik cetaknya. Halaman konveksi jersey printing untuk order tim dari brief, desain, jahit, QC, sampai kirim, dengan minimal 5 pcs.',
+      },
+      {
+        question: 'File apa yang perlu dikirim?',
+        answer:
+          'AI, PSD, atau PNG resolusi tinggi. Jika belum ada file, kirim referensi foto. Tim kami siapkan mockup sebelum produksi.',
+      },
+      {
+        question: 'Di mana printing dikerjakan?',
+        answer:
+          'Di workshop sendiri AHR: Bumi Ciborerang Indah Blk. B No.1, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921.',
+      },
+      {
+        question: 'Apakah bisa dicetak di bawah 5 pcs?',
+        answer: 'Tidak. Minimal 5 pcs, sama dengan ketentuan order jersey custom AHR.',
+      },
+      {
+        question: 'Bagaimana mulai konsultasi printing?',
+        answer: 'Chat WhatsApp 0877-1186-8290, pukul 08.00–20.00 WIB.',
+      },
+    ],
+    prerender: {
+      priceLead: 'Full print sublimasi dry-fit · workshop Katapang, Kabupaten Bandung · minimal 5 pcs',
+      hidePricing: true,
+    },
+    relatedLinks: [
+      { label: 'Konveksi jersey printing — order tim, minimal 5 pcs', href: '/konveksi-jersey-printing/' },
+      { label: 'Jersey basket custom untuk tim basket', href: '/jersey-basket-custom-printing/' },
+      { label: 'Vendor jersey printing Bandung', href: '/vendor-jersey-printing-bandung/' },
     ],
     socialLinks: b2bSocialLinks,
   },
@@ -791,7 +839,81 @@ Object.values(b2bLandingVariants).forEach((variant) => {
 // Hanya /konveksi-jersey-printing/ (approve Komisaris 30 Okt 2026): section 'Jersey Custom per Olahraga' + link panduan harga.
 b2bLandingVariants['/konveksi-jersey-printing'].showSportLinks = true
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = [
+  { label: 'Printing jersey — teknik sublimasi dry-fit', href: '/printing-jersey/' },
   ...seoRelatedLinks.filter((link) => link.href !== '/konveksi-jersey-printing/'),
+]
+
+// Pembedaan intent (Nov 2026), setelah clone halaman SEO.
+// /vendor-jersey-printing-bandung/ sudah ter-clone sebelum blok ini, jadi tidak ikut berubah.
+const konveksiTeamOrder = b2bLandingVariants['/konveksi-jersey-printing']
+konveksiTeamOrder.serviceType = 'Konveksi jersey custom untuk order tim'
+konveksiTeamOrder.schemaName = 'Konveksi Jersey Custom untuk Order Tim, Minimal 5 Pcs'
+konveksiTeamOrder.omitSchemaOffer = true
+konveksiTeamOrder.prerender = {
+  ...konveksiTeamOrder.prerender,
+  priceLead: 'Order tim · minimal 5 pcs · produksi 2–3 hari kerja · workshop Katapang · WhatsApp 0877-1186-8290',
+}
+konveksiTeamOrder.highlights = [
+  { title: 'Order tim satu atap', detail: 'Dari brief, mockup, printing, jahit, QC, sampai kirim.' },
+  { title: 'Minimal 5 pcs', detail: 'Cukup untuk tim kecil, sekolah, dan komunitas.' },
+  { title: 'Workshop sendiri', detail: 'Katapang, Kabupaten Bandung. Bukan halaman teknik cetak.' },
+  { title: 'Produksi 2–3 hari kerja', detail: 'Estimasi setelah desain disetujui dan DP diterima.' },
+]
+konveksiTeamOrder.lean.hero.badgeStrong = 'Order tim'
+konveksiTeamOrder.lean.hero.badgeLight = 'min. 5 pcs'
+konveksiTeamOrder.lean.benefits = {
+  ...konveksiTeamOrder.lean.benefits,
+  title: 'Kenapa order tim lewat konveksi AHR',
+  lead: 'Desain, printing, jahit, dan QC dalam satu workshop. Tim kecil tetap dilayani, mulai 5 pcs.',
+  items: [
+    { icon: 'moq', value: '5 pcs', title: 'Minimal order tim', detail: 'Cukup untuk satu tim kecil. Tidak perlu ratusan pcs.' },
+    { icon: 'time', value: '2–3 hari kerja', title: 'Estimasi produksi', detail: 'Dihitung setelah desain disetujui dan DP diterima.' },
+    { icon: 'print', value: 'Full print', title: 'Sublimasi dry-fit', detail: 'Warna menyatu ke serat kain. Detail teknik ada di halaman Printing Jersey.' },
+    { icon: 'factory', value: 'Satu atap', title: 'Desain, jahit, QC', detail: 'Di workshop sendiri Katapang, Kabupaten Bandung.' },
+  ],
+}
+konveksiTeamOrder.lean.proof = {
+  ...konveksiTeamOrder.lean.proof,
+  title: 'Produksi order tim di workshop sendiri',
+  lead: 'Cuplikan mesin sublimasi di Katapang, bagian dari pengerjaan order tim.',
+}
+konveksiTeamOrder.lean.process = {
+  title: 'Alur order tim',
+  lead: 'Dari brief sampai jersey dikirim. Minimal 5 pcs.',
+}
+konveksiTeamOrder.lean.cta = {
+  title: 'Minta penawaran order tim',
+  lead: 'Sebut jumlah (minimal 5 pcs) atau chat WhatsApp. Kami balas pukul 08.00–20.00 WIB.',
+}
+
+const printingTechnique = b2bLandingVariants['/printing-jersey']
+printingTechnique.omitSchemaOffer = true
+
+const basketTeam = b2bLandingVariants['/jersey-basket-custom-printing']
+basketTeam.serviceType = 'Jersey basket custom untuk tim basket'
+basketTeam.schemaName = 'Jersey Basket Custom untuk Tim Basket'
+basketTeam.omitSchemaOffer = true
+basketTeam.lean.hero.subtitle =
+  'Full print sublimasi dry-fit untuk tim basket, minimal 5 pcs. Workshop sendiri di Katapang, Kabupaten Bandung.'
+basketTeam.lean.benefits = {
+  ...basketTeam.lean.benefits,
+  title: 'Kenapa tim basket order di AHR',
+  lead: 'Mulai 5 pcs untuk satu tim basket. Full print sublimasi dry-fit, dikerjakan di workshop sendiri.',
+}
+basketTeam.lean.process = {
+  title: 'Alur order jersey basket custom',
+  lead: 'Dari daftar pemain tim basket sampai jersey dikirim.',
+}
+basketTeam.lean.cta = {
+  title: 'Minta penawaran jersey basket custom',
+  lead: 'Sebut jumlah pemain (minimal 5 pcs) atau chat WhatsApp. Kami balas pukul 08.00–20.00 WIB.',
+}
+basketTeam.relatedLinks = [
+  { label: 'Printing jersey — teknik sublimasi dry-fit', href: '/printing-jersey/' },
+  { label: 'Konveksi jersey printing — order tim dari brief sampai kirim', href: '/konveksi-jersey-printing/' },
+  ...seoRelatedLinks.filter(
+    (link) => link.href !== '/jersey-basket-custom-printing/' && link.href !== '/konveksi-jersey-printing/',
+  ),
 ]
 
 // Vendor Jersey Printing Bandung (permintaan Komisaris 5 Nov 2026): tautan keluar dari /konveksi-jersey-bandung/ + LocalBusiness JSON-LD.

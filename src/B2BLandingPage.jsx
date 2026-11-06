@@ -777,6 +777,22 @@ export default function B2BLandingPage() {
           </section>
         ) : null}
 
+        {landingVariant?.canonicalPath === '/printing-jersey' && landingVariant.relatedLinks?.length ? (
+          <section className="content-block section-plain" aria-label="Halaman terkait">
+            <div className="section-heading">
+              <span>Halaman terkait</span>
+              <h2>Lanjut sesuai kebutuhan.</h2>
+            </div>
+            <ul className="b2b-services-list">
+              {landingVariant.relatedLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={toCanonicalPath(link.href)}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         {pageContent.pricing_tiers?.length ? (
           <section className="content-block section-soft b2b-pricing" id="pricing" data-reveal>
             <div className="section-heading">
