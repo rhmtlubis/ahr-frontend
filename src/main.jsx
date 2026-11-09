@@ -86,6 +86,12 @@ function AnalyticsRouteTracker() {
   const location = useLocation()
 
   useEffect(() => {
+    const path = (location.pathname || '/').replace(/\/+$/, '') || '/'
+    if (path !== '/') {
+      document.getElementById('boot-hero')?.remove()
+      document.getElementById('boot-hero-css')?.remove()
+    }
+
     captureMarketingAttribution()
 
     const consentPreferences = getConsentPreferences()
@@ -103,6 +109,13 @@ function AnalyticsRouteTracker() {
 
 // Ahrefs 3 Nov 2026: ringkasan prerender yang H1-nya juga dirender React dihapus -> 1 H1 setelah render.
 document.querySelectorAll('[data-seo-dup-h1]').forEach((node) => node.remove())
+{
+  const path = (window.location.pathname || '/').replace(/\/+$/, '') || '/'
+  if (path !== '/') {
+    document.getElementById('boot-hero')?.remove()
+    document.getElementById('boot-hero-css')?.remove()
+  }
+}
 
 createRoot(document.getElementById('root')).render(
   <LanguageProvider>

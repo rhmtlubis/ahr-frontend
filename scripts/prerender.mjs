@@ -357,6 +357,9 @@ async function main() {
             '    <img src="/hero-poster-desktop.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async" />',
             '  </picture>',
             '</div>',
+            '<script id="boot-hero-route">',
+            '(function(){var path=(location.pathname||"/").replace(/\\/+$/,"")||"/";if(path==="/")return;var n=document.getElementById("boot-hero");if(n)n.remove();var c=document.getElementById("boot-hero-css");if(c)c.remove();var links=document.querySelectorAll("link[rel=preload]");for(var i=0;i<links.length;i++){if((links[i].getAttribute("href")||"").indexOf("hero-poster")!==-1)links[i].remove()}})();',
+            '</script>',
           ].join('\n    '),
           jsonLd: [
             buildHomeEntityGraph(siteData),
