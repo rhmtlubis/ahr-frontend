@@ -126,7 +126,7 @@ async function main() {
           url: toPublicUrl(routePath),
           areaServed: { '@type': 'Country', name: 'Indonesia' },
           provider: { '@id': `${mainSiteUrl}/#organization` },
-          // Harga "mulai Rp88.000/pcs" tetap untuk halaman yang tidak menandai omitSchemaOffer.
+          // Harga "mulai Rp85.000/pcs" (konfirmasi Owner 18 Nov 2026) tetap untuk halaman yang tidak menandai omitSchemaOffer.
           // Tiga halaman intent (basket, printing, konveksi tim) tidak menampilkan harga, jadi offer harga tidak ikut.
           ...(variant.omitSchemaOffer
             ? {}
@@ -134,11 +134,11 @@ async function main() {
                 offers: {
                   '@type': 'Offer',
                   priceCurrency: 'IDR',
-                  price: 88000,
+                  price: 85000,
                   priceSpecification: {
                     '@type': 'UnitPriceSpecification',
                     priceCurrency: 'IDR',
-                    minPrice: 88000,
+                    minPrice: 85000,
                     unitText: 'pcs',
                   },
                   eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 5, unitText: 'pcs' },
@@ -470,7 +470,7 @@ async function main() {
             ],
             {
               links: [
-                { href: '/konveksi-jersey-printing/', label: 'Jersey custom sublimasi (min. 5 pcs, mulai Rp88.000/pcs)' },
+                { href: '/konveksi-jersey-printing/', label: 'Jersey custom sublimasi (min. 5 pcs, mulai Rp85.000/pcs)' },
                 { href: '/b2b/', label: 'Kerja sama B2B / instansi' },
                 { href: '/all-products/', label: 'Katalog produk' },
                 { href: '/profil/', label: 'Profil perusahaan' },
