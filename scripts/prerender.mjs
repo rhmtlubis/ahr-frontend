@@ -344,21 +344,19 @@ async function main() {
           bodyContent: buildHomepageBodyContent(siteData),
           // Poster hero ada di HTML pertama supaya LCP tidak menunggu bundle JS. Video tetap diputar React setelahnya.
           earlyHeadContent: [
-            '<link rel="preload" as="image" href="/hero-poster-mobile-540.webp" imagesrcset="/hero-poster-mobile-360.webp 360w, /hero-poster-mobile-540.webp 540w, /hero-poster-mobile-720.webp 720w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high" />',
+            '<link rel="preload" as="image" href="/hero-poster-mobile-720.webp" imagesrcset="/hero-poster-mobile-360.webp 360w, /hero-poster-mobile-540.webp 540w, /hero-poster-mobile-720.webp 720w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high" />',
             '<link rel="preload" as="image" href="/hero-poster-desktop-960.webp" imagesrcset="/hero-poster-desktop-640.webp 640w, /hero-poster-desktop-960.webp 960w, /hero-poster-desktop-1280.webp 1280w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />',
           ].join('\n    '),
           headContent: [
-            '<style id="boot-hero-css">#boot-hero-reserve{position:relative;width:100%;height:calc(96px + clamp(440px,62vw,760px));background:#fff}#boot-hero{position:absolute;z-index:0;left:0;right:0;top:96px;height:clamp(440px,62vw,760px);overflow:hidden;pointer-events:none;background:#022554}#boot-hero img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}@media(min-width:768px){#boot-hero-reserve{height:calc(118px + min(760px,62vw))}#boot-hero{top:118px;height:min(760px,62vw)}}#boot-hero.is-placed{position:absolute;inset:0;top:0;height:100%;width:100%}</style>',
+            '<style id="boot-hero-css">#root{min-height:calc(96px + clamp(440px,62vw,760px))}#boot-hero{position:absolute;z-index:0;left:0;right:0;top:96px;height:clamp(440px,62vw,760px);overflow:hidden;pointer-events:none;background:#022554}#boot-hero picture,#boot-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}@media(max-width:720px){#root{min-height:100svh}#boot-hero{top:clamp(156px,18svh,204px);height:calc(100svh - clamp(156px,18svh,204px))}}@media(min-width:768px){#root{min-height:calc(118px + min(760px,62vw))}#boot-hero{top:118px;height:min(760px,62vw)}}#boot-hero.is-placed{position:absolute;inset:0;top:0;height:100%;width:100%}</style>',
           ].join('\n    '),
           beforeRootContent: [
-            '<div id="boot-hero-reserve" aria-hidden="true">',
             '<div id="boot-hero">',
             '  <picture>',
             '    <source media="(max-width: 767px)" srcset="/hero-poster-mobile-360.webp 360w, /hero-poster-mobile-540.webp 540w, /hero-poster-mobile-720.webp 720w" sizes="100vw" />',
             '    <source media="(min-width: 768px)" srcset="/hero-poster-desktop-640.webp 640w, /hero-poster-desktop-960.webp 960w, /hero-poster-desktop-1280.webp 1280w" sizes="100vw" />',
-            '    <img src="/hero-poster-desktop-1280.webp" alt="Jersey custom AHR, mulai Rp85.000, minimal 5 pcs" width="1280" height="720" fetchpriority="high" decoding="sync" />',
+            '    <img src="/hero-poster-mobile-720.webp" alt="Jersey custom AHR, mulai Rp85.000, minimal 5 pcs" width="720" height="1280" fetchpriority="high" decoding="sync" />',
             '  </picture>',
-            '</div>',
             '</div>',
             '<script id="boot-hero-route">',
             '(function(){var path=(location.pathname||"/").replace(/\\/+$/,"")||"/";if(path==="/")return;var n=document.getElementById("boot-hero");if(n)n.remove();var r=document.getElementById("boot-hero-reserve");if(r)r.remove();var c=document.getElementById("boot-hero-css");if(c)c.remove();var links=document.querySelectorAll("link[rel=preload]");for(var i=0;i<links.length;i++){if((links[i].getAttribute("href")||"").indexOf("hero-poster")!==-1)links[i].remove()}})();',

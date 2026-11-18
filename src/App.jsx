@@ -427,22 +427,15 @@ function App() {
     }
     document.getElementById('boot-hero-reserve')?.remove()
     const image = boot.querySelector('img')
-    const source = boot.querySelector('source')
-    if (image) {
-      if (heroAltText) image.alt = heroAltText
-      if (heroPosterDesktopUrl && image.getAttribute('src') !== heroPosterDesktopUrl) {
-        image.src = heroPosterDesktopUrl
-      }
-    }
-    if (source && heroPosterMobileUrl) {
-      source.srcset = heroPosterMobileUrl
+    if (image && heroAltText) {
+      image.alt = heroAltText
     }
     if (boot.parentElement !== hero) {
       hero.prepend(boot)
       boot.classList.add('is-placed')
     }
     return undefined
-  }, [heroAltText, heroPosterDesktopUrl, heroPosterMobileUrl])
+  }, [heroAltText])
 
   useEffect(() => {
     if (typeof window === 'undefined') {
