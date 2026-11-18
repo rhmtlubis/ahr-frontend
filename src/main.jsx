@@ -66,10 +66,12 @@ function LegacyAdminRedirect() {
 }
 
 function RouteFallback() {
+  const path = (window.location.pathname || '/').replace(/\/+$/, '') || '/'
+  const isHome = path === '/'
   return (
     <div className="app-shell ahr-route-fallback" aria-busy="true">
       <div className="ahr-header-reserve" aria-hidden="true" />
-      <div className="ahr-hero-reserve" aria-hidden="true" />
+      {isHome ? null : <div className="ahr-hero-reserve" aria-hidden="true" />}
     </div>
   )
 }

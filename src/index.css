@@ -117,7 +117,7 @@ p {
 }
 .ahr-hero-reserve {
   min-height: clamp(440px, 62vw, 760px);
-  background: #022554;
+  background: transparent;
 }
 .ahr-route-fallback {
   min-height: 100svh;
