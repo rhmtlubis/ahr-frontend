@@ -14,12 +14,27 @@ export const OFFICIAL_FACTS = {
   csHours: '08.00–20.00 WIB',
 }
 
-// Meta beranda (approve Komisaris 29 Okt 2026): hanya data terverifikasi.
+// Meta beranda (ditambah penawaran resmi, approve Komisaris 18 Nov 2026 14:57 WIB).
+export const OFFICIAL_START_PRICE_LABEL = 'Rp85.000'
+export const OFFICIAL_START_PRICE_IDR = 85000
+export const OFFICIAL_OFFERS = [
+  'Harga mulai Rp85.000/pcs',
+  'Promo Beli 20 Gratis 1',
+  'Gratis desain & konsultasi',
+]
+export const OFFICIAL_OFFER_LINE =
+  'Harga mulai Rp85.000/pcs · Promo Beli 20 Gratis 1 · Gratis desain & konsultasi'
+
+export const OFFICIAL_HOME_TITLE =
+  'Jersey Custom Sublimasi & Konveksi | Mulai Rp85rb, Beli 20 Gratis 1'
+
 export const OFFICIAL_HOME_DESCRIPTION =
-  'Jersey custom full print min. 5 pcs, produksi 2–3 hari kerja setelah desain final & DP, 2x revisi gratis. Kirim ke seluruh Indonesia. CS WA 0877-1186-8290 (08.00–20.00 WIB).'
+  'Jersey custom mulai Rp85.000/pcs, promo Beli 20 Gratis 1, gratis desain & konsultasi. Minimal 5 pcs, produksi 2–3 hari kerja setelah desain final & DP. Kirim ke seluruh Indonesia. CS WA 0877-1186-8290 (08.00–20.00 WIB).'
 
 export const OFFICIAL_HOME_HEADLINE =
-  'Jersey full printing untuk tim dan komunitas, minimal 5 pcs, produksi 2–3 hari kerja.'
+  'Jersey custom untuk tim dan komunitas, mulai Rp85.000/pcs, minimal 5 pcs, produksi 2–3 hari kerja.'
+
+export const OFFICIAL_HOME_BADGE = 'Mulai Rp85rb · Beli 20 Gratis 1 · Min. 5 pcs, 2–3 hari kerja'
 
 const OFFICIAL_MOQ_ANSWER = 'Minimal order jersey custom 5 pcs.'
 const OFFICIAL_PRODUCTION_ANSWER =

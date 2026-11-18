@@ -8,6 +8,7 @@ import {
   b2bServicesByPath,
 } from './b2bLandingTrustContent.js'
 import { seoLandingPages } from './seoLandingPages.js'
+import { OFFICIAL_OFFERS, OFFICIAL_OFFER_LINE } from './officialFacts.js'
 export { sportLinkCards, priceGuideLink } from './homeSportLinks.js'
 
 const sharedKeywords = 'ahr corporation, jersey custom, konveksi jersey, printing jersey, vendor jersey, jersey tim, jersey komunitas, b2b apparel'
@@ -1007,4 +1008,126 @@ export const OWNER_OFFERS_20261118 = ['Harga mulai Rp85.000/pcs', 'Promo Beli 20
   const t = b2bLandingVariants['/tempat-bikin-jersey']
   t.heroOffers = OWNER_OFFERS_20261118
   t.prerender = { ...(t.prerender || {}), priceLead: `${OWNER_OFFERS_20261118.join(' · ')} · ${t.prerender.priceLead}` }
+}
+
+
+// SEO-FIX-20261118 (approve Komisaris 18 Nov 14:57 WIB): samakan penawaran resmi,
+// bedakan kata kunci utama antar LP, dan perkuat tautan internal. Tabel paket i18n tidak diubah.
+const OFFER_META =
+  'Mulai Rp85.000/pcs, Beli 20 Gratis 1, gratis desain & konsultasi, minimal 5 pcs, jadi 2–3 hari kerja.'
+
+const CROSS_LINKS = [
+  { label: 'Konveksi jersey custom untuk tim', href: '/konveksi-jersey-printing/' },
+  { label: 'Tempat bikin jersey di Bandung', href: '/tempat-bikin-jersey/' },
+  { label: 'Konveksi jersey Bandung', href: '/konveksi-jersey-bandung/' },
+  { label: 'Printing jersey sublimasi', href: '/printing-jersey/' },
+  { label: 'Pembuatan jersey custom', href: '/pembuatan-jersey/' },
+  { label: 'Jersey futsal custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey lari custom', href: '/jersey-lari-custom/' },
+  { label: 'Jersey basket custom', href: '/jersey-basket-custom-printing/' },
+  { label: 'Jersey printing Jakarta', href: '/jersey-printing-jakarta/' },
+  { label: 'Vendor jersey printing Bandung', href: '/vendor-jersey-printing-bandung/' },
+]
+
+function withCrossLinks(path, extras = []) {
+  const self = `${path}/`
+  const seen = new Set()
+  const out = []
+  for (const link of [...extras, ...CROSS_LINKS]) {
+    if (!link?.href || link.href === self || seen.has(link.href)) continue
+    seen.add(link.href)
+    out.push(link)
+  }
+  return out
+}
+
+function applyOfficialOfferToVariant(path, { title, description, heroTitle, badgeStrong = 'Mulai Rp85rb', badgeLight = 'Beli 20 Gratis 1' } = {}) {
+  const v = b2bLandingVariants[path]
+  if (!v) return
+  if (title) v.title = title
+  if (description) v.description = description
+  v.omitSchemaOffer = false
+  v.heroOffers = OFFICIAL_OFFERS
+  if (v.hero) {
+    v.hero = {
+      ...v.hero,
+      ...(heroTitle ? { title: heroTitle } : {}),
+    }
+  }
+  v.heroBadge = `${badgeStrong} · ${badgeLight}`
+  if (v.lean?.hero) {
+    v.lean.hero = { ...v.lean.hero, offers: OFFICIAL_OFFERS, badgeStrong, badgeLight }
+  }
+  v.prerender = {
+    ...(v.prerender || {}),
+    priceLead: `${OFFICIAL_OFFER_LINE} · Minimal 5 pcs · jadi 2–3 hari kerja · WhatsApp 0877-1186-8290`,
+  }
+  const hasPriceFaq = Array.isArray(v.faqs) && v.faqs.some((f) => /berapa harga/i.test(f.question || ''))
+  if (Array.isArray(v.faqs) && !hasPriceFaq) {
+    v.faqs = [
+      {
+        question: 'Berapa harga jersey custom?',
+        answer:
+          'Harga mulai Rp85.000/pcs; harga final tergantung bahan, jumlah, dan detail desain. Ada promo Beli 20 Gratis 1, desain dan konsultasi gratis. Kirim brief, penawaran kami kirim via WhatsApp.',
+      },
+      ...v.faqs,
+    ]
+  }
+}
+
+applyOfficialOfferToVariant('/konveksi-jersey-printing', {
+  title: 'Konveksi Jersey Custom Tim | Mulai Rp85rb, Min. 5 Pcs | AHR',
+  description: `Konveksi jersey custom untuk order tim, dari brief sampai kirim di workshop Katapang. ${OFFER_META} WhatsApp 0877-1186-8290.`,
+})
+applyOfficialOfferToVariant('/tempat-bikin-jersey', {
+  title: 'Tempat Bikin Jersey Custom Bandung | Mulai Rp85rb | AHR',
+  description: `Tempat bikin jersey custom di workshop Katapang, Bandung. ${OFFER_META} Chat WhatsApp.`,
+})
+applyOfficialOfferToVariant('/konveksi-jersey-bandung', {
+  title: 'Konveksi Jersey Bandung | Mulai Rp85rb, Min. 5 Pcs | AHR',
+  description: `Konveksi jersey Bandung di workshop sendiri Katapang. ${OFFER_META} Kirim nasional.`,
+  heroTitle: 'Konveksi Jersey Bandung — Workshop Sendiri di Katapang',
+})
+applyOfficialOfferToVariant('/jersey-futsal-custom', {
+  title: 'Jersey Futsal Custom | Mulai Rp85rb, Min. 5 Pcs | AHR',
+  description: `Bikin jersey futsal custom full print untuk tim dan komunitas. ${OFFER_META} Chat WhatsApp AHR.`,
+})
+applyOfficialOfferToVariant('/pembuatan-jersey', {
+  title: 'Pembuatan Jersey Custom | Mulai Rp85rb, MOQ 5 Pcs | AHR',
+  description: `Jasa pembuatan jersey custom dari desain sampai kirim. ${OFFER_META}`,
+  heroTitle: 'Pembuatan jersey custom — mulai Rp85.000, MOQ 5 pcs.',
+})
+applyOfficialOfferToVariant('/printing-jersey', {
+  title: 'Printing Jersey Sublimasi Full Print | Mulai Rp85rb | AHR',
+  description: `Jasa printing jersey sublimasi full print dry-fit di workshop sendiri. ${OFFER_META}`,
+})
+applyOfficialOfferToVariant('/jersey-lari-custom', {
+  title: 'Jersey Lari Custom | Mulai Rp85rb, Min. 5 Pcs | AHR',
+  description: `Jersey lari custom untuk running club dan event. ${OFFER_META}`,
+})
+applyOfficialOfferToVariant('/jersey-basket-custom-printing', {
+  title: 'Jersey Basket Custom Printing | Mulai Rp85rb, Min. 5 Pcs | AHR',
+  description: `Jersey basket custom printing untuk tim basket. ${OFFER_META}`,
+})
+applyOfficialOfferToVariant('/jersey-tim-komunitas', {
+  title: 'Jersey Tim & Komunitas Custom | Mulai Rp85rb, MOQ 5 Pcs | AHR',
+  description: `Buat jersey tim dan komunitas custom. ${OFFER_META}`,
+})
+applyOfficialOfferToVariant('/jersey-printing-jakarta', {
+  title: 'Jersey Printing Jakarta | Mulai Rp85rb, Kirim Jabodetabek | AHR',
+  description: `Jersey printing untuk tim Jakarta/Jabodetabek, diproduksi di Bandung. ${OFFER_META}`,
+  heroTitle: 'Jersey Printing Jakarta — Kirim ke Jabodetabek',
+})
+applyOfficialOfferToVariant('/vendor-jersey-printing-bandung', {
+  title: 'Vendor Jersey Printing Bandung | Mulai Rp85rb, MOQ 5 Pcs | AHR',
+  description: `Vendor jersey printing Bandung, workshop sendiri Katapang. ${OFFER_META}`,
+})
+applyOfficialOfferToVariant('/vendor-jersey-b2b', {
+  title: 'Vendor Jersey B2B | Mulai Rp85rb, Min. 5 Pcs | AHR',
+  description: `Vendor jersey B2B untuk perusahaan, sekolah, dan reseller. ${OFFER_META}`,
+})
+
+for (const path of Object.keys(b2bLandingVariants)) {
+  const v = b2bLandingVariants[path]
+  if (v) v.relatedLinks = withCrossLinks(path, v.relatedLinks || [])
 }

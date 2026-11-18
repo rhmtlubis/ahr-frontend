@@ -12,7 +12,7 @@ import { getPrivacyPolicyPlainParagraphs, privacyPolicy } from '../src/content/p
 import { fallbackSiteData, legacyProductRedirects } from './prerender-fallback-data.mjs'
 import { getCategoryRoute, getCategorySeoContent } from '../src/lib/categorySeo.js'
 import { articles as fallbackArticles } from '../src/content/articles.js'
-import { applyOfficialFacts, OFFICIAL_HOME_DESCRIPTION } from '../src/lib/officialFacts.js'
+import { applyOfficialFacts, OFFICIAL_HOME_DESCRIPTION, OFFICIAL_HOME_TITLE, OFFICIAL_HOME_BADGE } from '../src/lib/officialFacts.js'
 import { b2bLandingVariants, seoRelatedLinks, priceGuideLink } from '../src/lib/b2bLandingVariants.js'
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
 import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
@@ -335,7 +335,7 @@ async function main() {
       : {
           routePath: '/',
           filePath: indexPath,
-          title: 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja',
+          title: OFFICIAL_HOME_TITLE,
           // Meta beranda = data terverifikasi (approve Komisaris 29 Okt 2026), bukan subheadline CMS.
           description: OFFICIAL_HOME_DESCRIPTION,
           image: resolveAbsoluteUrl(siteData.defaultImage),
@@ -344,21 +344,24 @@ async function main() {
           bodyContent: buildHomepageBodyContent(siteData),
           // Poster hero ada di HTML pertama supaya LCP tidak menunggu bundle JS. Video tetap diputar React setelahnya.
           earlyHeadContent: [
-            '<link rel="preload" as="image" href="/hero-poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />',
-            '<link rel="preload" as="image" href="/hero-poster-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />',
+            '<link rel="preload" as="image" href="/hero-poster-mobile-540.webp" imagesrcset="/hero-poster-mobile-360.webp 360w, /hero-poster-mobile-540.webp 540w, /hero-poster-mobile-720.webp 720w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high" />',
+            '<link rel="preload" as="image" href="/hero-poster-desktop-960.webp" imagesrcset="/hero-poster-desktop-640.webp 640w, /hero-poster-desktop-960.webp 960w, /hero-poster-desktop-1280.webp 1280w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />',
           ].join('\n    '),
           headContent: [
-            '<style id="boot-hero-css">#boot-hero{position:fixed;z-index:0;left:0;right:0;top:96px;height:calc(100svh - 180px);overflow:hidden;pointer-events:none;background:#022554}#boot-hero img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}@media(min-width:768px){#boot-hero{top:118px;height:min(760px,62vw)}}#boot-hero.is-placed{position:absolute;inset:0;top:0;height:100%;width:100%}</style>',
+            '<style id="boot-hero-css">#boot-hero-reserve{position:relative;width:100%;height:calc(96px + clamp(440px,62vw,760px));background:#fff}#boot-hero{position:absolute;z-index:0;left:0;right:0;top:96px;height:clamp(440px,62vw,760px);overflow:hidden;pointer-events:none;background:#022554}#boot-hero img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}@media(min-width:768px){#boot-hero-reserve{height:calc(118px + min(760px,62vw))}#boot-hero{top:118px;height:min(760px,62vw)}}#boot-hero.is-placed{position:absolute;inset:0;top:0;height:100%;width:100%}</style>',
           ].join('\n    '),
           beforeRootContent: [
+            '<div id="boot-hero-reserve" aria-hidden="true">',
             '<div id="boot-hero">',
             '  <picture>',
-            '    <source media="(max-width: 767px)" srcset="/hero-poster-mobile.webp" />',
-            '    <img src="/hero-poster-desktop.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async" />',
+            '    <source media="(max-width: 767px)" srcset="/hero-poster-mobile-360.webp 360w, /hero-poster-mobile-540.webp 540w, /hero-poster-mobile-720.webp 720w" sizes="100vw" />',
+            '    <source media="(min-width: 768px)" srcset="/hero-poster-desktop-640.webp 640w, /hero-poster-desktop-960.webp 960w, /hero-poster-desktop-1280.webp 1280w" sizes="100vw" />',
+            '    <img src="/hero-poster-desktop-1280.webp" alt="Jersey custom AHR, mulai Rp85.000, minimal 5 pcs" width="1280" height="720" fetchpriority="high" decoding="sync" />',
             '  </picture>',
             '</div>',
+            '</div>',
             '<script id="boot-hero-route">',
-            '(function(){var path=(location.pathname||"/").replace(/\\/+$/,"")||"/";if(path==="/")return;var n=document.getElementById("boot-hero");if(n)n.remove();var c=document.getElementById("boot-hero-css");if(c)c.remove();var links=document.querySelectorAll("link[rel=preload]");for(var i=0;i<links.length;i++){if((links[i].getAttribute("href")||"").indexOf("hero-poster")!==-1)links[i].remove()}})();',
+            '(function(){var path=(location.pathname||"/").replace(/\\/+$/,"")||"/";if(path==="/")return;var n=document.getElementById("boot-hero");if(n)n.remove();var r=document.getElementById("boot-hero-reserve");if(r)r.remove();var c=document.getElementById("boot-hero-css");if(c)c.remove();var links=document.querySelectorAll("link[rel=preload]");for(var i=0;i<links.length;i++){if((links[i].getAttribute("href")||"").indexOf("hero-poster")!==-1)links[i].remove()}})();',
             '</script>',
           ].join('\n    '),
           jsonLd: [
@@ -777,7 +780,9 @@ function injectMetadata(template, page) {
   const canonicalUrl = toPublicUrl(canonicalPath)
   const fullTitle = page.fullTitle || `${page.title} | ${fallbackSiteData.siteName}`
   const locale = 'id_ID'
-  const robots = page.routePath === '/cart' ? 'noindex, nofollow' : 'index, follow'
+  const isPrivatePath = /^\/(cart|checkout|login|account|akun|keranjang|payment)(\/|$)/.test(page.routePath)
+  const isCopyProduct = /\/produk\/[^/]*-copy(?:-\d+)?$/.test(page.routePath)
+  const robots = page.robots || (isPrivatePath || isCopyProduct ? 'noindex, nofollow' : 'index, follow')
   const jsonLdMarkup = Array.isArray(page.jsonLd)
     ? page.jsonLd
         .filter(Boolean)
@@ -845,7 +850,14 @@ function injectMetadata(template, page) {
 
 function buildSitemap(pages) {
   const entries = pages
-    .filter((page) => page.routePath !== '/cart')
+    .filter((page) => {
+      const path = page.routePath || ''
+      const robots = page.robots || ''
+      if (path === '/cart' || path === '/404.html' || path === '/404') return false
+      if (/\/produk\/[^/]*-copy(?:-\d+)?$/.test(path)) return false
+      if (/(?:^|,)\s*noindex/i.test(robots)) return false
+      return true
+    })
     .map((page) => {
       const location = toPublicUrl(page.routePath)
       const changefreq = page.routePath.startsWith('/produk/') ? 'weekly' : page.routePath === '/' ? 'daily' : 'weekly'
@@ -916,6 +928,7 @@ function buildHomepageBodyContent(siteData) {
   return [
     '<section data-prerendered-seo hidden aria-hidden="true">',
     `  <h1>${escapeHtml(siteData.siteName)} - Jersey Custom Sublimasi dan Apparel Printing</h1>`,
+    `  <p>${escapeHtml(OFFICIAL_HOME_BADGE)}</p>`,
     `  <p>${escapeHtml(OFFICIAL_HOME_DESCRIPTION)}</p>`,
     '  <h2>Kategori dan Produk Utama</h2>',
     '  <ul>',

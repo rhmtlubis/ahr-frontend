@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Link from './components/routing/CanonicalLink.jsx'
 import { sportLinkCards, priceGuideLink } from './lib/homeSportLinks.js'
 import {
@@ -51,7 +51,7 @@ import { clearPersonalizationData, getPersonalizedProducts } from './lib/persona
 import { buildOrganizationStructuredData } from './lib/structuredData'
 import { getCategoryRoute } from './lib/categorySeo.js'
 import useDocumentTitle from './lib/useDocumentTitle'
-import { OFFICIAL_HOME_DESCRIPTION } from './lib/officialFacts'
+import { OFFICIAL_HOME_BADGE, OFFICIAL_HOME_DESCRIPTION, OFFICIAL_HOME_TITLE } from './lib/officialFacts'
 import { toCanonicalPath } from './lib/canonicalPath.js'
 
 const defaultLeadForm = {
@@ -293,7 +293,7 @@ function App() {
   useDocumentTitle(
     language === 'en'
       ? 'AHR Corporation Custom Sublimation Jerseys & Sportswear Manufacturer'
-      : 'Jersey Custom Sublimasi & Konveksi | Min. 5 Pcs, 2–3 Hari Kerja',
+      : OFFICIAL_HOME_TITLE,
     language === 'en'
       ? 'AHR Corporation produces custom sublimation jerseys, team uniforms, sportswear, and made-to-order apparel for clubs, schools, communities, and companies.'
       : OFFICIAL_HOME_DESCRIPTION,
@@ -419,12 +419,13 @@ function App() {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const boot = document.getElementById('boot-hero')
     const hero = document.getElementById('hero')
     if (!boot || !hero) {
       return undefined
     }
+    document.getElementById('boot-hero-reserve')?.remove()
     const image = boot.querySelector('img')
     const source = boot.querySelector('source')
     if (image) {
@@ -913,15 +914,24 @@ function App() {
           </h2>
           {typeof document !== 'undefined' && document.getElementById('boot-hero') ? null : (
             <picture className={shouldPlayHeroVideo ? 'hero-poster hero-poster-hidden' : 'hero-poster'}>
-              <source media="(max-width: 767px)" srcSet={heroPosterMobileUrl} />
+              <source
+                media="(max-width: 767px)"
+                srcSet="/hero-poster-mobile-360.webp 360w, /hero-poster-mobile-540.webp 540w, /hero-poster-mobile-720.webp 720w"
+                sizes="100vw"
+              />
+              <source
+                media="(min-width: 768px)"
+                srcSet="/hero-poster-desktop-640.webp 640w, /hero-poster-desktop-960.webp 960w, /hero-poster-desktop-1280.webp 1280w"
+                sizes="100vw"
+              />
               <img
                 className="hero-video hero-poster-media"
                 src={heroPosterDesktopUrl}
                 alt={heroAltText}
-                width="1440"
-                height="900"
+                width="1280"
+                height="720"
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 fetchPriority="high"
                 sizes="100vw"
               />
@@ -955,6 +965,7 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="hero-overlay" />
           <div className="hero-content">
+            <p className="hero-offer-badge">{OFFICIAL_HOME_BADGE}</p>
             <div className="hero-cta-row">
               <Link
                 className="cta-button cta-button-outline"

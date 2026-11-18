@@ -2,6 +2,7 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import NotFoundPage from './NotFoundPage.jsx'
 import './index.css'
 import './brands/css.css'
 import { CartProvider } from './lib/cart.jsx'
@@ -89,6 +90,7 @@ function AnalyticsRouteTracker() {
     const path = (location.pathname || '/').replace(/\/+$/, '') || '/'
     if (path !== '/') {
       document.getElementById('boot-hero')?.remove()
+      document.getElementById('boot-hero-reserve')?.remove()
       document.getElementById('boot-hero-css')?.remove()
     }
 
@@ -113,6 +115,7 @@ document.querySelectorAll('[data-seo-dup-h1]').forEach((node) => node.remove())
   const path = (window.location.pathname || '/').replace(/\/+$/, '') || '/'
   if (path !== '/') {
     document.getElementById('boot-hero')?.remove()
+    document.getElementById('boot-hero-reserve')?.remove()
     document.getElementById('boot-hero-css')?.remove()
   }
 }
@@ -176,12 +179,18 @@ createRoot(document.getElementById('root')).render(
               <Route path="/payment/pending" element={<PaymentResultPage status="pending" />} />
               <Route path="/payment/unfinish" element={<PaymentResultPage status="pending" />} />
               <Route path="/payment/error" element={<PaymentResultPage status="error" />} />
+              <Route path="/checkout" element={<Navigate to="/cart" replace />} />
+              <Route path="/login" element={<Navigate to="/akun" replace />} />
+              <Route path="/account" element={<Navigate to="/akun" replace />} />
+              <Route path="/keranjang" element={<Navigate to="/cart" replace />} />
               {isB2cOnlyStore() && isCssStore() ? (
                 <Route path="/" element={<CssHomePage />} />
               ) : isB2cOnlyStore() ? (
                 <Route path="/" element={<Navigate to="/all-products" replace />} />
-              ) : null}
-              <Route path="*" element={<App />} />
+              ) : (
+                <Route path="/" element={<App />} />
+              )}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </CartProvider>

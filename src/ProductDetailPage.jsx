@@ -133,6 +133,7 @@ export default function ProductDetailPage() {
         ? 'View custom jersey details, specifications, and ordering information from AHR.'
         : 'Lihat detail produk jersey custom, spesifikasi, dan informasi pemesanan dari AHR.',
     {
+      robots: /(?:^|-)copy(?:-\d+)?$/i.test(String(productSlug || '')) ? 'noindex, nofollow' : 'index, follow',
       canonicalPath: `/produk/${productSlug}`,
       image: product?.image || product?.gallery?.[0] || product?.featured_image?.url || '/og-preview.png',
       imageAlt: product?.name || 'Detail produk AHR',
