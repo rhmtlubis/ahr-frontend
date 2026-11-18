@@ -3833,7 +3833,7 @@ main {
   }
 
   .hero-content {
-    padding: 32px 16px calc(154px + env(safe-area-inset-bottom, 0px));
+    padding: 32px 16px calc(154px + var(--ahr-float-bar, 0px) + env(safe-area-inset-bottom, 0px));
   }
 
   .hero-content h1 {
@@ -4115,7 +4115,7 @@ main {
   }
 
   .hero-content {
-    padding: 16px 16px calc(154px + env(safe-area-inset-bottom, 0px));
+    padding: 16px 16px calc(154px + var(--ahr-float-bar, 0px) + env(safe-area-inset-bottom, 0px));
   }
 
   .about-visual-stack {
