@@ -36,6 +36,16 @@ export const OFFICIAL_HOME_HEADLINE =
 
 export const OFFICIAL_HOME_BADGE = 'Mulai Rp85rb · Beli 20 Gratis 1 · Min. 5 pcs, 2–3 hari kerja'
 
+export const OFFICIAL_ANNOUNCEMENT =
+  'Gratis desain & konsultasi · Beli 20 Gratis 1 · Kirim ke seluruh Indonesia'
+
+export const OFFICIAL_HOME_STATS = [
+  { value: 'Mulai Rp85rb', label: '/pcs' },
+  { value: 'Beli 20 Gratis 1', label: 'promo' },
+  { value: 'Min. 5 pcs', label: 'minimal order' },
+  { value: '2–3 hari kerja', label: 'estimasi produksi' },
+]
+
 const OFFICIAL_MOQ_ANSWER = 'Minimal order jersey custom 5 pcs.'
 const OFFICIAL_PRODUCTION_ANSWER =
   'Estimasi 2–3 hari kerja setelah desain final disetujui dan DP diterima. Deadline ketat bisa dikonfirmasi via WhatsApp.'
@@ -77,7 +87,28 @@ function fixStats(stats) {
   return out
 }
 
+const TICKER_PLACEHOLDER = /AHR Unified Homepage|Bulk order consultation and retail collection/i
+
+const SECTION_PLACEHOLDERS = {
+  unified_direction_eyebrow: [/unified direction/i, 'Arah layanan AHR'],
+  process_eyebrow: [/^bulk order process$/i, 'Proses pemesanan'],
+  final_cta_eyebrow: [/^final cta$/i, 'Siap order'],
+  quality_panel_title: [/^we offer quality$/i, 'Kualitas yang kami jaga'],
+  client_brands_eyebrow: [/^our client brands?$/i, 'Dipercaya klien'],
+}
+
+function sanitizeSectionContent(section) {
+  const out = { ...section }
+  for (const [key, [pattern, replacement]] of Object.entries(SECTION_PLACEHOLDERS)) {
+    if (pattern.test(String(out[key] || ''))) {
+      out[key] = replacement
+    }
+  }
+  return out
+}
+
 export function applyOfficialFacts(data) {
+
   if (!data || typeof data !== 'object') return data
   const next = { ...data }
   if (next.hero) {
@@ -96,6 +127,12 @@ export function applyOfficialFacts(data) {
     }
   }
   if (Array.isArray(next.faqs)) next.faqs = next.faqs.map(fixFaq)
+  if (TICKER_PLACEHOLDER.test(String(next.ticker || ''))) {
+    next.ticker = OFFICIAL_ANNOUNCEMENT
+  }
+  if (next.section_content && typeof next.section_content === 'object') {
+    next.section_content = sanitizeSectionContent(next.section_content)
+  }
   if (Array.isArray(next.pricing_packages)) {
     // Paket "1 pcs" bertentangan dengan MOQ 5 pcs. Harga paket tidak diubah (perlu konfirmasi Owner).
     next.pricing_packages = next.pricing_packages

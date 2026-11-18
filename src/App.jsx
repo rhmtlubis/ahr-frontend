@@ -51,7 +51,7 @@ import { clearPersonalizationData, getPersonalizedProducts } from './lib/persona
 import { buildOrganizationStructuredData } from './lib/structuredData'
 import { getCategoryRoute } from './lib/categorySeo.js'
 import useDocumentTitle from './lib/useDocumentTitle'
-import { OFFICIAL_HOME_BADGE, OFFICIAL_HOME_DESCRIPTION, OFFICIAL_HOME_TITLE } from './lib/officialFacts'
+import { OFFICIAL_HOME_DESCRIPTION, OFFICIAL_HOME_STATS, OFFICIAL_HOME_TITLE } from './lib/officialFacts'
 import { toCanonicalPath } from './lib/canonicalPath.js'
 
 const defaultLeadForm = {
@@ -160,7 +160,7 @@ function normalizeLandingPageContent(payload = {}, _homepageContent, language) {
     capabilities:
       guarantees.length > 0
         ? guarantees.map((item, index) => ({
-            title: trustBar[index] || `Keunggulan ${index + 1}`,
+            title: trustBar[index] || ['Garansi Akurasi', 'Arsip Aman', 'Estimasi Pasti', 'Administrasi Mudah'][index] || `Keunggulan ${index + 1}`,
             detail: item,
             icon: capabilityIcons[index % capabilityIcons.length],
           }))
@@ -997,7 +997,6 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="hero-overlay" />
           <div className="hero-content">
-            <p className="hero-offer-badge">{OFFICIAL_HOME_BADGE}</p>
             <div className="hero-cta-row">
               <Link
                 className="cta-button cta-button-outline"
@@ -1035,8 +1034,8 @@ function App() {
         </section>
 
         <section className="metrics-strip">
-          {landingPageContent.stats.map((item) => (
-            <article className="metric-card" key={item.label}>
+          {OFFICIAL_HOME_STATS.map((item) => (
+            <article className="metric-card" key={item.value}>
               <strong>{item.value}</strong>
               <span>{item.label}</span>
             </article>

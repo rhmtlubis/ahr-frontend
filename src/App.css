@@ -3833,7 +3833,7 @@ main {
   }
 
   .hero-content {
-    padding: 32px 16px 22px;
+    padding: 32px 16px calc(154px + env(safe-area-inset-bottom, 0px));
   }
 
   .hero-content h1 {
@@ -4115,7 +4115,7 @@ main {
   }
 
   .hero-content {
-    padding: 16px 16px 20px;
+    padding: 16px 16px calc(154px + env(safe-area-inset-bottom, 0px));
   }
 
   .about-visual-stack {
@@ -4153,8 +4153,9 @@ main {
   .hero-cta-row {
     width: 100%;
     margin-top: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
   }
 
@@ -4164,12 +4165,24 @@ main {
     align-items: flex-start;
   }
 
+  .hero-cta-row .cta-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
   .cta-button,
   .submit-button {
     width: 100%;
-    min-height: 42px;
-    padding: 0 14px;
-    font-size: 0.92rem;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.95rem;
+  }
+
+  .metric-card strong {
+    font-size: 1.2rem;
   }
 
   .product-media {
@@ -4448,14 +4461,22 @@ main {
   }
 
   .hero-cta-row {
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .hero-cta-row .cta-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
 
   .cta-button,
   .submit-button {
-    min-height: 40px;
-    padding: 0 10px;
-    font-size: 0.86rem;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.95rem;
   }
 
   .capability-card,
