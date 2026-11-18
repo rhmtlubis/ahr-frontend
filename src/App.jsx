@@ -438,6 +438,15 @@ function App() {
   }, [heroAltText])
 
   useEffect(() => {
+    const boot = document.getElementById('boot-hero')
+    if (!boot) {
+      return undefined
+    }
+    boot.classList.toggle('hero-poster-hidden', shouldPlayHeroVideo)
+    return undefined
+  }, [shouldPlayHeroVideo])
+
+  useEffect(() => {
     if (typeof window === 'undefined') {
       return undefined
     }

@@ -888,6 +888,15 @@ main {
   visibility: hidden;
 }
 
+#boot-hero.is-placed {
+  z-index: 0;
+}
+
+#boot-hero.hero-poster-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .hero-overlay {
   background:
     linear-gradient(90deg, rgba(2, 37, 84, 0.8) 0%, rgba(2, 37, 84, 0.4) 35%, rgba(2, 37, 84, 0.14) 100%),
