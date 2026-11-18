@@ -924,3 +924,66 @@ b2bLandingVariants['/vendor-jersey-printing-bandung'].relatedLinks = [
   { label: 'Printing Jersey', href: '/printing-jersey/' },
   ...seoRelatedLinks.filter((link) => link.href !== '/vendor-jersey-printing-bandung/'),
 ]
+
+// Relevansi LP iklan Search B2B (approve Owner 18 Nov 2026 10:12 WIB).
+// Hanya klaim terverifikasi: MOQ 5 pcs, jadi 2–3 hari kerja, workshop sendiri Katapang. Tanpa harga/promo/gratis desain.
+{
+  const k = b2bLandingVariants['/konveksi-jersey-printing']
+  k.title = 'Konveksi & Printing Jersey Custom Tim | Min. 5 Pcs, 2–3 Hari Kerja | AHR'
+  k.description =
+    'Tempat bikin jersey custom untuk tim: printing sublimasi, jahit, dan QC di workshop sendiri Katapang, Kabupaten Bandung. Minimal 5 pcs, jadi 2–3 hari kerja. WhatsApp 0877-1186-8290.'
+  k.schemaName = 'Konveksi & Printing Jersey Custom untuk Tim, Minimal 5 Pcs'
+  k.hero = {
+    ...k.hero,
+    title: 'Konveksi & Printing Jersey Custom untuk Tim, Minimal 5 Pcs',
+    body: 'Tempat bikin jersey custom untuk tim: konsultasi, mockup, printing sublimasi, jahit, dan QC satu atap di workshop sendiri Katapang, Kabupaten Bandung. Minimal 5 pcs, jadi 2–3 hari kerja setelah desain disetujui.',
+  }
+  k.lean.hero = {
+    ...k.lean.hero,
+    titleStrong: 'Konveksi & Printing Jersey Custom',
+    titleLight: 'untuk Tim, Minimal 5 Pcs',
+    subtitle:
+      'Tempat bikin jersey untuk tim: printing sublimasi, jahit, dan QC di workshop sendiri Katapang, Kabupaten Bandung. Jadi 2–3 hari kerja setelah desain disetujui.',
+    badgeStrong: 'Min. 5 pcs',
+    badgeLight: 'jadi 2–3 hari kerja',
+  }
+  k.highlights = k.highlights.map((h) =>
+    h.title === 'Workshop sendiri'
+      ? { ...h, detail: 'Katapang, Kabupaten Bandung. Kunjungi dengan janji temu via WhatsApp.' }
+      : h,
+  )
+  k.lean.benefits = {
+    ...k.lean.benefits,
+    items: k.lean.benefits.items.map((i) =>
+      i.icon === 'print' ? { ...i, detail: 'Warna menyatu ke serat kain dry-fit, dicetak di workshop sendiri.' } : i,
+    ),
+  }
+  k.faqs = k.faqs.map((f) =>
+    f.question.startsWith('Apa bedanya')
+      ? {
+          question: 'Apakah printing jersey dikerjakan sendiri?',
+          answer:
+            'Ya. Printing full print sublimasi, jahit, dan QC dikerjakan di workshop sendiri Katapang, Kabupaten Bandung, lalu dikirim via ekspedisi.',
+        }
+      : f,
+  )
+  k.prerender = {
+    ...k.prerender,
+    priceLead: 'Minimal 5 pcs · jadi 2–3 hari kerja · printing sublimasi di workshop Katapang · WhatsApp 0877-1186-8290',
+  }
+
+  const t = b2bLandingVariants['/tempat-bikin-jersey']
+  t.heroBadge = QS_DIFFERENTIATOR
+  t.tracking = {
+    utmSource: 'google',
+    utmMedium: 'cpc',
+    utmCampaign: 'ahr_search_b2b',
+    utmContent: 'lp_tempat_bikin_jersey',
+    waIntro: 'Halo AHR, saya mau bikin jersey custom (min. 5 pcs).',
+  }
+  t.portfolioItems = b2bProductionPhotos
+  t.prerender = {
+    ...(t.prerender || {}),
+    priceLead: `${QS_DIFFERENTIATOR} · CS WhatsApp 0877-1186-8290 (08.00–20.00 WIB)`,
+  }
+}
