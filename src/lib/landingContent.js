@@ -88,23 +88,74 @@ function appendArticleFooterGroup(groups = [], locale = 'id') {
   ]
 }
 
-// Tautan internal ke LP SEO organik (approve Komisaris 29 Okt 2026).
+// Tautan internal ke LP SEO organik (approve Komisaris 29 Okt 2026; dilengkapi jenis jersey 18 Nov 2026).
+const SPORT_TYPE_LINKS = [
+  { label: 'Konveksi Jersey Printing', href: '/konveksi-jersey-printing/' },
+  { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey Sepak Bola Custom', href: '/jersey-sepak-bola-custom/' },
+  { label: 'Jersey Basket Custom', href: '/jersey-basket-custom-printing/' },
+  { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
+  { label: 'Jersey Badminton Custom', href: '/jersey-badminton-custom/' },
+]
+
+function upsertLinks(existing = [], extras = []) {
+  const seen = new Set(existing.map((link) => String(link?.href || '')))
+  const next = [...existing]
+  for (const link of extras) {
+    if (!link?.href || seen.has(link.href)) continue
+    seen.add(link.href)
+    next.push(link)
+  }
+  return next
+}
+
 function appendSportLandingFooterGroup(groups = []) {
-  if (isCssStore() || groups.some((group) => (group.links || []).some((link) => String(link?.href || '').includes('jersey-futsal-custom')))) {
+  if (isCssStore()) {
     return groups
   }
+  let found = false
+  const next = groups.map((group) => {
+    const links = group.links || []
+    const isSportGroup = links.some((link) =>
+      /jersey-(futsal|lari|basket|sepak-bola|badminton)-custom/.test(String(link?.href || '')),
+    )
+    if (!isSportGroup) return group
+    found = true
+    return { ...group, links: upsertLinks(links, SPORT_TYPE_LINKS) }
+  })
+  if (found) return next
   return [
     ...groups,
     {
       title: 'Jersey Custom',
-      links: [
-        { label: 'Konveksi Jersey Printing', href: '/konveksi-jersey-printing/' },
-        { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
-        { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
-        { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
-      ],
+      links: SPORT_TYPE_LINKS,
     },
   ]
+}
+
+function appendSportTypeNavColumn(groups = []) {
+  if (isCssStore()) return groups
+  return groups.map((group) => {
+    if (group.id !== 'custom-jersey') return group
+    const typeLinks = SPORT_TYPE_LINKS.filter((link) => link.href !== '/konveksi-jersey-printing/')
+    let upserted = false
+    const columns = (group.columns || []).map((column) => {
+      const hasType = (column.links || []).some((link) =>
+        /jersey-(futsal|lari|basket|sepak-bola|badminton)-custom/.test(String(link?.href || '')),
+      )
+      if (!hasType) return column
+      upserted = true
+      return { ...column, links: upsertLinks(column.links || [], typeLinks) }
+    })
+    if (upserted) return { ...group, columns }
+    if ((group.columns || []).some((column) => (column.links || []).some((link) => String(link?.href || '').includes('jersey-sepak-bola-custom')))) {
+      return group
+    }
+    return {
+      ...group,
+      columns: [...(group.columns || []), { title: 'Jenis Jersey', links: typeLinks }],
+    }
+  })
 }
 
 function appendInternationalShippingFooterLink(groups = [], locale = 'id') {
@@ -237,7 +288,7 @@ export function getLandingChromeContent(payload = {}, options = {}) {
     navGroups: isCssStore()
       ? []
       : Array.isArray(payload.nav_groups) && payload.nav_groups.length > 0
-        ? filterB2cNavGroups(normalizeNavGroups(payload.nav_groups, hashPrefix))
+        ? appendSportTypeNavColumn(filterB2cNavGroups(normalizeNavGroups(payload.nav_groups, hashPrefix)))
         : [],
     utilityMessage: isCssStore() ? '' : payload.utility_message || '',
     ticker: isCssStore() ? '' : payload.ticker || '',

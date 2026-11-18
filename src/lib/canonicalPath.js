@@ -22,8 +22,10 @@ const CANONICAL_SLASH_SEGMENTS = new Set([
   'kontak-kerja-sama',
   'konveksi-jersey-printing',
   'jersey-futsal-custom',
+  'jersey-sepak-bola-custom',
   'jersey-lari-custom',
   'jersey-basket-custom-printing',
+  'jersey-badminton-custom',
 ])
 
 export function toCanonicalPath(href) {

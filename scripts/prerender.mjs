@@ -387,8 +387,10 @@ async function main() {
     makeB2bAdsPage('/vendor-jersey-printing-bandung', 'Vendor Jersey Printing Bandung'),
     makeB2bAdsPage('/jersey-printing-jakarta', 'Jersey Printing Jakarta'),
     makeB2bAdsPage('/jersey-futsal-custom', 'Jersey Futsal Custom'),
+    makeB2bAdsPage('/jersey-sepak-bola-custom', 'Jersey Sepak Bola Custom'),
     makeB2bAdsPage('/jersey-lari-custom', 'Jersey Lari Custom'),
     makeB2bAdsPage('/jersey-basket-custom-printing', 'Jersey Basket Custom untuk Tim Basket'),
+    makeB2bAdsPage('/jersey-badminton-custom', 'Jersey Badminton Custom'),
     {
       routePath: '/all-products',
       filePath: path.join(distRoot, 'all-products', 'index.html'),
@@ -1032,8 +1034,10 @@ function buildArticleBodyContent(article) {
   const jerseyLinks = [
     { href: '/konveksi-jersey-printing/', label: 'Konveksi Jersey Printing' },
     { href: '/jersey-futsal-custom/', label: 'Jersey Futsal Custom' },
+    { href: '/jersey-sepak-bola-custom/', label: 'Jersey Sepak Bola Custom' },
     { href: '/jersey-lari-custom/', label: 'Jersey Lari Custom' },
     { href: '/jersey-basket-custom-printing/', label: 'Jersey Basket Custom Printing' },
+    { href: '/jersey-badminton-custom/', label: 'Jersey Badminton Custom' },
   ]
   return [
     '<article data-prerendered-seo hidden aria-hidden="true">',

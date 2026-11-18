@@ -4,6 +4,8 @@ import './B2BLeanLanding.css'
 import CookieSettingsLink from '../layout/CookieSettingsLink.jsx'
 import { sportLinkCards, priceGuideLink } from '../../lib/homeSportLinks.js'
 import { toCanonicalPath } from '../../lib/canonicalPath.js'
+import SocialProofSection from '../social/SocialProofSection.jsx'
+import '../social/SocialProofSection.css'
 
 const BENEFIT_ICONS = {
   moq: 'M4 7h16M4 12h16M4 17h10',
@@ -336,6 +338,18 @@ export default function B2BLeanLanding({
           </div>
         </section>
 
+        {variant.showSocialProof ? (
+          <section className="lv2-section lv2-section--white" id="bukti-sosial-wrap" aria-label="Bukti sosial">
+            <div className="lv2-wrap">
+              <SocialProofSection
+                showGallery={false}
+                heading="Dipercaya klien dan komunitas yang sudah order"
+                lead="Logo klien dan testimoni berasal dari data resmi di situs AHR. Foto proses produksi ada di galeri di atas."
+              />
+            </div>
+          </section>
+        ) : null}
+
         {lean.proof?.video ? (
           <section className="lv2-section lv2-section--white" id="produksi" aria-labelledby="lv2-proof-title">
             <div className="lv2-wrap lv2-proof">
@@ -386,7 +400,9 @@ export default function B2BLeanLanding({
                 </h2>
               </div>
               <ul className="lv2-benefits lv2-sport-links">
-                {sportLinkCards.map((link) => (
+                {sportLinkCards
+                  .filter((link) => toCanonicalPath(link.href) !== toCanonicalPath(`${variant.canonicalPath || ''}/`))
+                  .map((link) => (
                   <li className="lv2-benefit" key={link.href}>
                     <a href={toCanonicalPath(link.href)}>
                       <h3>{link.label}</h3>

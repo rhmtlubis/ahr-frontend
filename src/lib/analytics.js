@@ -205,7 +205,7 @@ function applyEnhancedConversionUserData() {
 // (consent default, config, page_view, conversion), lalu diproses begitu script dimuat:
 // pada interaksi pertama (pointerdown/keydown/scroll/touchstart) atau paling lambat 3,5 detik
 // setelah event load. Halaman non-B2B tetap memuat gtag seketika seperti sebelumnya.
-const B2B_GTAG_DEFER_PATTERN = /^\/(b2b|kontak-kerja-sama|vendor-jersey-b2b|konveksi-jersey-printing|pembuatan-jersey|printing-jersey|tempat-bikin-jersey|jersey-tim-komunitas|konveksi-jersey-bandung|vendor-jersey-printing-bandung|jersey-printing-jakarta|jersey-futsal-custom|jersey-lari-custom|jersey-basket-custom-printing)(\/|$)/i
+const B2B_GTAG_DEFER_PATTERN = /^\/(b2b|kontak-kerja-sama|vendor-jersey-b2b|konveksi-jersey-printing|pembuatan-jersey|printing-jersey|tempat-bikin-jersey|jersey-tim-komunitas|konveksi-jersey-bandung|vendor-jersey-printing-bandung|jersey-printing-jakarta|jersey-futsal-custom|jersey-sepak-bola-custom|jersey-lari-custom|jersey-basket-custom-printing|jersey-badminton-custom)(\/|$)/i
 const B2B_GTAG_DEFER_MS = 3500
 
 function appendGtagScript(script) {

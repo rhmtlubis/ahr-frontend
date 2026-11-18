@@ -232,8 +232,10 @@ function ArticleDetailPage() {
                 {[
                   { href: '/konveksi-jersey-printing/', label: 'Konveksi Jersey Printing' },
                   { href: '/jersey-futsal-custom/', label: 'Jersey Futsal Custom' },
+                  { href: '/jersey-sepak-bola-custom/', label: 'Jersey Sepak Bola Custom' },
                   { href: '/jersey-lari-custom/', label: 'Jersey Lari Custom' },
                   { href: '/jersey-basket-custom-printing/', label: 'Jersey Basket Custom Printing' },
+                  { href: '/jersey-badminton-custom/', label: 'Jersey Badminton Custom' },
                 ].map((item) => (
                   <Link className="article-sidebar-item" to={item.href} key={item.href}>
                     <div>

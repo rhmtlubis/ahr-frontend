@@ -8,6 +8,8 @@ import {
   b2bServicesByPath,
 } from './b2bLandingTrustContent.js'
 import { seoLandingPages } from './seoLandingPages.js'
+import { extraSportLandingPages } from './seoSportLandingPages.js'
+import { buildFaqJsonLd } from './realSocialProof.js'
 import { OFFICIAL_OFFERS, OFFICIAL_OFFER_LINE } from './officialFacts.js'
 export { sportLinkCards, priceGuideLink } from './homeSportLinks.js'
 
@@ -756,8 +758,11 @@ Object.entries(qsOverrides).forEach(([path, o]) => {
 export const seoRelatedLinks = [
   { label: 'Konveksi Jersey Printing', href: '/konveksi-jersey-printing/' },
   { label: 'Jersey Futsal Custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey Sepak Bola Custom', href: '/jersey-sepak-bola-custom/' },
   { label: 'Jersey Lari Custom', href: '/jersey-lari-custom/' },
   { label: 'Jersey Basket Custom Printing', href: '/jersey-basket-custom-printing/' },
+  { label: 'Jersey Badminton Custom', href: '/jersey-badminton-custom/' },
+  { label: 'Katalog jersey custom', href: '/all-products/' },
   { label: 'Vendor Jersey Printing Bandung', href: '/vendor-jersey-printing-bandung/' },
   { label: 'Panduan harga jersey printing 2026', href: '/artikel/harga-bikin-jersey-custom-2026/' },
   { label: 'Cara memilih bahan jersey', href: '/artikel/cara-memilih-bahan-jersey-untuk-komunitas-dan-event/' },
@@ -765,7 +770,8 @@ export const seoRelatedLinks = [
 ]
 b2bLandingVariants['/konveksi-jersey-printing'].relatedLinks = seoRelatedLinks
 // Tautan olahraga ada di homeSportLinks.js supaya beranda tidak ikut mengunduh modul ini.
-Object.entries(seoLandingPages).forEach(([path, page]) => {
+const allSeoLandingPages = { ...seoLandingPages, ...extraSportLandingPages }
+Object.entries(allSeoLandingPages).forEach(([path, page]) => {
   const base = structuredClone(b2bLandingVariants['/konveksi-jersey-printing'])
   const words = page.h1.split(' ')
   const cut = Math.max(1, words.findIndex((w) => /^untuk$/i.test(w)))
@@ -1023,8 +1029,11 @@ const CROSS_LINKS = [
   { label: 'Printing jersey sublimasi', href: '/printing-jersey/' },
   { label: 'Pembuatan jersey custom', href: '/pembuatan-jersey/' },
   { label: 'Jersey futsal custom', href: '/jersey-futsal-custom/' },
+  { label: 'Jersey sepak bola custom', href: '/jersey-sepak-bola-custom/' },
   { label: 'Jersey lari custom', href: '/jersey-lari-custom/' },
   { label: 'Jersey basket custom', href: '/jersey-basket-custom-printing/' },
+  { label: 'Jersey badminton custom', href: '/jersey-badminton-custom/' },
+  { label: 'Katalog jersey custom', href: '/all-products/' },
   { label: 'Jersey printing Jakarta', href: '/jersey-printing-jakarta/' },
   { label: 'Vendor jersey printing Bandung', href: '/vendor-jersey-printing-bandung/' },
 ]
@@ -1089,8 +1098,9 @@ applyOfficialOfferToVariant('/konveksi-jersey-bandung', {
   heroTitle: 'Konveksi Jersey Bandung — Workshop Sendiri di Katapang',
 })
 applyOfficialOfferToVariant('/jersey-futsal-custom', {
-  title: 'Jersey Futsal Custom | Mulai Rp85rb, Min. 5 Pcs | AHR',
-  description: `Bikin jersey futsal custom full print untuk tim dan komunitas. ${OFFER_META} Chat WhatsApp AHR.`,
+  title: 'Jersey Futsal Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+  description: `Bikin jersey futsal custom full print untuk tim dan komunitas di Bandung. ${OFFER_META} Chat WhatsApp AHR.`,
+  heroTitle: 'Bikin Jersey Futsal Custom untuk Tim dan Komunitas di Bandung',
 })
 applyOfficialOfferToVariant('/pembuatan-jersey', {
   title: 'Pembuatan Jersey Custom | Mulai Rp85rb, MOQ 5 Pcs | AHR',
@@ -1102,12 +1112,24 @@ applyOfficialOfferToVariant('/printing-jersey', {
   description: `Jasa printing jersey sublimasi full print dry-fit di workshop sendiri. ${OFFER_META}`,
 })
 applyOfficialOfferToVariant('/jersey-lari-custom', {
-  title: 'Jersey Lari Custom | Mulai Rp85rb, Min. 5 Pcs | AHR',
-  description: `Jersey lari custom untuk running club dan event. ${OFFER_META}`,
+  title: 'Jersey Lari Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+  description: `Jersey lari custom untuk running club dan event, produksi Bandung. ${OFFER_META}`,
+  heroTitle: 'Jersey Lari Custom untuk Running Club dan Event, Produksi Bandung',
 })
 applyOfficialOfferToVariant('/jersey-basket-custom-printing', {
-  title: 'Jersey Basket Custom Printing | Mulai Rp85rb, Min. 5 Pcs | AHR',
-  description: `Jersey basket custom printing untuk tim basket. ${OFFER_META}`,
+  title: 'Jersey Basket Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+  description: `Jersey basket custom printing untuk tim basket, produksi Bandung. ${OFFER_META}`,
+  heroTitle: 'Jersey Basket Custom untuk Tim Basket, Produksi Bandung',
+})
+applyOfficialOfferToVariant('/jersey-sepak-bola-custom', {
+  title: 'Jersey Sepak Bola Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+  description: `Bikin jersey sepak bola custom full print untuk klub, sekolah, dan komunitas di Bandung. ${OFFER_META}`,
+  heroTitle: 'Jersey Sepak Bola Custom untuk Klub, Sekolah, dan Komunitas',
+})
+applyOfficialOfferToVariant('/jersey-badminton-custom', {
+  title: 'Jersey Badminton Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+  description: `Bikin jersey badminton custom yang ringan untuk klub dan event, produksi Bandung. ${OFFER_META}`,
+  heroTitle: 'Jersey Badminton Custom untuk Klub, Event, dan Komunitas',
 })
 applyOfficialOfferToVariant('/jersey-tim-komunitas', {
   title: 'Jersey Tim & Komunitas Custom | Mulai Rp85rb, MOQ 5 Pcs | AHR',
@@ -1127,7 +1149,79 @@ applyOfficialOfferToVariant('/vendor-jersey-b2b', {
   description: `Vendor jersey B2B untuk perusahaan, sekolah, dan reseller. ${OFFER_META}`,
 })
 
+
 for (const path of Object.keys(b2bLandingVariants)) {
   const v = b2bLandingVariants[path]
   if (v) v.relatedLinks = withCrossLinks(path, v.relatedLinks || [])
 }
+
+// SEO-FIX 18 Nov 2026 16:46 WIB: perkuat 3 LP jenis + 2 LP baru, bukti sosial nyata, FAQ 5–6 + FAQPage.
+const SPORT_TYPE_PATHS = [
+  '/jersey-futsal-custom',
+  '/jersey-sepak-bola-custom',
+  '/jersey-lari-custom',
+  '/jersey-basket-custom-printing',
+  '/jersey-badminton-custom',
+]
+
+const SPORT_TYPE_FAQS = {
+  '/jersey-futsal-custom': [
+    { question: 'Berapa harga jersey futsal custom?', answer: 'Harga mulai Rp85.000/pcs; harga final tergantung bahan, jumlah, dan detail desain. Ada promo Beli 20 Gratis 1, desain dan konsultasi gratis. Kirim brief, penawaran kami kirim via WhatsApp.' },
+    { question: 'Berapa minimal order untuk bikin jersey futsal custom?', answer: 'Minimal order 5 pcs, cocok untuk tim inti futsal maupun tim dengan pemain cadangan. Promo Beli 20 Gratis 1 berlaku untuk pesanan yang memenuhi syarat promo.' },
+    { question: 'Berapa lama proses pembuatan jersey futsal?', answer: 'Setelah desain final disetujui dan DP diterima, produksi biasa 2–3 hari kerja. Jadwal padat akan kami sampaikan di awal.' },
+    { question: 'Apakah tim kami harus punya desain sendiri?', answer: 'Tidak harus. Cukup kirim logo tim dan referensi warna; desain dibantu tim kami sampai mockup siap disetujui. Desain dan konsultasi gratis.' },
+    { question: 'Apakah nama dan nomor punggung tiap pemain bisa berbeda?', answer: 'Bisa. Kirim daftar nama, nomor punggung, dan ukuran setiap pemain, lalu semuanya kami sesuaikan pada desain full print.' },
+    { question: 'Bagaimana cara mulai order jersey futsal custom?', answer: 'Kirim brief ke WhatsApp: jumlah, ukuran, deadline, dan referensi desain. Mockup dan konsultasi gratis.' },
+  ],
+  '/jersey-lari-custom': [
+    { question: 'Berapa harga jersey lari custom?', answer: 'Harga mulai Rp85.000/pcs; harga final tergantung bahan, jumlah, dan detail desain. Ada promo Beli 20 Gratis 1, desain dan konsultasi gratis. Kirim brief, penawaran kami kirim via WhatsApp.' },
+    { question: 'Berapa minimal order jersey lari custom?', answer: 'Minimal 5 pcs. Untuk event atau club dengan peserta banyak, rekap ukuran bisa dikirim bertahap. Promo Beli 20 Gratis 1 berlaku sesuai syarat promo.' },
+    { question: 'Berapa lama produksi jersey lari custom?', answer: 'Setelah desain dan DP disetujui, produksi biasa 2–3 hari kerja. Untuk race pack, sampaikan tanggal event di awal.' },
+    { question: 'Bahan apa yang dipakai untuk jersey lari?', answer: 'Kami sarankan bahan jersey sport yang ringan dan cepat kering agar nyaman dipakai long run maupun race. Pilihan final menyesuaikan budget dan cuaca.' },
+    { question: 'Apakah nama, bib, atau logo sponsor bisa berbeda per peserta?', answer: 'Bisa. Kirim daftar nama atau nomor, ukuran, dan kebutuhan sponsor. Kami sesuaikan di mockup sebelum print.' },
+    { question: 'Bagaimana cara mulai order jersey lari custom?', answer: 'Kirim brief ke WhatsApp: jumlah, ukuran, deadline event, dan referensi desain. Mockup dan konsultasi gratis.' },
+  ],
+  '/jersey-basket-custom-printing': [
+    { question: 'Berapa harga jersey basket custom?', answer: 'Harga mulai Rp85.000/pcs; harga final tergantung bahan, jumlah, dan detail desain. Ada promo Beli 20 Gratis 1, desain dan konsultasi gratis. Kirim brief, penawaran kami kirim via WhatsApp.' },
+    { question: 'Berapa minimal order jersey basket custom?', answer: 'Minimal 5 pcs. Promo Beli 20 Gratis 1 berlaku untuk pesanan yang memenuhi syarat promo.' },
+    { question: 'Berapa lama produksi jersey basket custom?', answer: 'Setelah desain dan DP disetujui, produksi biasa 2–3 hari kerja. Sisakan waktu kirim sebelum jadwal pertandingan.' },
+    { question: 'Bahan dan printing apa yang dipakai untuk jersey basket?', answer: 'Printing memakai sublimasi full print agar nomor, nama, dan sponsor meresap ke kain. Bahan jersey sport dipilih agar nyaman saat lari dan lompat; ukuran pemain basket sering lebih besar, jadi rekap ukuran tiap pemain penting.' },
+    { question: 'Apakah nomor dan nama pemain bisa berbeda-beda?', answer: 'Bisa. Nomor harus kontras agar mudah dibaca wasit. Kirim daftar nama, nomor, dan ukuran sebelum desain final.' },
+    { question: 'Bagaimana cara mulai order jersey basket custom?', answer: 'Kirim brief ke WhatsApp: jumlah, ukuran, deadline, dan referensi desain. Mockup dan konsultasi gratis.' },
+  ],
+}
+
+const SPORT_ARTICLE_LINKS = `
+<p><strong>Penawaran resmi:</strong> Mulai Rp85.000/pcs, Beli 20 Gratis 1, gratis desain &amp; konsultasi, minimal 5 pcs, jadi 2–3 hari kerja. Produksi di workshop Katapang, Bandung.</p>
+<p>Lihat juga <a href="/konveksi-jersey-printing/">konveksi jersey custom</a>, <a href="/jersey-futsal-custom/">jersey futsal custom</a>, <a href="/jersey-sepak-bola-custom/">jersey sepak bola custom</a>, <a href="/jersey-basket-custom-printing/">jersey basket custom</a>, <a href="/jersey-lari-custom/">jersey lari custom</a>, <a href="/jersey-badminton-custom/">jersey badminton custom</a>, dan <a href="/all-products/">katalog jersey</a>.</p>
+`
+
+for (const path of SPORT_TYPE_PATHS) {
+  const v = b2bLandingVariants[path]
+  if (!v) continue
+  v.showSportLinks = true
+  v.showSocialProof = true
+  if (SPORT_TYPE_FAQS[path]) {
+    v.faqs = SPORT_TYPE_FAQS[path]
+  }
+  if (Array.isArray(v.faqs) && v.faqs.length > 6) {
+    v.faqs = v.faqs.slice(0, 6)
+  }
+  v.faqJsonLd = buildFaqJsonLd(v.faqs)
+  if (v.seoArticle?.html && !v.seoArticle.html.includes('Penawaran resmi:')) {
+    v.seoArticle = { ...v.seoArticle, html: `${v.seoArticle.html}${SPORT_ARTICLE_LINKS}` }
+  }
+  if (v.hero && v.hero.title) {
+    const words = v.hero.title.split(' ')
+    const cut = Math.max(1, words.findIndex((w) => /^untuk$/i.test(w)))
+    if (v.lean?.hero) {
+      v.lean.hero = {
+        ...v.lean.hero,
+        titleStrong: words.slice(0, cut).join(' '),
+        titleLight: words.slice(cut).join(' '),
+      }
+    }
+  }
+}
+
+b2bLandingVariants['/konveksi-jersey-printing'].showSportLinks = true

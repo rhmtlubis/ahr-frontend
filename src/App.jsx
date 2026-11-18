@@ -24,6 +24,8 @@ import {
   Truck,
 } from 'lucide-react'
 import './App.css'
+import SocialProofSection from './components/social/SocialProofSection.jsx'
+import './components/social/SocialProofSection.css'
 import { initializeAnalytics, trackEvent, trackPageView, updateConsent, buildGa4ItemFromProduct, trackEcommerceEvent } from './lib/analytics'
 import { fetchCatalogLandingPage, getApiUrl, saveCatalogLead } from './lib/api'
 import { getAttributionParams } from './lib/attribution'
@@ -1239,6 +1241,15 @@ function App() {
               })}
             </div>
           </div>
+
+          <SocialProofSection
+            brands={landingPageContent.clientBrands}
+            testimonials={landingPageContent.testimonials}
+            showLogos={false}
+            heading="Testimoni klien dan galeri produksi di workshop"
+            kicker="Bukti sosial"
+            lead="Testimoni diambil dari data resmi CMS beranda AHR. Foto adalah proses dan hasil produksi di workshop Katapang. Kami tidak menampilkan rating atau kutipan yang tidak terverifikasi."
+          />
         </section>
 
         <section className="content-block section-soft process-layout" id="process" data-reveal>
