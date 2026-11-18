@@ -328,7 +328,6 @@ function App() {
   })
   const [animationsReady, setAnimationsReady] = useState(false)
   const [shouldPlayHeroVideo, setShouldPlayHeroVideo] = useState(false)
-  const [showHeroVideoHint, setShowHeroVideoHint] = useState(false)
   const heroVideoRef = useRef(null)
   const landingPageContent = landingPageContentState ?? getEmptyLandingPageContent()
   const contactProfile = landingPageContent.brand
@@ -451,69 +450,92 @@ function App() {
       return undefined
     }
 
-    const tryPlay = () => {
-      const video = heroVideoRef.current
+    const video = heroVideoRef.current
+    if (!video) {
+      return undefined
+    }
 
-      if (!video || !video.paused) {
+    const armAutoplayAttrs = () => {
+      video.defaultMuted = true
+      video.muted = true
+      video.autoplay = true
+      video.loop = true
+      video.playsInline = true
+      video.setAttribute('muted', '')
+      video.setAttribute('defaultMuted', '')
+      video.setAttribute('autoplay', '')
+      video.setAttribute('playsinline', '')
+      video.setAttribute('webkit-playsinline', 'true')
+      video.setAttribute('loop', '')
+    }
+
+    const ensureSrc = () => {
+      const nextSrc = useMobileHeroVideo ? heroMobileVideoUrl : heroDesktopVideoUrl
+      if (!nextSrc) {
         return
       }
-
-      const nextSrc = useMobileHeroVideo ? heroMobileVideoUrl : heroDesktopVideoUrl
-      video.muted = true
-      video.playsInline = true
-      // src dipasang saat pemutaran, bukan saat render pertama, supaya video 2 MB tidak menyaingi poster LCP.
-      if (nextSrc && video.getAttribute('src') !== nextSrc) {
+      armAutoplayAttrs()
+      if (video.getAttribute('src') !== nextSrc) {
         video.preload = 'auto'
         video.src = nextSrc
       }
-      if (video.readyState === 0) {
-        video.load()
-      }
-      video.play()?.catch(() => {})
     }
 
-    // Poster adalah LCP. Video tetap otomatis, tetapi unduhannya dimulai setelah halaman tenang
-    // supaya file ~2 MB tidak menyaingi poster. Ketuk/scroll tetap memutar lebih awal.
+    const tryPlay = () => {
+      if (!heroVideoRef.current) {
+        return
+      }
+      ensureSrc()
+      if (video.paused) {
+        video.play()?.catch(() => {})
+      }
+    }
+
+    // Poster tetap LCP: unduh video setelah frame pertama, tidak menunggu 8 detik
+    // dan tidak menunggu klik. Scroll/sentuh hanya cadangan jika autoplay diblokir.
     let idleId
     let startTimeoutId
     const scheduleStart = () => {
-      startTimeoutId = window.setTimeout(tryPlay, 8000)
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => tryPlay(), { timeout: 1200 })
+      }
+      startTimeoutId = window.setTimeout(tryPlay, 700)
     }
     if (document.readyState === 'complete') {
       scheduleStart()
     } else {
       window.addEventListener('load', scheduleStart, { once: true })
+      startTimeoutId = window.setTimeout(tryPlay, 1000)
     }
 
-    const interactionEvents = ['pointerdown', 'keydown', 'touchstart']
-    const handleUserGesture = () => {
-      tryPlay()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        tryPlay()
+      }
     }
 
-    interactionEvents.forEach((eventName) =>
-      window.addEventListener(eventName, handleUserGesture, { passive: true }),
+    const fallbackEvents = ['touchstart', 'scroll', 'pointerdown', 'wheel', 'keydown']
+    fallbackEvents.forEach((eventName) =>
+      window.addEventListener(eventName, tryPlay, { passive: true }),
     )
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('pageshow', tryPlay)
     window.addEventListener('focus', tryPlay)
 
-    const autoplayHintId = window.setTimeout(() => {
-      setShowHeroVideoHint((current) => (shouldPlayHeroVideo ? false : current || true))
-    }, 4500)
-
     return () => {
-      interactionEvents.forEach((eventName) =>
-        window.removeEventListener(eventName, handleUserGesture),
-      )
+      fallbackEvents.forEach((eventName) => window.removeEventListener(eventName, tryPlay))
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('pageshow', tryPlay)
       window.removeEventListener('focus', tryPlay)
       window.removeEventListener('load', scheduleStart)
-      window.clearTimeout(autoplayHintId)
       if (startTimeoutId) {
         window.clearTimeout(startTimeoutId)
       }
-      if (idleId && 'cancelIdleCallback' in window) {
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
         window.cancelIdleCallback(idleId)
       }
     }
-  }, [heroDesktopVideoUrl, heroMobileVideoUrl, shouldPlayHeroVideo, useMobileHeroVideo])
+  }, [heroDesktopVideoUrl, heroMobileVideoUrl, useMobileHeroVideo])
 
   useEffect(() => {
     const start = Date.now()
@@ -942,27 +964,35 @@ function App() {
           <video
             ref={heroVideoRef}
             className="hero-video hero-motion-media"
-            loop
+            autoPlay
             muted
+            defaultMuted
+            loop
             playsInline
             webkit-playsinline="true"
-            preload="none"
+            preload="metadata"
             aria-hidden="true"
             onPlaying={() => setShouldPlayHeroVideo(true)}
-            onPlay={() => setShowHeroVideoHint(false)}
-            onCanPlay={() => heroVideoRef.current?.play()?.catch(() => {})}
-            onLoadedData={() => heroVideoRef.current?.play()?.catch(() => {})}
+            onCanPlay={() => {
+              const el = heroVideoRef.current
+              if (el && el.paused) {
+                el.play()?.catch(() => {})
+              }
+            }}
+            onLoadedData={() => {
+              const el = heroVideoRef.current
+              if (el && el.paused) {
+                el.play()?.catch(() => {})
+              }
+            }}
+            onLoadedMetadata={() => {
+              const el = heroVideoRef.current
+              if (el && el.paused) {
+                el.play()?.catch(() => {})
+              }
+            }}
           >
           </video>
-          {!shouldPlayHeroVideo && showHeroVideoHint ? (
-            <button
-              className="hero-video-hint"
-              type="button"
-              onClick={() => heroVideoRef.current?.play()?.catch(() => {})}
-            >
-              Putar video
-            </button>
-          ) : null}
           <div className="hero-orb hero-orb-one" />
           <div className="hero-orb hero-orb-two" />
           <div className="hero-overlay" />
