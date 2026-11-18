@@ -661,6 +661,13 @@ export default function B2BLandingPage() {
                 <strong>{landingVariant.heroBadge}</strong>
               </p>
             ) : null}
+            {landingVariant?.heroOffers?.length ? (
+              <ul className="b2b-hero-offers" aria-label="Penawaran">
+                {landingVariant.heroOffers.map((offer) => (
+                  <li key={offer}>{offer}</li>
+                ))}
+              </ul>
+            ) : null}
             <p>{pageContent.hero.body}</p>
             <div className="hero-cta-row b2b-hero-cta-row">
               <a className="cta-button cta-button-dark" href="#hero-lead">

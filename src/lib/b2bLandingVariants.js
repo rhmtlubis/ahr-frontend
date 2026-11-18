@@ -987,3 +987,24 @@ b2bLandingVariants['/vendor-jersey-printing-bandung'].relatedLinks = [
     priceLead: `${QS_DIFFERENTIATOR} · CS WhatsApp 0877-1186-8290 (08.00–20.00 WIB)`,
   }
 }
+
+// Harga & promo terkonfirmasi Owner (18 Nov 2026 10:26 WIB): mulai Rp85.000/pcs, Beli 20 Gratis 1, gratis desain & konsultasi.
+export const OWNER_OFFERS_20261118 = ['Harga mulai Rp85.000/pcs', 'Promo Beli 20 Gratis 1', 'Gratis desain & konsultasi']
+{
+  const k = b2bLandingVariants['/konveksi-jersey-printing']
+  k.lean.hero = { ...k.lean.hero, offers: OWNER_OFFERS_20261118 }
+  k.faqs = k.faqs.map((f) =>
+    /berapa harga/i.test(f.question)
+      ? {
+          ...f,
+          answer:
+            'Harga mulai Rp85.000/pcs; harga final tergantung bahan, jumlah, dan detail desain. Ada promo Beli 20 Gratis 1, desain dan konsultasi gratis. Kirim brief, penawaran kami kirim via WhatsApp.',
+        }
+      : f,
+  )
+  k.prerender = { ...k.prerender, priceLead: `${OWNER_OFFERS_20261118.join(' · ')} · ${k.prerender.priceLead}` }
+
+  const t = b2bLandingVariants['/tempat-bikin-jersey']
+  t.heroOffers = OWNER_OFFERS_20261118
+  t.prerender = { ...(t.prerender || {}), priceLead: `${OWNER_OFFERS_20261118.join(' · ')} · ${t.prerender.priceLead}` }
+}

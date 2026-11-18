@@ -134,6 +134,9 @@ export function buildLeanTopHtml(variant, { phoneNumber, sourceCode } = {}) {
     `<p class="lv2-chip">${ICONS.pin}<span>${escapeHtml(hero.eyebrow)}</span></p>`,
     `<h1 id="lv2-hero-title" class="lv2-h1">${escapeHtml(hero.titleStrong)} <span>${escapeHtml(hero.titleLight)}</span></h1>`,
     `<p class="lv2-hero-sub">${escapeHtml(hero.subtitle)}</p>`,
+    hero.offers?.length
+      ? `<ul class="lv2-offers" aria-label="Penawaran">${hero.offers.map((o) => `<li class="lv2-offer">${escapeHtml(o)}</li>`).join('')}</ul>`
+      : '',
     hero.form
       ? buildHeroFormHtml(hero.form, lean, waAttrs, hero.primaryCta)
       : [

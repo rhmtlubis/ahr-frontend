@@ -45,6 +45,10 @@
 .lv2-h1 { margin-top: 14px; font-size: 32px; line-height: 1.06; font-weight: 800; letter-spacing: -0.035em; }
 .lv2-h1 span { display: block; font-weight: 400; color: var(--lv-navy-2); }
 .lv2-hero-sub { margin-top: 12px; max-width: 34em; font-size: 16px; color: var(--lv-muted); }
+/* Penawaran terkonfirmasi Owner (18 Nov 2026): harga mulai, promo, gratis desain & konsultasi. */
+.lv2-offers { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.lv2-offer { padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--lv-line); font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--lv-navy); }
+.lv2-offer:first-child { background: var(--lv-navy); border-color: var(--lv-navy); color: var(--lv-gold); }
 .lv2-hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .lv2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 15px; line-height: 1.15; text-align: center; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
 .lv2-btn:hover { transform: translateY(-1px); }

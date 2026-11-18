@@ -894,3 +894,8 @@
 .b2b-hero-copy p.b2b-hero-differentiator strong {
   color: #fff;
 }
+
+/* Penawaran terkonfirmasi Owner (18 Nov 2026) di hero non-lean. */
+.b2b-hero-copy ul.b2b-hero-offers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.b2b-hero-copy ul.b2b-hero-offers li { padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid rgba(15, 76, 129, 0.25); color: #0f4c81; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.b2b-hero-copy ul.b2b-hero-offers li:first-child { background: #f5c542; border-color: #f5c542; color: #0b2545; }
