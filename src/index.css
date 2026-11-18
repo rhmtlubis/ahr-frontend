@@ -166,16 +166,16 @@ p {
   .hero-video-section,
   #hero,
   .ahr-hero-reserve {
-    height: auto;
-    min-height: 0;
-    padding-top: var(--ahr-hero-media-h);
+    height: var(--ahr-hero-media-h);
+    min-height: var(--ahr-hero-media-h);
+    padding-top: 0;
   }
   #boot-hero.is-placed {
-    inset: auto;
+    inset: 0;
     top: 0;
     left: 0;
     right: 0;
-    height: var(--ahr-hero-media-h);
+    height: 100%;
     width: 100%;
     z-index: 0;
   }

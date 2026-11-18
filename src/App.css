@@ -834,6 +834,10 @@ main {
   margin-bottom: 8px;
 }
 
+.hero-block {
+  position: relative;
+}
+
 .hero-video-section {
   position: relative;
   min-height: clamp(440px, 62vw, 760px);
@@ -931,13 +935,19 @@ main {
 }
 
 .hero-content {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
   display: flex;
   align-items: flex-end;
-  min-height: inherit;
+  min-height: 0;
   padding: 48px clamp(20px, 5vw, 56px) 42px;
   color: #fff;
+  pointer-events: none;
+}
+.hero-content .hero-cta-row,
+.hero-content .cta-button {
+  pointer-events: auto;
 }
 
 .hero-content h1,
@@ -9801,25 +9811,19 @@ main {
 
   .hero-video-section,
   #hero {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible;
-    padding-top: var(--ahr-hero-media-h);
+    height: var(--ahr-hero-media-h) !important;
+    min-height: var(--ahr-hero-media-h) !important;
+    overflow: hidden;
+    padding-top: 0;
   }
 
-  .hero-video,
-  .hero-poster,
   #boot-hero.is-placed {
-    inset: auto;
+    inset: 0;
     top: 0;
     left: 0;
     right: 0;
-    bottom: auto;
-    height: var(--ahr-hero-media-h);
+    height: 100%;
     width: 100%;
-  }
-
-  #boot-hero.is-placed {
     z-index: 0;
   }
 
@@ -9836,13 +9840,16 @@ main {
 
   .hero-content {
     position: relative;
+    inset: auto;
     z-index: 2;
     display: block;
     align-items: stretch;
     min-height: 0;
+    height: auto;
     padding: 12px 16px 14px;
     background: #fff;
     color: var(--navy-900);
+    pointer-events: auto;
   }
 
   .hero-cta-row {

@@ -919,6 +919,7 @@ function App() {
       />
 
       <main>
+        <div className="hero-block">
         <section className="hero-video-section" id="hero">
           {/* H1 tunggal beranda (SEO 29 Okt 2026); visually-hidden agar tampilan hero tidak berubah. */}
           <h2
@@ -996,6 +997,7 @@ function App() {
           <div className="hero-orb hero-orb-one" />
           <div className="hero-orb hero-orb-two" />
           <div className="hero-overlay" />
+        </section>
           <div className="hero-content">
             <div className="hero-cta-row">
               <Link
@@ -1031,7 +1033,7 @@ function App() {
               </button>
             </div>
           </div>
-        </section>
+        </div>
 
         <section className="metrics-strip">
           {OFFICIAL_HOME_STATS.map((item) => (
