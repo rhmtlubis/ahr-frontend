@@ -9792,3 +9792,89 @@ main {
 .sport-link-card:hover h3 { text-decoration: underline; }
 @media (max-width: 900px) { .sport-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .sport-links-grid { grid-template-columns: 1fr; } }
+
+/* Mobile only (<768px): CTA di bawah video, area video bersih. Desktop tidak diubah. */
+@media (max-width: 767px) {
+  :root {
+    --ahr-hero-media-h: 60svh;
+  }
+
+  .hero-video-section,
+  #hero {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible;
+    padding-top: var(--ahr-hero-media-h);
+  }
+
+  .hero-video,
+  .hero-poster,
+  #boot-hero.is-placed {
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: var(--ahr-hero-media-h);
+    width: 100%;
+  }
+
+  #boot-hero.is-placed {
+    z-index: 0;
+  }
+
+  .hero-overlay,
+  .hero-orb {
+    display: none;
+  }
+
+  .hero-poster-media,
+  .hero-motion-media,
+  #boot-hero img {
+    object-position: center center;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: block;
+    align-items: stretch;
+    min-height: 0;
+    padding: 12px 16px 14px;
+    background: #fff;
+    color: var(--navy-900);
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-direction: unset;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    gap: 8px;
+  }
+
+  .hero-cta-row .cta-button,
+  .hero-cta-row .cta-button.cta-button-outline,
+  .hero-cta-row .cta-button.cta-button-light {
+    width: 100%;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .hero-cta-row .cta-button-outline {
+    border-color: var(--navy-900);
+    background: #fff;
+    color: var(--navy-900);
+  }
+
+  .hero-cta-row .cta-button-light {
+    background: var(--navy-900);
+    color: #fff;
+    border-color: var(--navy-900);
+  }
+}

@@ -154,3 +154,29 @@ p {
     height: calc(100svh - var(--ahr-header-h));
   }
 }
+
+@media (max-width: 767px) {
+  :root {
+    --ahr-hero-media-h: 60svh;
+  }
+  #boot-hero {
+    top: var(--ahr-header-h);
+    height: var(--ahr-hero-media-h);
+  }
+  .hero-video-section,
+  #hero,
+  .ahr-hero-reserve {
+    height: auto;
+    min-height: 0;
+    padding-top: var(--ahr-hero-media-h);
+  }
+  #boot-hero.is-placed {
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--ahr-hero-media-h);
+    width: 100%;
+    z-index: 0;
+  }
+}
