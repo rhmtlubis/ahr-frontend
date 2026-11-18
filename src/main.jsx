@@ -67,19 +67,10 @@ function LegacyAdminRedirect() {
 
 function RouteFallback() {
   return (
-    <main className="app-shell">
-      <div
-        style={{
-          minHeight: '100vh',
-          display: 'grid',
-          placeItems: 'center',
-          padding: '48px 24px',
-          color: 'var(--text-700, #314158)',
-        }}
-      >
-        <p style={{ margin: 0 }}>Loading...</p>
-      </div>
-    </main>
+    <div className="app-shell ahr-route-fallback" aria-busy="true">
+      <div className="ahr-header-reserve" aria-hidden="true" />
+      <div className="ahr-hero-reserve" aria-hidden="true" />
+    </div>
   )
 }
 

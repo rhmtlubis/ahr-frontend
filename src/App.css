@@ -3812,7 +3812,7 @@ main {
   }
 
   .hero-video-section {
-    min-height: calc(100svh - clamp(156px, 18svh, 204px));
+    min-height: calc(100svh - var(--ahr-header-h, 130px));
   }
 
   .hero-poster-media {

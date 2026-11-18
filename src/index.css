@@ -12,6 +12,7 @@
   --soft-shadow: 0 24px 50px rgba(2, 37, 84, 0.08);
   --font-body: 'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-heading: 'Franklin Gothic Medium', 'Arial Narrow', 'Avenir Next Condensed', sans-serif;
+  --ahr-header-h: 130px;
 
   color: var(--text-900);
   background:
@@ -85,4 +86,71 @@ p {
 
 #root {
   min-height: 100vh;
+}
+
+
+/* Cadangan layout di CSS entri (sebelum chunk lazy App.css) agar header/nav tidak menggeser <main>. */
+@font-face {
+  font-family: 'Avenir Next';
+  src: local('Avenir Next'), local('AvenirNext-Regular'), local('Segoe UI');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 100%;
+}
+@font-face {
+  font-family: 'Franklin Gothic Medium';
+  src: local('Franklin Gothic Medium'), local('Arial Narrow'), local('Arial');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 100%;
+}
+
+.site-header {
+  min-height: var(--ahr-header-h);
+}
+.ahr-header-reserve {
+  height: var(--ahr-header-h);
+  min-height: var(--ahr-header-h);
+  background: #fff;
+}
+.ahr-hero-reserve {
+  min-height: clamp(440px, 62vw, 760px);
+  background: #022554;
+}
+.ahr-route-fallback {
+  min-height: 100svh;
+}
+#products,
+.client-brand-section {
+  min-height: 220px;
+}
+.ahr-tour-trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --ahr-header-h: 130px;
+  }
+  .site-header {
+    min-height: var(--ahr-header-h);
+  }
+  .main-nav,
+  .search-box,
+  .profile-page-nav {
+    display: none;
+  }
+  .hero-video-section,
+  #hero,
+  .ahr-hero-reserve {
+    min-height: calc(100svh - var(--ahr-header-h));
+    height: calc(100svh - var(--ahr-header-h));
+  }
 }
