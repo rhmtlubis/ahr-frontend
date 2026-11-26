@@ -1103,8 +1103,8 @@ applyOfficialOfferToVariant('/jersey-futsal-custom', {
   heroTitle: 'Bikin Jersey Futsal Custom untuk Tim dan Komunitas di Bandung',
 })
 applyOfficialOfferToVariant('/pembuatan-jersey', {
-  title: 'Pembuatan Jersey Custom | Mulai Rp85rb, MOQ 5 Pcs | AHR',
-  description: `Jasa pembuatan jersey custom dari desain sampai kirim. ${OFFER_META}`,
+  title: 'Pembuatan Jersey Custom | Min. 5 Pcs, Jadi 2–3 Hari | AHR',
+  description: 'Pembuatan jersey custom untuk tim: minimal 5 pcs, desain dibantu tim, produksi 2–3 hari kerja setelah desain final dan DP. Kirim ke seluruh Indonesia.',
   heroTitle: 'Pembuatan jersey custom — mulai Rp85.000, MOQ 5 pcs.',
 })
 applyOfficialOfferToVariant('/printing-jersey', {
