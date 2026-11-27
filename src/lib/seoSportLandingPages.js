@@ -1,7 +1,7 @@
 import { buildFaqJsonLd } from './realSocialProof.js'
 
 const OFFER =
-  'Mulai Rp85.000/pcs, Beli 20 Gratis 1, gratis desain & konsultasi, minimal 5 pcs, jadi 2–3 hari kerja.'
+  'Mulai Rp85.000/pcs, minimal 5 pcs, desain dibantu tim, produksi 2–3 hari kerja setelah desain final dan DP. Kirim ke seluruh Indonesia.'
 
 function wa(campaign, srcLabel) {
   const text = encodeURIComponent(
@@ -25,7 +25,7 @@ export const extraSportLandingPages = {
     key: 'jersey-sepak-bola-custom',
     path: '/jersey-sepak-bola-custom',
     serviceType: 'Jasa pembuatan jersey sepak bola custom',
-    title: 'Jersey Sepak Bola Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+    title: 'Jersey Sepak Bola Custom Bandung | Mulai Rp85rb, Min. 5 Pcs | AHR',
     description: `Bikin jersey sepak bola custom full print untuk klub, sekolah, dan komunitas. ${OFFER} Produksi di workshop Bandung. Konsultasi gratis via WhatsApp.`,
     h1: 'Jersey Sepak Bola Custom untuk Klub, Sekolah, dan Komunitas',
     heroEyebrow: 'Jersey sepak bola custom',
@@ -54,7 +54,7 @@ export const extraSportLandingPages = {
     faqTitle: 'Pertanyaan umum jersey sepak bola custom',
     faqs: [
       { question: 'Berapa harga jersey sepak bola custom?', answer: OFFER + ' Harga final tergantung bahan, jumlah, dan detail desain. Kirim brief, penawaran kami kirim via WhatsApp.' },
-      { question: 'Berapa minimal order jersey sepak bola?', answer: 'Minimal 5 pcs. Promo Beli 20 Gratis 1 berlaku untuk pesanan yang memenuhi syarat promo.' },
+      { question: 'Berapa minimal order jersey sepak bola?', answer: 'Minimal 5 pcs. Desain dibantu tim, produksi 2–3 hari kerja setelah desain final dan DP. Kirim ke seluruh Indonesia.' },
       { question: 'Berapa lama produksi jersey sepak bola custom?', answer: 'Setelah desain dan DP disetujui, produksi biasa 2–3 hari kerja. Jadwal padat akan kami sampaikan di awal.' },
       { question: 'Bahan apa yang dipakai untuk jersey sepak bola?', answer: 'Kami sarankan polyester milano atau bahan jersey sport yang nyaman dipakai 90 menit. Pilihan final menyesuaikan budget dan cuaca lapangan.' },
       { question: 'Apakah nama dan nomor pemain bisa berbeda-beda?', answer: 'Bisa. Kami susun roster (nama, nomor, ukuran) sebelum print. Sponsor dan logo klub bisa masuk di mockup yang sama.' },
@@ -76,7 +76,7 @@ export const extraSportLandingPages = {
     key: 'jersey-badminton-custom',
     path: '/jersey-badminton-custom',
     serviceType: 'Jasa pembuatan jersey badminton custom',
-    title: 'Jersey Badminton Custom Bandung | Mulai Rp85rb, Beli 20 Gratis 1 | AHR',
+    title: 'Jersey Badminton Custom Bandung | Mulai Rp85rb, Min. 5 Pcs | AHR',
     description: `Bikin jersey badminton custom yang ringan dan breathable untuk klub dan event. ${OFFER} Produksi di workshop Bandung. Konsultasi gratis via WhatsApp.`,
     h1: 'Jersey Badminton Custom untuk Klub, Event, dan Komunitas',
     heroEyebrow: 'Jersey badminton custom',
@@ -105,7 +105,7 @@ export const extraSportLandingPages = {
     faqTitle: 'Pertanyaan umum jersey badminton custom',
     faqs: [
       { question: 'Berapa harga jersey badminton custom?', answer: OFFER + ' Harga final tergantung bahan, jumlah, dan detail desain. Kirim brief, penawaran kami kirim via WhatsApp.' },
-      { question: 'Berapa minimal order jersey badminton?', answer: 'Minimal 5 pcs. Promo Beli 20 Gratis 1 berlaku untuk pesanan yang memenuhi syarat promo.' },
+      { question: 'Berapa minimal order jersey badminton?', answer: 'Minimal 5 pcs. Desain dibantu tim, produksi 2–3 hari kerja setelah desain final dan DP. Kirim ke seluruh Indonesia.' },
       { question: 'Berapa lama produksi jersey badminton custom?', answer: 'Setelah desain dan DP disetujui, produksi biasa 2–3 hari kerja. Jadwal padat akan kami sampaikan di awal.' },
       { question: 'Bahan apa yang nyaman untuk badminton?', answer: 'Kami sarankan polyester sport yang ringan dan cepat kering. Pilihan final menyesuaikan model (kaus atau polo) dan budget.' },
       { question: 'Apakah bisa pakai model polo, bukan kaus?', answer: 'Bisa. Model kaus atau polo, plus celana/rok dan jaket, bisa diselaraskan dalam satu mockup.' },

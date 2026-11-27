@@ -38,7 +38,7 @@ export default function NotFoundPage() {
           </li>
         ))}
       </ul>
-      <p>Harga mulai Rp85.000/pcs, promo Beli 20 Gratis 1, gratis desain & konsultasi. Minimal 5 pcs, jadi 2–3 hari kerja.</p>
+      <p>Harga mulai Rp85.000/pcs, desain dibantu tim. Minimal 5 pcs, produksi 2–3 hari kerja setelah desain final & DP. Kirim ke seluruh Indonesia.</p>
       <a
         href={`https://wa.me/${OFFICIAL_FACTS.whatsappNumber}?text=${encodeURIComponent('Halo AHR, saya mau tanya jersey custom.')}`}
         style={{ display: 'inline-block', marginTop: 12, padding: '12px 18px', background: '#128c7e', color: '#fff', textDecoration: 'none', borderRadius: 8, fontWeight: 700 }}

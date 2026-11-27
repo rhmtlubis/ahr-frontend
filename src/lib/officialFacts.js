@@ -23,13 +23,13 @@ export const OFFICIAL_OFFERS = [
   'Gratis desain & konsultasi',
 ]
 export const OFFICIAL_OFFER_LINE =
-  'Harga mulai Rp85.000/pcs · Promo Beli 20 Gratis 1 · Gratis desain & konsultasi'
+  'Harga mulai Rp85.000/pcs · Minimal 5 pcs · Desain dibantu tim · Produksi 2–3 hari kerja setelah desain final & DP'
 
 export const OFFICIAL_HOME_TITLE =
-  'Jersey Custom Sublimasi & Konveksi | Mulai Rp85rb, Beli 20 Gratis 1'
+  'Jersey Custom Sublimasi & Konveksi | Mulai Rp85rb, Min. 5 Pcs'
 
 export const OFFICIAL_HOME_DESCRIPTION =
-  'Jersey custom mulai Rp85.000/pcs, promo Beli 20 Gratis 1, gratis desain & konsultasi. Minimal 5 pcs, produksi 2–3 hari kerja setelah desain final & DP. Kirim ke seluruh Indonesia. CS WA 0877-1186-8290 (08.00–20.00 WIB).'
+  'Jersey custom mulai Rp85.000/pcs, desain dibantu tim. Minimal 5 pcs, produksi 2–3 hari kerja setelah desain final & DP. Kirim ke seluruh Indonesia. CS WA 0877-1186-8290 (08.00–20.00 WIB).'
 
 export const OFFICIAL_HOME_HEADLINE =
   'Jersey custom untuk tim dan komunitas, mulai Rp85.000/pcs, minimal 5 pcs, produksi 2–3 hari kerja.'
