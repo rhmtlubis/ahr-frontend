@@ -32,7 +32,7 @@ export const extraSportLandingPages = {
     heroTitle: 'Jersey sepak bola custom untuk klub dan komunitas',
     heroLead: `Full print sublimasi, desain sesuai identitas tim. ${OFFER} Produksi di workshop Katapang, Bandung.`,
     badgeStrong: 'Mulai Rp85rb',
-    badgeLight: 'Beli 20 Gratis 1',
+    badgeLight: '2x revisi gratis',
     articleTitle: 'Cara bikin jersey sepak bola custom yang nyaman dipakai 90 menit',
     articleHtml: `
       <p>Halaman ini untuk klub, sekolah, dan komunitas yang butuh <strong>jersey sepak bola custom</strong> — bukan katalog satuan retail. Produksi di workshop AHR, Katapang, Bandung. ${OFFER}</p>
@@ -83,7 +83,7 @@ export const extraSportLandingPages = {
     heroTitle: 'Jersey badminton custom yang ringan di lapangan',
     heroLead: `Bahan ringan, full print, cocok untuk pertandingan dan event. ${OFFER} Produksi di workshop Katapang, Bandung.`,
     badgeStrong: 'Mulai Rp85rb',
-    badgeLight: 'Beli 20 Gratis 1',
+    badgeLight: '2x revisi gratis',
     articleTitle: 'Jersey badminton custom: ringan, breathable, desain sesuai klub',
     articleHtml: `
       <p>Halaman ini untuk klub, event, dan komunitas yang butuh <strong>jersey badminton custom</strong>. Ini halaman pemesanan, berbeda dari <a href="/artikel/jersey-badminton-custom/">artikel panduan jersey badminton</a>. Produksi di workshop AHR, Katapang, Bandung. ${OFFER}</p>

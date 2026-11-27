@@ -995,8 +995,8 @@ b2bLandingVariants['/vendor-jersey-printing-bandung'].relatedLinks = [
   }
 }
 
-// Harga & promo terkonfirmasi Owner (18 Nov 2026 10:26 WIB): mulai Rp85.000/pcs, Beli 20 Gratis 1, gratis desain & konsultasi.
-export const OWNER_OFFERS_20261118 = ['Harga mulai Rp85.000/pcs', 'Promo Beli 20 Gratis 1', 'Gratis desain & konsultasi']
+// Harga & ketentuan resmi (update 27 Nov 2026): mulai Rp85.000/pcs, min. 5 pcs, desain dibantu tim & 2x revisi gratis.
+export const OWNER_OFFERS_20261118 = ['Harga mulai Rp85.000/pcs', 'Minimal 5 pcs, jadi 2–3 hari kerja', 'Desain dibantu tim, 2x revisi gratis']
 {
   const k = b2bLandingVariants['/konveksi-jersey-printing']
   k.lean.hero = { ...k.lean.hero, offers: OWNER_OFFERS_20261118 }
@@ -1050,7 +1050,7 @@ function withCrossLinks(path, extras = []) {
   return out
 }
 
-function applyOfficialOfferToVariant(path, { title, description, heroTitle, badgeStrong = 'Mulai Rp85rb', badgeLight = 'Beli 20 Gratis 1' } = {}) {
+function applyOfficialOfferToVariant(path, { title, description, heroTitle, badgeStrong = 'Mulai Rp85rb', badgeLight = '2x revisi gratis' } = {}) {
   const v = b2bLandingVariants[path]
   if (!v) return
   if (title) v.title = title
@@ -1192,7 +1192,7 @@ const SPORT_TYPE_FAQS = {
 }
 
 const SPORT_ARTICLE_LINKS = `
-<p><strong>Penawaran resmi:</strong> Mulai Rp85.000/pcs, Beli 20 Gratis 1, gratis desain &amp; konsultasi, minimal 5 pcs, jadi 2–3 hari kerja. Produksi di workshop Katapang, Bandung.</p>
+<p><strong>Penawaran resmi:</strong> Mulai Rp85.000/pcs, minimal 5 pcs, desain dibantu tim &amp; 2x revisi gratis, produksi 2–3 hari kerja setelah desain final disetujui dan DP diterima. Sample fisik opsional, garansi cetak ulang, kirim ke seluruh Indonesia. Buka Minggu 08.00–20.00 WIB. Produksi di workshop Katapang, Bandung.</p>
 <p>Lihat juga <a href="/konveksi-jersey-printing/">konveksi jersey custom</a>, <a href="/jersey-futsal-custom/">jersey futsal custom</a>, <a href="/jersey-sepak-bola-custom/">jersey sepak bola custom</a>, <a href="/jersey-basket-custom-printing/">jersey basket custom</a>, <a href="/jersey-lari-custom/">jersey lari custom</a>, <a href="/jersey-badminton-custom/">jersey badminton custom</a>, dan <a href="/all-products/">katalog jersey</a>.</p>
 `
 

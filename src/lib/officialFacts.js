@@ -19,8 +19,8 @@ export const OFFICIAL_START_PRICE_LABEL = 'Rp85.000'
 export const OFFICIAL_START_PRICE_IDR = 85000
 export const OFFICIAL_OFFERS = [
   'Harga mulai Rp85.000/pcs',
-  'Promo Beli 20 Gratis 1',
-  'Gratis desain & konsultasi',
+  'Minimal 5 pcs, jadi 2–3 hari kerja',
+  'Desain dibantu tim, 2x revisi gratis',
 ]
 export const OFFICIAL_OFFER_LINE =
   'Harga mulai Rp85.000/pcs · Minimal 5 pcs · Desain dibantu tim · Produksi 2–3 hari kerja setelah desain final & DP'
@@ -34,14 +34,14 @@ export const OFFICIAL_HOME_DESCRIPTION =
 export const OFFICIAL_HOME_HEADLINE =
   'Jersey custom untuk tim dan komunitas, mulai Rp85.000/pcs, minimal 5 pcs, produksi 2–3 hari kerja.'
 
-export const OFFICIAL_HOME_BADGE = 'Mulai Rp85rb · Beli 20 Gratis 1 · Min. 5 pcs, 2–3 hari kerja'
+export const OFFICIAL_HOME_BADGE = 'Mulai Rp85rb · 2x revisi gratis · Min. 5 pcs, 2–3 hari kerja'
 
 export const OFFICIAL_ANNOUNCEMENT =
-  'Gratis desain & konsultasi · Beli 20 Gratis 1 · Kirim ke seluruh Indonesia'
+  'Desain dibantu tim & 2x revisi gratis · Kirim ke seluruh Indonesia · Buka Minggu 08.00–20.00 WIB'
 
 export const OFFICIAL_HOME_STATS = [
   { value: 'Mulai Rp85rb', label: '/pcs' },
-  { value: 'Beli 20 Gratis 1', label: 'promo' },
+  { value: '2x revisi gratis', label: 'desain dibantu tim' },
   { value: 'Min. 5 pcs', label: 'minimal order' },
   { value: '2–3 hari kerja', label: 'estimasi produksi' },
 ]
