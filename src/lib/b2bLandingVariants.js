@@ -32,17 +32,26 @@ const sharedTrustBar = [
 
 export const b2bPortfolioItems = [
   {
-    src: 'https://media.ahrcorporation.id/cms-media/dsc06564.webp',
+    src: '/lp/proof/jahit-480.webp',
+    srcSet: '/lp/proof/jahit-480.webp 480w, /lp/proof/jahit-800.webp 800w',
+    width: 480,
+    height: 720,
     alt: 'Proses jahit jersey di workshop AHR',
     caption: 'Proses produksi jersey custom di workshop Katapang',
   },
   {
-    src: 'https://media.ahrcorporation.id/cms-media/produksi.webp',
+    src: '/lp/proof/print-480.webp',
+    srcSet: '/lp/proof/print-480.webp 480w, /lp/proof/print-800.webp 800w',
+    width: 480,
+    height: 640,
     alt: 'Hasil print jersey sublim AHR',
     caption: 'Hasil jersey full print sublim untuk tim',
   },
   {
-    src: 'https://media.ahrcorporation.id/cms-media/argentina-1.jpg',
+    src: '/lp/proof/detail-480.webp',
+    srcSet: '/lp/proof/detail-480.webp 480w, /lp/proof/detail-800.webp 800w',
+    width: 480,
+    height: 480,
     alt: 'Detail jersey custom printing AHR',
     caption: 'Detail warna printing yang tajam dan rapi',
   },

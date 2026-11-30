@@ -79,6 +79,7 @@ async function main() {
   }
 
   const articles = remoteArticles.length > 0 ? remoteArticles : isCssStore ? [] : fallbackArticles
+  const optimizedArticleCovers = await optimizeArticleCovers(articles)
   // Layout "lean" (LP iklan): header + hero statis di luar #root + CSS kritis inline + preload foto hero.
   const leanCriticalCss = minifyCss(
     await readFile(path.join(projectRoot, 'src/components/b2b/B2BLeanLanding.css'), 'utf8'),
@@ -92,15 +93,15 @@ async function main() {
       routePath,
       filePath: path.join(distRoot, routePath.replace(/^\//, ''), 'index.html'),
       title: pageTitle,
-      seoDupH1: variant.layout !== 'lean',
+      // H1 terlihat ada di hero lean / boot hero klasik. Ringkasan tersembunyi tetap h2.
+      seoDupH1: false,
       ...(variant.exactTitle ? { fullTitle: variant.title } : {}),
       description: variant.description || payload.intro,
       image: resolveAbsoluteUrl(siteData.defaultImage),
       imageAlt: breadcrumbName,
       type: 'website',
       bodyContent: buildB2bLandingBodyContent(payload, {
-        // H1 sudah dirender halaman (hero lean / React) → judul ringkasan tersembunyi pakai h2 (1 H1 per halaman).
-        headingTag: variant.layout === 'lean' ? 'h2' : 'h1',
+        headingTag: 'h2',
         relatedLinks: variant.relatedLinks || [],
         articleHtml: variant.seoArticle ? `${variant.seoArticle.html}\n${variant.seoArticle.closingHtml || ''}` : '',
       }),
@@ -109,7 +110,10 @@ async function main() {
             headContent: `${buildLeanHeadHtml(variant)}\n    <style data-b2b-lean-critical>${leanCriticalCss}</style>`,
             beforeRootContent: `<div class="lv2 lv2-top" id="lv2-top">${buildLeanTopHtml(variant)}</div>`,
           }
-        : {}),
+        : {
+            headContent: `<style id="boot-b2b-css">${minifyCss(CLASSIC_B2B_BOOT_CSS)}</style>`,
+            beforeRootContent: buildClassicB2bBootHtml(variant),
+          }),
       jsonLd: [
         buildBreadcrumbSchema([
           { name: 'Home', url: toPublicUrl('/') },
@@ -199,9 +203,14 @@ async function main() {
     filePath: path.join(distRoot, 'artikel', article.slug, 'index.html'),
     title: article.title,
     description: truncateText(article.description || article.excerpt, 200),
-    image: resolveAbsoluteUrl(article.coverImage || siteData.defaultImage),
+    image: resolveAbsoluteUrl(optimizedArticleCovers.get(article.slug) || article.coverImage || siteData.defaultImage),
     imageAlt: article.coverImageAlt || article.title,
     type: 'article',
+    ...(optimizedArticleCovers.get(article.slug)
+      ? {
+          earlyHeadContent: `<link rel="preload" as="image" href="${escapeAttribute(optimizedArticleCovers.get(article.slug))}" fetchpriority="high" />`,
+        }
+      : {}),
     bodyContent: buildArticleBodyContent(article),
     jsonLd: [
       {
@@ -655,6 +664,40 @@ async function loadLandingPayload() {
   }
 
   return null
+}
+
+async function optimizeArticleCovers(articles) {
+  const covers = new Map()
+  const remote = articles.filter((article) => /^https?:\/\//i.test(String(article?.coverImage || '')))
+  if (remote.length === 0) {
+    return covers
+  }
+
+  const sharp = (await import('sharp')).default
+  const outDir = path.join(distRoot, 'media-opt')
+  await mkdir(outDir, { recursive: true })
+
+  await Promise.all(
+    remote.map(async (article) => {
+      const slug = String(article.slug || '').trim()
+      if (!slug) return
+      try {
+        const response = await fetchWithTimeout(article.coverImage, 20000)
+        if (!response.ok) return
+        const buffer = Buffer.from(await response.arrayBuffer())
+        const fileName = `${slug}.webp`
+        await sharp(buffer, { failOn: 'none' })
+          .resize({ width: 960, withoutEnlargement: true })
+          .webp({ quality: 68, effort: 4 })
+          .toFile(path.join(outDir, fileName))
+        covers.set(slug, `/media-opt/${fileName}`)
+      } catch (error) {
+        console.warn(`Sampul artikel tidak dioptimalkan (${slug}): ${error.message}`)
+      }
+    }),
+  )
+
+  return covers
 }
 
 async function loadArticles(store = null) {
@@ -1285,6 +1328,105 @@ function minifyCss(css) {
     .replace(/\s*([{}:;,>])\s*/g, '$1')
     .replace(/;}/g, '}')
     .trim()
+}
+
+const CLASSIC_B2B_BOOT_CSS = `
+#boot-b2b{position:absolute;z-index:4;top:0;left:0;right:0;background:radial-gradient(circle at top left,rgba(255,196,92,.18),transparent 36%),radial-gradient(circle at bottom right,rgba(15,76,129,.12),transparent 32%),#fff;color:#022554;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif}
+#boot-b2b .boot-b2b-reserve{height:130px}
+#boot-b2b .b2b-landing-main{display:grid;gap:18px;padding:16px 14px 28px}
+#boot-b2b .b2b-hero{display:grid;gap:14px}
+#boot-b2b .b2b-hero-copy,#boot-b2b .b2b-hero-card{border:1px solid rgba(2,37,84,.1);background:rgba(255,255,255,.92);box-shadow:0 18px 48px rgba(2,37,84,.08);border-radius:24px}
+#boot-b2b .b2b-hero-copy{padding:20px 18px}
+#boot-b2b .section-kicker{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(15,76,129,.08);color:#022554;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#boot-b2b h1{margin:12px 0 16px;font-size:clamp(1.85rem,8.5vw,2.35rem);line-height:1.02;letter-spacing:-.04em;color:#022554}
+#boot-b2b .b2b-hero-differentiator{margin:0 0 12px;font-weight:700}
+#boot-b2b .b2b-hero-offers{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+#boot-b2b .b2b-hero-offers li{padding:5px 10px;border-radius:999px;background:#fff;border:1px solid rgba(15,76,129,.25);color:#0f4c81;font-size:13px;font-weight:700;line-height:1.2}
+#boot-b2b .b2b-hero-offers li:first-child{background:#f5c542;border-color:#f5c542;color:#0b2545}
+#boot-b2b .b2b-hero-copy p{margin:0;color:#23395d;font-size:.95rem;line-height:1.6}
+#boot-b2b .b2b-hero-cta-row{display:grid;gap:10px;margin-top:16px}
+#boot-b2b .cta-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;text-decoration:none;font-weight:700}
+#boot-b2b .cta-button-dark{background:#dcb13a;color:#022554;border:1px solid #dcb13a}
+#boot-b2b .cta-button-light{background:#fff;color:#022554;border:1px solid #022554}
+#boot-b2b .b2b-hero-card{display:grid;gap:12px;padding:20px 18px;align-content:start}
+#boot-b2b .b2b-hero-card strong{font-size:1.05rem}
+#boot-b2b .b2b-hero-form-subtitle{margin:0;color:#23395d;font-size:.92rem}
+#boot-b2b .b2b-hero-lead-form{display:grid;gap:10px}
+#boot-b2b input{width:100%;padding:12px 14px;border:1px solid rgba(2,37,84,.14);border-radius:14px;font:inherit;background:#fff}
+#boot-b2b .b2b-hero-lead-form .cta-button{width:100%}
+#boot-b2b .privacy-form-notice{margin:0;color:#475467;font-size:.8rem;line-height:1.45}
+#boot-b2b .privacy-form-notice a{color:#022554;font-weight:600}
+#boot-b2b .b2b-hero-trust-compact{display:grid;gap:8px;color:#23395d;font-size:.86rem}
+@media(min-width:1100px){#boot-b2b .b2b-hero{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:24px}#boot-b2b .b2b-landing-main{padding:24px 32px 48px}#boot-b2b h1{font-size:clamp(2.2rem,5.2vw,4.2rem);max-width:18ch}}
+`
+
+function buildClassicB2bBootHtml(variant = {}) {
+  const hero = variant.hero || {}
+  const title = hero.title || 'Kontak & kerja sama untuk kebutuhan vendor, procurement, dan bulk order.'
+  const eyebrow = hero.eyebrow || 'Solusi Jersey B2B'
+  const body = hero.body || ''
+  const primary = hero.primaryCta || 'Kirim Brief Order'
+  const secondary = hero.secondaryCta || 'Chat WhatsApp Sekarang'
+  const formTitle = variant.formTitle || 'Brief order B2B'
+  const formSubtitle = variant.formSubtitle || 'Isi singkat — kami balas estimasi via WhatsApp.'
+  const offers = Array.isArray(variant.heroOffers) ? variant.heroOffers : []
+  const trust = Array.isArray(variant.trustBar) ? variant.trustBar.slice(0, 4) : []
+  const message = [
+    'Halo AHR, saya ingin diskusi kerja sama B2B.',
+    'Nama: -',
+    'Perusahaan / Instansi: -',
+    'Kebutuhan: - pcs',
+    'Catatan: -',
+    '',
+    'Sumber: direct / none',
+    'Konteks CTA: hero-whatsapp',
+  ].join('\n')
+  const waHref = `https://wa.me/6287711868290?text=${encodeURIComponent(message)}`
+  const offerHtml = offers.length
+    ? `<ul class="b2b-hero-offers" aria-label="Penawaran">${offers.map((offer) => `<li>${escapeHtml(offer)}</li>`).join('')}</ul>`
+    : ''
+  const badgeHtml = variant.heroBadge
+    ? `<p class="b2b-hero-differentiator"><strong>${escapeHtml(variant.heroBadge)}</strong></p>`
+    : ''
+  const trustHtml = trust.length
+    ? `<div class="b2b-trust-list b2b-hero-trust-compact">${trust.map((item) => `<div><span>${escapeHtml(item)}</span></div>`).join('')}</div>`
+    : ''
+
+  return [
+    '<div id="boot-b2b">',
+    '  <div class="boot-b2b-reserve" aria-hidden="true"></div>',
+    '  <main class="b2b-landing-main">',
+    '    <section class="b2b-hero">',
+    '      <div class="b2b-hero-copy">',
+    `        <span class="section-kicker">${escapeHtml(eyebrow)}</span>`,
+    `        <h1>${escapeHtml(title)}</h1>`,
+    `        ${badgeHtml}`,
+    `        ${offerHtml}`,
+    body ? `        <p>${escapeHtml(body)}</p>` : '',
+    '        <div class="hero-cta-row b2b-hero-cta-row">',
+    `          <a class="cta-button cta-button-dark" href="#hero-lead">${escapeHtml(primary)}</a>`,
+    `          <a class="cta-button cta-button-light" href="${escapeAttribute(waHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(secondary)}</a>`,
+    '        </div>',
+    '      </div>',
+    '      <div class="b2b-hero-card" id="hero-lead">',
+    `        <strong>${escapeHtml(formTitle)}</strong>`,
+    `        <p class="b2b-hero-form-subtitle">${escapeHtml(formSubtitle)}</p>`,
+    '        <form class="b2b-hero-lead-form" onsubmit="event.preventDefault()">',
+    '          <input name="name" placeholder="Nama PIC" autocomplete="name" />',
+    '          <input name="phone" placeholder="No. WhatsApp" autocomplete="tel" />',
+    '          <input name="organization" placeholder="Tim / perusahaan" />',
+    '          <input name="quantity_estimate" placeholder="Jumlah (min. 5 pcs)" inputmode="numeric" />',
+    `          <button class="cta-button cta-button-dark" type="submit">${escapeHtml(primary)}</button>`,
+    '          <p class="privacy-form-notice">Dengan mengirim form, Anda setuju dihubungi via WhatsApp sesuai <a href="/kebijakan-privasi/">Kebijakan Privasi</a>.</p>',
+    '        </form>',
+    `        ${trustHtml}`,
+    '      </div>',
+    '    </section>',
+    '  </main>',
+    '</div>',
+  ]
+    .filter(Boolean)
+    .join('\n')
 }
 
 function escapeHtml(value) {

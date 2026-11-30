@@ -184,7 +184,7 @@
 }
 
 .article-category {
-  color: var(--gold-700);
+  color: #8a6414;
 }
 
 .article-card h3 {
@@ -452,7 +452,7 @@
   display: inline-flex;
   align-items: center;
   margin-bottom: 6px;
-  color: var(--gold-700);
+  color: #8a6414;
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.08em;

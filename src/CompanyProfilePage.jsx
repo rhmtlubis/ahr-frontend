@@ -203,7 +203,6 @@ function CompanyProfilePage() {
               href={toCanonicalPath(companyProfile.address.mapUrl)}
               target="_blank"
               rel="noreferrer"
-              aria-label={t('common.mapLabel')}
             >
               {t('common.openLocationInMaps')}
             </a>
