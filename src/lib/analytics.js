@@ -1,5 +1,6 @@
 import { getConsentPreferences } from './consent'
 import { syncMetaPixelEcommerceEvent, syncMetaPixelStandardEvent, syncStoreMetaPixelTracking } from './metaPixel'
+import { syncStoreTikTokPixelTracking, trackTikTokWhatsAppClick } from './tiktokPixel'
 
 const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID
 const googleAdsId = import.meta.env.VITE_GOOGLE_ADS_ID
@@ -65,7 +66,7 @@ function isWhatsAppUrl(url) {
 // window.open) bisa terpicu oleh klik yang sama; dedupe memastikan tepat 1 konversi per klik.
 // Memakai gtag + consent mode yang sudah ada; tanpa gtag = no-op. Tidak menahan pembukaan link WA.
 export function reportWhatsAppAdsConversion() {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
+  if (typeof window === 'undefined') {
     return false
   }
 
@@ -75,11 +76,19 @@ export function reportWhatsAppAdsConversion() {
   }
   lastWhatsAppAdsConversionAt = now
 
-  window.gtag('event', 'conversion', {
-    send_to: WHATSAPP_ADS_CONVERSION_SEND_TO,
-    value: 1.0,
-    currency: 'IDR',
+  // TikTok Contact + ClickButton (hanya jika consent analytics + pixel AHR). Tidak menahan buka WA.
+  trackTikTokWhatsAppClick({
+    page_path: window.location.pathname,
+    content_name: 'WhatsApp CS AHR',
   })
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      send_to: WHATSAPP_ADS_CONVERSION_SEND_TO,
+      value: 1.0,
+      currency: 'IDR',
+    })
+  }
 
   return true
 }
@@ -320,6 +329,7 @@ export function updateConsent(preferences = {}) {
   flushPendingGoogleAdsConversions()
 
   syncStoreMetaPixelTracking(preferences)
+  syncStoreTikTokPixelTracking(preferences)
 }
 
 function buildGoogleAdsConversionParams(conversionLabel, params = {}) {

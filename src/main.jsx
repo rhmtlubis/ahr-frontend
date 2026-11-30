@@ -10,6 +10,7 @@ import { CustomerProvider } from './lib/customer.jsx'
 import { LanguageProvider } from './lib/i18n.jsx'
 import { initializeAnalytics, sanitizeAnalyticsPath, trackPageView, updateConsent } from './lib/analytics'
 import { syncStoreMetaPixelTracking } from './lib/metaPixel'
+import { syncStoreTikTokPixelTracking } from './lib/tiktokPixel'
 import ConsentSettingsHost from './components/layout/ConsentSettingsHost.jsx'
 import { getBackendUrl } from './lib/api'
 import { captureMarketingAttribution } from './lib/attribution'
@@ -97,6 +98,7 @@ function AnalyticsRouteTracker() {
     }
 
     syncStoreMetaPixelTracking(consentPreferences)
+    syncStoreTikTokPixelTracking(consentPreferences)
   }, [location.pathname, location.search])
 
   return null
