@@ -5,15 +5,19 @@ import Link from './components/routing/CanonicalLink.jsx'
 import './App.css'
 import './ArticlePage.css'
 import ArticleCategoryStrip from './components/articles/ArticleCategoryStrip'
+import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import { fetchCatalogLandingPage } from './lib/api'
 import { fetchArticles, getFallbackArticles } from './lib/articles.js'
 import { buildArticleCategoryNavigation, filterArticlesByCategory } from './lib/articleCategories.js'
+import { initializeAnalyticsAndTrackCurrentPage, trackEvent, updateConsent } from './lib/analytics'
+import { getConsentPreferences, setConsentPreferences } from './lib/consent'
 import { useCart } from './lib/cart.jsx'
 import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent } from './lib/landingContent'
 import { getRetailHeaderActions, getStoreBrandName, isCssStore } from './lib/storeConfig'
+import { clearPersonalizationData } from './lib/personalization'
 import { buildArticleListingStructuredData } from './lib/structuredData.js'
 import useDocumentTitle from './lib/useDocumentTitle'
 
@@ -34,6 +38,67 @@ function ArticlesPage() {
   const [pageContent, setPageContent] = useState(() =>
     getLandingChromeContent({}, { hashPrefix: '/', locale: language }),
   )
+
+  const [consentPreferences, setConsentPreferencesState] = useState({
+    analytics: 'unknown',
+    personalization: 'unknown',
+  })
+
+  useEffect(() => {
+    setConsentPreferencesState(getConsentPreferences())
+  }, [])
+
+  const applyConsentPreferences = (nextPreferences) => {
+    setConsentPreferences(nextPreferences)
+    setConsentPreferencesState(nextPreferences)
+
+    updateConsent(nextPreferences)
+
+    if (nextPreferences.analytics === 'accepted') {
+      initializeAnalyticsAndTrackCurrentPage()
+    }
+
+    if (nextPreferences.personalization === 'rejected') {
+      clearPersonalizationData()
+    }
+
+    trackEvent('cookie_consent_updated', {
+      analytics_consent: nextPreferences.analytics,
+      personalization_consent: nextPreferences.personalization,
+      personalization_scope: 'artikel-list',
+      source_page: window.location.pathname,
+    })
+  }
+
+  const consentBanner =
+    consentPreferences.analytics === 'unknown' && consentPreferences.personalization === 'unknown' ? (
+      <CookieConsentBanner
+        onAcceptAll={() =>
+          applyConsentPreferences({
+            analytics: 'accepted',
+            personalization: 'accepted',
+          })
+        }
+        onAcceptAnalyticsOnly={() =>
+          applyConsentPreferences({
+            analytics: 'accepted',
+            personalization: 'rejected',
+          })
+        }
+        onAcceptPersonalizationOnly={() =>
+          applyConsentPreferences({
+            analytics: 'rejected',
+            personalization: 'accepted',
+          })
+        }
+        onRejectAll={() =>
+          applyConsentPreferences({
+            analytics: 'rejected',
+            personalization: 'rejected',
+          })
+        }
+      />
+    ) : null
 
   useDocumentTitle(
     isCssStore()
@@ -237,6 +302,7 @@ function ArticlesPage() {
           window.open(`https://wa.me/${brand.whatsapp_number}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
         }}
       />
+      {consentBanner}
     </div>
   )
 }
