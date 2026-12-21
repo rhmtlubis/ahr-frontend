@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import NotFoundPage from './NotFoundPage.jsx'
 import './index.css'
-import './brands/css.css'
 import { CartProvider } from './lib/cart.jsx'
 import { CustomerProvider } from './lib/customer.jsx'
 import { LanguageProvider } from './lib/i18n.jsx'
@@ -23,6 +22,8 @@ import FloatingWhatsApp from './components/floating/FloatingWhatsApp.jsx'
 
 if (isCssStore()) {
   document.documentElement.dataset.brandSkin = 'css'
+  // CSS skin CS Studio tidak ikut bundle AHR (beranda & LP iklan).
+  import('./brands/css.css')
 
   const fontLink = document.createElement('link')
   fontLink.rel = 'stylesheet'

@@ -9,7 +9,7 @@ import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import { fetchCatalogLandingPage } from './lib/api'
-import { fetchArticles, getFallbackArticles } from './lib/articles.js'
+import { fetchArticles, getFallbackArticles, optimizedArticleCoverPath } from './lib/articles.js'
 import { buildArticleCategoryNavigation, filterArticlesByCategory } from './lib/articleCategories.js'
 import { initializeAnalyticsAndTrackCurrentPage, trackEvent, updateConsent } from './lib/analytics'
 import { getConsentPreferences, setConsentPreferences } from './lib/consent'
@@ -198,8 +198,15 @@ function ArticlesPage() {
         <section className="article-hero">
           <div className="article-hero-media" aria-hidden="true">
             <img
-              src={featuredArticle?.coverImage || '/og-preview.png'}
+              src={featuredArticle ? optimizedArticleCoverPath(featuredArticle) : '/og-preview.png'}
               alt=""
+              decoding="async"
+              onError={(event) => {
+                const img = event.currentTarget
+                if (img.dataset.fallback || !featuredArticle?.coverImage) return
+                img.dataset.fallback = '1'
+                img.src = featuredArticle.coverImage
+              }}
             />
           </div>
           <div className="article-hero-copy">
@@ -260,10 +267,18 @@ function ArticlesPage() {
               <Link className="article-card" key={article.slug} to={`/artikel/${article.slug}`}>
                 <img
                   className="article-card-image"
-                  src={article.coverImage}
+                  src={optimizedArticleCoverPath(article)}
                   alt={article.coverImageAlt}
                   width="1200"
                   height="800"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => {
+                    const img = event.currentTarget
+                    if (img.dataset.fallback || !article.coverImage) return
+                    img.dataset.fallback = '1'
+                    img.src = article.coverImage
+                  }}
                 />
                 <div className="article-card-body">
                   <span className="article-category">{article.category}</span>
