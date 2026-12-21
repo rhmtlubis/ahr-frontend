@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3 } from 'lucide-react'
 import { Navigate, useParams } from 'react-router-dom'
 import Link from './components/routing/CanonicalLink.jsx'
@@ -141,7 +141,20 @@ function ArticleDetailPage() {
     }
   }, [articleSlug, language])
 
+  useLayoutEffect(() => {
+    if (article === undefined) {
+      return
+    }
+    document.getElementById('boot-article')?.remove()
+    document.getElementById('boot-article-css')?.remove()
+  }, [article])
+
   if (article === undefined) {
+    // Sampul dan judul sudah ada di HTML pertama. Jangan ganti dengan "Loading..." sebelum data siap.
+    if (typeof document !== 'undefined' && document.getElementById('boot-article')) {
+      return consentBanner
+    }
+
     return (
       <div className="app-shell article-page-shell">
         <main className="article-main">

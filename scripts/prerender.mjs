@@ -206,11 +206,13 @@ async function main() {
     image: resolveAbsoluteUrl(optimizedArticleCovers.get(article.slug) || article.coverImage || siteData.defaultImage),
     imageAlt: article.coverImageAlt || article.title,
     type: 'article',
-    ...(optimizedArticleCovers.get(article.slug)
+    ...(optimizedArticleCovers.get(article.slug) || article.coverImage
       ? {
-          earlyHeadContent: `<link rel="preload" as="image" href="${escapeAttribute(optimizedArticleCovers.get(article.slug))}" fetchpriority="high" />`,
+          earlyHeadContent: `<link rel="preload" as="image" href="${escapeAttribute(optimizedArticleCovers.get(article.slug) || article.coverImage)}" fetchpriority="high" />`,
         }
       : {}),
+    headContent: `<style id="boot-article-css">${minifyCss(ARTICLE_BOOT_CSS)}</style>`,
+    beforeRootContent: buildArticleBootHtml(article, optimizedArticleCovers.get(article.slug)),
     bodyContent: buildArticleBodyContent(article),
     jsonLd: [
       {
@@ -1084,7 +1086,7 @@ function buildArticleBodyContent(article) {
   ]
   return [
     '<article data-prerendered-seo hidden aria-hidden="true">',
-    `  <h1>${escapeHtml(article.title)}</h1>`,
+    `  <h2>${escapeHtml(article.title)}</h2>`,
     `  <p>${escapeHtml(article.description || article.excerpt)}</p>`,
     '  <h2>Poin Utama</h2>',
     '  <ul>',
@@ -1422,6 +1424,58 @@ function buildClassicB2bBootHtml(variant = {}) {
     `        ${trustHtml}`,
     '      </div>',
     '    </section>',
+    '  </main>',
+    '</div>',
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
+const ARTICLE_BOOT_CSS = `
+#boot-article{position:absolute;z-index:3;top:0;left:0;right:0;background:#fff;color:#022554;font-family:'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif}
+#boot-article .boot-article-reserve{height:130px}
+#boot-article .article-detail-main{width:min(1320px,calc(100% - 32px));margin:0 auto;padding:18px 0 24px}
+#boot-article .article-breadcrumbs{margin-bottom:18px;font-weight:700}
+#boot-article .article-breadcrumbs a{color:#022554;text-decoration:none}
+#boot-article .article-detail-lead{display:grid;gap:14px;padding:22px 0 2px}
+#boot-article .article-category{color:#8a6414;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#boot-article h1{margin:0;font-size:clamp(2.4rem,4vw,4.6rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;color:#022554}
+#boot-article .article-detail-lead p{margin:0;color:#475467;font-size:1.03rem;line-height:1.75}
+#boot-article .article-detail-meta{display:flex;flex-wrap:wrap;gap:14px;color:#667085;font-size:.95rem}
+#boot-article .article-detail-cover{margin-top:24px;overflow:hidden;background:#111}
+#boot-article .article-detail-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:720px){#boot-article .article-detail-main{width:min(100% - 24px,1320px)}}
+`
+
+function formatArticleBootDate(value) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) {
+    return String(value || '')
+  }
+  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(date)
+}
+
+function buildArticleBootHtml(article, optimizedCover) {
+  const cover = optimizedCover || article.coverImage || '/og-preview.png'
+  const description = article.description || article.excerpt || ''
+  return [
+    '<div id="boot-article">',
+    '  <div class="boot-article-reserve" aria-hidden="true"></div>',
+    '  <main class="article-main article-detail-main">',
+    '    <section class="article-breadcrumbs"><a href="/artikel/">Semua artikel</a></section>',
+    '    <header class="article-detail-lead">',
+    article.category ? `      <span class="article-category">${escapeHtml(article.category)}</span>` : '',
+    `      <h1>${escapeHtml(article.title)}</h1>`,
+    description ? `      <p>${escapeHtml(description)}</p>` : '',
+    '      <div class="article-detail-meta">',
+    `        <span>${escapeHtml(formatArticleBootDate(article.publishedAt))}</span>`,
+    article.readingTime ? `        <span>${escapeHtml(article.readingTime)}</span>` : '',
+    article.author ? `        <span>Oleh ${escapeHtml(article.author)}</span>` : '',
+    '      </div>',
+    '    </header>',
+    '    <div class="article-detail-cover">',
+    `      <img src="${escapeAttribute(cover)}" alt="${escapeAttribute(article.coverImageAlt || article.title)}" width="1200" height="675" fetchpriority="high" decoding="async" />`,
+    '    </div>',
     '  </main>',
     '</div>',
   ]
