@@ -50,7 +50,7 @@ export default function LanguageSwitcher({
         type="button"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        aria-label={t('language.switchLabel')}
+        aria-label={`${t('language.switchLabel')}: ${activeLanguageOption.shortLabel}`}
         title={t('language.switchLabel')}
         onClick={() => {
           setIsOpen((current) => !current)

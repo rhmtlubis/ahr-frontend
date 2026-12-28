@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3 } from 'lucide-react'
 import { Navigate, useParams } from 'react-router-dom'
 import Link from './components/routing/CanonicalLink.jsx'
@@ -8,7 +8,7 @@ import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import { fetchCatalogLandingPage } from './lib/api'
-import { fetchArticle, fetchArticles } from './lib/articles.js'
+import { fetchArticle, fetchArticles, optimizedArticleCoverPath } from './lib/articles.js'
 import { initializeAnalyticsAndTrackCurrentPage, trackEvent, updateConsent } from './lib/analytics'
 import { getConsentPreferences, setConsentPreferences } from './lib/consent'
 import { useCart } from './lib/cart.jsx'
@@ -141,7 +141,20 @@ function ArticleDetailPage() {
     }
   }, [articleSlug, language])
 
+  useLayoutEffect(() => {
+    if (article === undefined) {
+      return
+    }
+    document.getElementById('boot-article')?.remove()
+    document.getElementById('boot-article-css')?.remove()
+  }, [article])
+
   if (article === undefined) {
+    // Sampul dan judul sudah ada di HTML pertama. Jangan ganti dengan "Loading..." sebelum data siap.
+    if (typeof document !== 'undefined' && document.getElementById('boot-article')) {
+      return consentBanner
+    }
+
     return (
       <div className="app-shell article-page-shell">
         <main className="article-main">
@@ -216,7 +229,20 @@ function ArticleDetailPage() {
 
             <article className="article-detail-main-card">
               <div className="article-detail-cover">
-                <img src={article.coverImage} alt={article.coverImageAlt} width="1200" height="800" />
+                <img
+                  src={optimizedArticleCoverPath(article)}
+                  alt={article.coverImageAlt}
+                  width="1200"
+                  height="800"
+                  fetchPriority="high"
+                  decoding="async"
+                  onError={(event) => {
+                    const img = event.currentTarget
+                    if (img.dataset.fallback || !article.coverImage) return
+                    img.dataset.fallback = '1'
+                    img.src = article.coverImage
+                  }}
+                />
               </div>
 
               <div className="article-detail-body">
@@ -321,10 +347,18 @@ function ArticleDetailPage() {
                   <Link className="article-sidebar-item" to={`/artikel/${relatedArticle.slug}`} key={relatedArticle.slug}>
                     <img
                       className="article-sidebar-thumb"
-                      src={relatedArticle.coverImage}
+                      src={optimizedArticleCoverPath(relatedArticle)}
                       alt={relatedArticle.coverImageAlt}
                       width="120"
                       height="90"
+                      loading="lazy"
+                      decoding="async"
+                      onError={(event) => {
+                        const img = event.currentTarget
+                        if (img.dataset.fallback || !relatedArticle.coverImage) return
+                        img.dataset.fallback = '1'
+                        img.src = relatedArticle.coverImage
+                      }}
                     />
                     <div>
                       <span>{relatedArticle.category}</span>

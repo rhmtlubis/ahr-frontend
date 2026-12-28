@@ -76,3 +76,13 @@ export async function fetchArticle(slug, locale = 'id') {
 export function getFallbackArticles() {
   return isCssStore() ? [] : fallbackArticles
 }
+
+/** Versi sampul yang dibuat saat build (lebar 960, webp). Jika file tidak ada, img onError kembali ke URL CMS. */
+export function optimizedArticleCoverPath(article) {
+  const slug = String(article?.slug || '').trim()
+  if (!slug) {
+    return article?.coverImage || '/og-preview.png'
+  }
+
+  return `/media-opt/${encodeURIComponent(slug)}.webp`
+}

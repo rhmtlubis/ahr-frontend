@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, CheckCircle2, MapPin, MessageCircleMore, ShieldCheck, Users } from 'lucide-react'
 import {
   b2bPricingDisclaimer,
@@ -216,6 +216,12 @@ export default function B2BLandingPage() {
   const [pageContent, setPageContent] = useState(() => applyB2bVariantContent(b2bFallbackContent, landingVariant))
   const isLeanLayout = landingVariant?.layout === 'lean' && Boolean(landingVariant?.lean)
   const [form, setForm] = useState(defaultForm)
+
+  // Hero statis prerender (di luar #root) diganti hero React sebelum paint, supaya H1 tidak dobel.
+  useLayoutEffect(() => {
+    document.getElementById('boot-b2b')?.remove()
+    document.getElementById('boot-b2b-css')?.remove()
+  }, [])
   const formState = form
   const [status, setStatus] = useState({ state: 'idle', message: '' })
   const [consentPreferences, setConsentPreferencesState] = useState({
@@ -874,7 +880,16 @@ export default function B2BLandingPage() {
                   })
                 }
               >
-                <img alt={item.alt} loading="lazy" decoding="async" src={item.src} width={item.width} height={item.height} />
+                <img
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  src={item.src}
+                  srcSet={item.srcSet}
+                  sizes="(min-width: 900px) 280px, 92vw"
+                  width={item.width || 480}
+                  height={item.height || 640}
+                />
                 <span>{item.caption}</span>
               </a>
             ))}

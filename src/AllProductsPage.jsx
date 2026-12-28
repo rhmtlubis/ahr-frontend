@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ChevronDown, MessageSquareMore, ShoppingCart } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import Link from './components/routing/CanonicalLink.jsx'
+import { optimizedCatalogImage, restoreCatalogImage } from './lib/catalogImage.js'
 import './App.css'
 import CategoryFilterHeader from './components/landing/CategoryFilterHeader'
 import ProductFeaturedBadge from './components/catalog/ProductFeaturedBadge'
@@ -479,12 +480,13 @@ export default function AllProductsPage() {
                     {product.isFeatured ? <ProductFeaturedBadge /> : null}
                     <img
                       className="product-image product-image-primary"
-                      src={product.image}
+                      src={optimizedCatalogImage(product.image)}
                       alt={product.name}
                       width="800"
                       height="1000"
                       loading="lazy"
                       decoding="async"
+                      onError={(event) => restoreCatalogImage(event, product.image)}
                       style={{ objectPosition: product.imagePosition || 'center center' }}
                     />
                     {product.gallery?.[1] ? (

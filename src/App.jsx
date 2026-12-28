@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Link from './components/routing/CanonicalLink.jsx'
 import { sportLinkCards, priceGuideLink } from './lib/homeSportLinks.js'
 import {
@@ -28,6 +28,7 @@ import SocialProofSection from './components/social/SocialProofSection.jsx'
 import './components/social/SocialProofSection.css'
 import { initializeAnalytics, trackEvent, trackPageView, updateConsent, buildGa4ItemFromProduct, trackEcommerceEvent } from './lib/analytics'
 import { fetchCatalogLandingPage, getApiUrl, saveCatalogLead } from './lib/api'
+import { optimizedCatalogImage, restoreCatalogImage } from './lib/catalogImage.js'
 import { getAttributionParams } from './lib/attribution'
 import { useCart } from './lib/cart.jsx'
 import { useCartAdd } from './lib/useCartAdd.js'
@@ -45,7 +46,7 @@ import ProductPrice from './components/catalog/ProductPrice'
 import CookieConsentBanner from './components/layout/CookieConsentBanner'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
-import WebsiteTour, { startTour } from './components/WebsiteTour'
+const WebsiteTour = lazy(() => import('./components/WebsiteTour.jsx'))
 import { getConsentPreferences, setConsentPreferences } from './lib/consent'
 import { useLanguage } from './lib/i18n.jsx'
 import { getLandingChromeContent, normalizeCompanyProfile } from './lib/landingContent'
@@ -267,12 +268,13 @@ function ProductMedia({ product }) {
       {product.isFeatured ? <ProductFeaturedBadge /> : null}
       <img
         className="product-image product-image-primary"
-        src={product.image}
+        src={optimizedCatalogImage(product.image)}
         alt={product.name}
         width="800"
         height="1000"
         loading="lazy"
         decoding="async"
+        onError={(event) => restoreCatalogImage(event, product.image)}
         style={{ objectPosition: product.imagePosition || 'center center' }}
       />
       {showAlternate && alternate ? (
@@ -330,6 +332,7 @@ function App() {
   })
   const [animationsReady, setAnimationsReady] = useState(false)
   const [shouldPlayHeroVideo, setShouldPlayHeroVideo] = useState(false)
+  const [showTourHost, setShowTourHost] = useState(false)
   const heroVideoRef = useRef(null)
   const landingPageContent = landingPageContentState ?? getEmptyLandingPageContent()
   const contactProfile = landingPageContent.brand
@@ -493,21 +496,21 @@ function App() {
       }
     }
 
-    // Poster tetap LCP: unduh video setelah frame pertama, tidak menunggu 8 detik
-    // dan tidak menunggu klik. Scroll/sentuh hanya cadangan jika autoplay diblokir.
+    // Poster tetap LCP. Video (sekitar 1 MB) baru diunduh saat browser idle setelah load,
+    // atau segera jika pengunjung scroll/sentuh. Bukan penundaan analytics.
     let idleId
     let startTimeoutId
     const scheduleStart = () => {
       if (typeof window.requestIdleCallback === 'function') {
-        idleId = window.requestIdleCallback(() => tryPlay(), { timeout: 1200 })
+        idleId = window.requestIdleCallback(() => tryPlay(), { timeout: 4000 })
+      } else {
+        startTimeoutId = window.setTimeout(tryPlay, 3000)
       }
-      startTimeoutId = window.setTimeout(tryPlay, 700)
     }
     if (document.readyState === 'complete') {
       scheduleStart()
     } else {
       window.addEventListener('load', scheduleStart, { once: true })
-      startTimeoutId = window.setTimeout(tryPlay, 1000)
     }
 
     const onVisible = () => {
@@ -538,6 +541,12 @@ function App() {
       }
     }
   }, [heroDesktopVideoUrl, heroMobileVideoUrl, useMobileHeroVideo])
+
+  useEffect(() => {
+    // Tur sambutan baru butuh driver.js setelah ~20 dtk (popup sendiri di 25 dtk). Jangan ikut unduhan awal.
+    const timeoutId = window.setTimeout(() => setShowTourHost(true), 20000)
+    return () => window.clearTimeout(timeoutId)
+  }, [])
 
   useEffect(() => {
     const start = Date.now()
@@ -973,7 +982,7 @@ function App() {
             loop
             playsInline
             webkit-playsinline="true"
-            preload="metadata"
+            preload="none"
             aria-hidden="true"
             onPlaying={() => setShouldPlayHeroVideo(true)}
             onCanPlay={() => {
@@ -1119,7 +1128,6 @@ function App() {
                       to={`/produk/${product.slug}`}
                       state={{ product }}
                       onClick={() => handleProductNavigate(product)}
-                      aria-label={`${t('common.detail')} ${product.name}`}
                     >
                       <ProductMedia product={product} />
                       <div className="product-body">
@@ -1169,7 +1177,6 @@ function App() {
                       to={`/produk/${product.slug}`}
                       state={{ product }}
                       onClick={() => handleProductNavigate(product)}
-                      aria-label={`${t('common.detail')} ${product.name}`}
                     >
                       <ProductMedia product={product} />
                       <div className="product-body">
@@ -1521,7 +1528,6 @@ function App() {
               href={toCanonicalPath(companyProfile.address.mapUrl)}
               target="_blank"
               rel="noreferrer"
-              aria-label={defaultMapLabel}
             >
               {t('common.openLocationInMaps')}
             </a>
@@ -1596,12 +1602,19 @@ function App() {
         />
       ) : null}
 
-      <WebsiteTour />
+      {showTourHost ? (
+        <Suspense fallback={null}>
+          <WebsiteTour />
+        </Suspense>
+      ) : null}
       <button
         className="ahr-tour-trigger"
         type="button"
         aria-label="Mulai tur website"
-        onClick={() => startTour(true)}
+        onClick={() => {
+          setShowTourHost(true)
+          import('./components/WebsiteTour.jsx').then((mod) => mod.startTour(true))
+        }}
       >
         <CircleHelp />
       </button>

@@ -40,11 +40,10 @@ export default defineConfig(({ mode }) => {
               return 'gsap'
             }
 
-            if (id.includes('lucide-react')) {
-              return 'icons'
-            }
-
-            return 'vendor'
+            // Biarkan Rollup menempatkan axios, driver.js, dan ikon sesuai graf impor.
+            // Chunk "vendor" tunggal ikut terunduh di HTML pertama hanya karena axios,
+            // padahal isinya juga driver.js (tur) yang tidak dipakai untuk tampilan awal.
+            return undefined
           },
         },
       },

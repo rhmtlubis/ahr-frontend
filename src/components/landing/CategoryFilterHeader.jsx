@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { optimizedCatalogImage, restoreCatalogImage } from '../../lib/catalogImage.js'
 import { useNavigate } from 'react-router-dom'
 import Link from '../routing/CanonicalLink.jsx'
 import { useLanguage } from '../../lib/i18n.jsx'
@@ -36,25 +36,38 @@ export default function CategoryFilterHeader({
       return undefined
     }
 
-    const categoryCards = rootRef.current.querySelectorAll('[data-category-card]')
+    let cancelled = false
+    let context
 
-    if (categoryCards.length === 0) {
-      return undefined
+    // GSAP tidak ikut graf unduhan pertama. Kartu kategori tampil dulu, animasi menyusul saat chunk siap.
+    import('gsap').then(({ default: gsap }) => {
+      if (cancelled || !rootRef.current || hasAnimatedRef.current) {
+        return
+      }
+
+      const categoryCards = rootRef.current.querySelectorAll('[data-category-card]')
+
+      if (categoryCards.length === 0) {
+        return
+      }
+
+      context = gsap.context(() => {
+        gsap.from(categoryCards, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        })
+      }, rootRef)
+      hasAnimatedRef.current = true
+    })
+
+    return () => {
+      cancelled = true
+      context?.revert()
     }
-
-    const context = gsap.context(() => {
-      gsap.from(categoryCards, {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform',
-      })
-    }, rootRef)
-    hasAnimatedRef.current = true
-
-    return () => context.revert()
   }, [categories])
 
   return (
@@ -91,8 +104,13 @@ export default function CategoryFilterHeader({
                 <div className="category-filter-media">
                   <img
                     className="category-filter-image"
-                    src={category.image}
+                    src={optimizedCatalogImage(category.image)}
                     alt={category.label}
+                    width="400"
+                    height="304"
+                    loading="lazy"
+                    decoding="async"
+                    onError={(event) => restoreCatalogImage(event, category.image)}
                     style={{ objectPosition: category.position || 'center center' }}
                   />
                 </div>
@@ -116,8 +134,13 @@ export default function CategoryFilterHeader({
               <div className="category-filter-media">
                 <img
                   className="category-filter-image"
-                  src={category.image}
+                  src={optimizedCatalogImage(category.image)}
                   alt={category.label}
+                  width="400"
+                  height="304"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => restoreCatalogImage(event, category.image)}
                   style={{ objectPosition: category.position || 'center center' }}
                 />
               </div>

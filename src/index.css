@@ -180,3 +180,15 @@ p {
     z-index: 0;
   }
 }
+
+/* Bagian di bawah lipatan: layout ditunda sampai mendekati viewport. */
+.process-layout,
+.pricing-layout,
+.faq-layout,
+.contact-layout,
+.sport-links-layout,
+.final-panel,
+.client-brand-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
