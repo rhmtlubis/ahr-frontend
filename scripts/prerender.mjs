@@ -17,6 +17,7 @@ import { b2bLandingVariants, seoRelatedLinks, priceGuideLink } from '../src/lib/
 import { buildB2bPrerenderPayload } from '../src/lib/b2bLandingTrustContent.js'
 import { buildLeanHeadHtml, buildLeanTopHtml } from '../src/lib/b2bLeanLanding.js'
 import { toCanonicalPath } from '../src/lib/canonicalPath.js'
+import { catalogImageKey } from '../src/lib/catalogImage.js'
 import { SEO_FOOTER_GROUPS } from '../src/lib/seoFooterLinks.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -67,6 +68,7 @@ async function main() {
   const template = await readFile(indexPath, 'utf8')
   const remotePayload = await loadLandingPayload()
   const remoteArticles = await loadArticles(isCssStore ? 'css' : null)
+  await optimizeCatalogImages(remotePayload)
   const siteData = buildSiteData(remotePayload)
 
   if (isCssStore) {
@@ -700,6 +702,45 @@ async function optimizeArticleCovers(articles) {
   )
 
   return covers
+}
+
+async function optimizeCatalogImages(payload) {
+  const urls = new Set()
+  for (const category of payload?.catalog_categories || []) {
+    const url = category?.image || category?.cover_image?.url
+    if (typeof url === 'string' && url.startsWith('https://media.ahrcorporation.id/')) {
+      urls.add(url)
+    }
+  }
+  for (const product of payload?.catalog_items || []) {
+    const url = product?.image
+    if (typeof url === 'string' && url.startsWith('https://media.ahrcorporation.id/')) {
+      urls.add(url)
+    }
+  }
+  if (urls.size === 0) {
+    return
+  }
+
+  const sharp = (await import('sharp')).default
+  const outDir = path.join(distRoot, 'media-opt', 'c')
+  await mkdir(outDir, { recursive: true })
+
+  await Promise.all(
+    [...urls].map(async (url) => {
+      try {
+        const response = await fetchWithTimeout(url, 20000)
+        if (!response.ok) return
+        const buffer = Buffer.from(await response.arrayBuffer())
+        await sharp(buffer, { failOn: 'none' })
+          .resize({ width: 640, withoutEnlargement: true })
+          .webp({ quality: 68, effort: 4 })
+          .toFile(path.join(outDir, `${catalogImageKey(url)}.webp`))
+      } catch (error) {
+        console.warn(`Gambar katalog tidak dioptimalkan (${url}): ${error.message}`)
+      }
+    }),
+  )
 }
 
 async function loadArticles(store = null) {

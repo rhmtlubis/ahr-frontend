@@ -28,6 +28,7 @@ import SocialProofSection from './components/social/SocialProofSection.jsx'
 import './components/social/SocialProofSection.css'
 import { initializeAnalytics, trackEvent, trackPageView, updateConsent, buildGa4ItemFromProduct, trackEcommerceEvent } from './lib/analytics'
 import { fetchCatalogLandingPage, getApiUrl, saveCatalogLead } from './lib/api'
+import { optimizedCatalogImage, restoreCatalogImage } from './lib/catalogImage.js'
 import { getAttributionParams } from './lib/attribution'
 import { useCart } from './lib/cart.jsx'
 import { useCartAdd } from './lib/useCartAdd.js'
@@ -267,12 +268,13 @@ function ProductMedia({ product }) {
       {product.isFeatured ? <ProductFeaturedBadge /> : null}
       <img
         className="product-image product-image-primary"
-        src={product.image}
+        src={optimizedCatalogImage(product.image)}
         alt={product.name}
         width="800"
         height="1000"
         loading="lazy"
         decoding="async"
+        onError={(event) => restoreCatalogImage(event, product.image)}
         style={{ objectPosition: product.imagePosition || 'center center' }}
       />
       {showAlternate && alternate ? (

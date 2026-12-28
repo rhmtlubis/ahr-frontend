@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { optimizedCatalogImage, restoreCatalogImage } from '../../lib/catalogImage.js'
 import { useNavigate } from 'react-router-dom'
 import Link from '../routing/CanonicalLink.jsx'
 import { useLanguage } from '../../lib/i18n.jsx'
@@ -103,12 +104,13 @@ export default function CategoryFilterHeader({
                 <div className="category-filter-media">
                   <img
                     className="category-filter-image"
-                    src={category.image}
+                    src={optimizedCatalogImage(category.image)}
                     alt={category.label}
                     width="400"
                     height="304"
                     loading="lazy"
                     decoding="async"
+                    onError={(event) => restoreCatalogImage(event, category.image)}
                     style={{ objectPosition: category.position || 'center center' }}
                   />
                 </div>
@@ -132,12 +134,13 @@ export default function CategoryFilterHeader({
               <div className="category-filter-media">
                 <img
                   className="category-filter-image"
-                  src={category.image}
+                  src={optimizedCatalogImage(category.image)}
                   alt={category.label}
                   width="400"
                   height="304"
                   loading="lazy"
                   decoding="async"
+                  onError={(event) => restoreCatalogImage(event, category.image)}
                   style={{ objectPosition: category.position || 'center center' }}
                 />
               </div>

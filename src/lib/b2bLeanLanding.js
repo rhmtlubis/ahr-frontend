@@ -85,7 +85,7 @@ function buildHeroFormHtml(form, lean, waAttrs, waLabel) {
     field('qty', form.qtyLabel, 'id="lv2-hf-qty" inputmode="numeric" placeholder="min. 5" enterkeyhint="send"'),
     '</div>',
     // Segmen wajib dipilih (tidak ada default tersembunyi). Nilai = opsi select form bawah.
-    `<fieldset class="lv2-hf-seg" data-hf="segment" aria-required="true"><legend class="lv2-sr">${escapeHtml(form.segmentLabel)}</legend>`,
+    `<fieldset class="lv2-hf-seg" data-hf="segment" role="radiogroup" aria-required="true"><legend class="lv2-sr">${escapeHtml(form.segmentLabel)}</legend>`,
     (form.segments || [])
       .map(
         (seg) =>
